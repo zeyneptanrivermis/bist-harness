@@ -233,6 +233,6 @@ src/harness/            quality gate, states, replay log
 src/scenarios/          sector, weekday, reversal, fundamentals scenarios
 reports/01-09            written deliverables (data dictionary, four scenario reports, replay demo, backtests, A-E report, final report)
 reports/evidence/       raw tool outputs behind every number; rebuild with scripts/make_report_evidence.py
-reports/rag_knowledge_base.json  knowledge sources and their metadata (no RAG is used); rebuild with scripts/make_rag_file.py
+reports/rag_knowledge_base.json  knowledge base documents with content and source metadata (the model does not retrieve from them); rebuild with scripts/make_rag_file.py
 scripts/                evidence, strategy-variant and replay-demo scripts
 ```

@@ -1,6 +1,6 @@
 {
  "project": "BIST 100 agent harness (CSE-481 Engineering Economics)",
- "generated_at": "2026-11-30T14:24:04+00:00",
+ "generated_at": "2026-11-30T14:36:34+00:00",
  "base_model": {
   "name": "Qwen/Qwen3-4B",
   "version": "1cfa9a7208912126459214e8b04321603b3df60c",
@@ -56,10 +56,10 @@
  ],
  "rag": {
   "path": "reports/rag_knowledge_base.json",
-  "role": "knowledge sources and source metadata (no RAG is used; see the file)",
+  "role": "knowledge base documents with content and source metadata (the model does not retrieve from them; see the file)",
   "present": true,
-  "bytes": 17846,
-  "sha256": "c537f7dcd9b918dfb6b8b79ba2b41b26077ed3269f0909488d5401754534c440"
+  "bytes": 234698,
+  "sha256": "f0562fb6b4b9db236276d119d5caddb7fbc7f76fec0898e7e82a82818b0ee3b0"
  },
  "execution_traces": {
   "path": "reports/execution_traces.json",
@@ -70,32 +70,11 @@
  },
  "source_code": [
   {
-   "path": "scripts/fetch_fundamentals.py",
-   "role": "source",
-   "present": true,
-   "bytes": 11277,
-   "sha256": "236f204c2afcc577fe4804298568312b7dfd0162709a387109d6cbc6ee5c4fc9"
-  },
-  {
-   "path": "scripts/make_zip.py",
-   "role": "source",
-   "present": true,
-   "bytes": 1281,
-   "sha256": "0ff06d9ec7a9476333a92442ce68b69940ac23dfd5a80b46310dee73e3f92d5e"
-  },
-  {
-   "path": "src/fundamental_records.json",
-   "role": "source",
-   "present": true,
-   "bytes": 20862,
-   "sha256": "a37c36d9d4616ef04688867daa91c8e67ae8f6f82a75b75f29968c2a3ad9ded3"
-  },
-  {
    "path": "README.md",
    "role": "source",
    "present": true,
-   "bytes": 15056,
-   "sha256": "eaaa5ae9e8459f11c599928a56a0ea56607295663006bb049c3f93ef9683de84"
+   "bytes": 15100,
+   "sha256": "ae30e8d8f558b57e9c0c0bfda042360ba8f1c044ae222c10c4b3069939d6c849"
   },
   {
    "path": "notebooks/05_local_llm_finetuning.ipynb",
@@ -133,11 +112,18 @@
    "sha256": "63f855580a7ebe4a00c79905677d01c7e66fb05bbc9b7a5f7b180ef5afce307b"
   },
   {
+   "path": "scripts/fetch_fundamentals.py",
+   "role": "source",
+   "present": true,
+   "bytes": 11277,
+   "sha256": "236f204c2afcc577fe4804298568312b7dfd0162709a387109d6cbc6ee5c4fc9"
+  },
+  {
    "path": "scripts/make_rag_file.py",
    "role": "source",
    "present": true,
-   "bytes": 8936,
-   "sha256": "531e3594a3d9aad36b0012159bf9e739fe5052ea85a5a737b83fc35e18755865"
+   "bytes": 10726,
+   "sha256": "e80113f0b0d030cd120ccdeb2118a61ca57e904ccc0a973f4c52ed4fc44df23e"
   },
   {
    "path": "scripts/make_report_evidence.py",
@@ -157,8 +143,15 @@
    "path": "scripts/make_submission.py",
    "role": "source",
    "present": true,
-   "bytes": 7280,
-   "sha256": "afb59eeab3502b66b178842c062008ae1fb19d682a159c479505c792502cdd6e"
+   "bytes": 7323,
+   "sha256": "8a23f0fad2b6ecd06ceb8e0e140f020b201bcd190d9f5e17e04457665d6d2a81"
+  },
+  {
+   "path": "scripts/make_zip.py",
+   "role": "source",
+   "present": true,
+   "bytes": 1281,
+   "sha256": "0ff06d9ec7a9476333a92442ce68b69940ac23dfd5a80b46310dee73e3f92d5e"
   },
   {
    "path": "scripts/replay_demo.py",
@@ -320,6 +313,13 @@
    "present": true,
    "bytes": 2236,
    "sha256": "dd57196314ddc6d9bd70905b1d09e21a2d55aa1ed335deeeccd86faff24e3255"
+  },
+  {
+   "path": "src/fundamental_records.json",
+   "role": "source",
+   "present": true,
+   "bytes": 20862,
+   "sha256": "a37c36d9d4616ef04688867daa91c8e67ae8f6f82a75b75f29968c2a3ad9ded3"
   },
   {
    "path": "src/fundamentals.py",
@@ -598,8 +598,8 @@
    "path": "tests/test_report_docs.py",
    "role": "source",
    "present": true,
-   "bytes": 6900,
-   "sha256": "fc96f52b2057c7643285e9b6e7d3b3d75cd007f4510f6420b73933cb01b764b4"
+   "bytes": 7539,
+   "sha256": "bfa1c7610945c4d24c9b70b717a966d9f504d73dd9da9180ab648ec5d891ec96"
   },
   {
    "path": "tests/test_task3_harness.py",

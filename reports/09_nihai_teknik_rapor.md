@@ -49,7 +49,7 @@ Bileşenler:
 - **Episodic:** karar günlükleri.
 - **Procedural:** sistem istemi, araç tanımları ve durum-araç izinleri.
 
-Teslimdeki "RAG dosyası" yerine `reports/rag_knowledge_base.json` verilir. Dosya bu kaynakları kaynak adı ve adresi, yayın tarihi kuralı, kapsam (satır, tarih aralığı) ve SHA-256 ile listeler. Modele verilen istemleri ve araç tanımlarını da birebir içerir. Dosyayı `python scripts/make_rag_file.py` koddan üretir; içine elle sayı yazılmaz.
+Teslimdeki "RAG dosyası" yerine `reports/rag_knowledge_base.json` verilir. Dosya bu kaynakları kaynak adı ve adresi, yayın tarihi kuralı, kapsam (satır, tarih aralığı) ve SHA-256 ile listeler. Evren, makro seriler ve KAP temel verisi **içerikleriyle**, yöntem belgeleri (`01`–`05`, `07`, `10`) bölüm bölüm **tam metinleriyle** dosyadadır (`knowledge_documents`); fiyatlar büyük olduğu için yalnızca SHA-256 ile yer alır. Model çalışırken bu belgelerden arama yapmaz. Modele verilen istemleri ve araç tanımlarını da birebir içerir. Dosyayı `python scripts/make_rag_file.py` koddan üretir; içine elle sayı yazılmaz.
 
 Veri hakkında doğrulanmamış noktalar (alt raporlarda yinelenir):
 - Temel veri KAP'ta ilk yayımlanan raporlardan okunur (6 hisse, 65 çeyrek, her biri KAP numaralı); dördüncü çeyrekler hesaplanmıştır (`04` §2).

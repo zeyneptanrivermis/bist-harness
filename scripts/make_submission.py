@@ -102,7 +102,7 @@ def main() -> int:
         "fine_tuning": [attachment(DATASET / "records.jsonl", "training data (JSONL)"), attachment(DATASET / "manifest.json", "training data manifest"),
                         attachment(DATASET / "provenance.json", "how records.jsonl was rebuilt (the original was lost)"),
                         attachment(CONFIG, "configuration and hyperparameters (JSON)")],
-        "rag": attachment(ROOT / "reports" / "rag_knowledge_base.json", "knowledge sources and source metadata (no RAG is used; see the file)"),
+        "rag": attachment(ROOT / "reports" / "rag_knowledge_base.json", "knowledge base documents with content and source metadata (the model does not retrieve from them; see the file)"),
         "execution_traces": attachment(ROOT / "reports" / "execution_traces.json", "question-answer records with full traces for the five scenarios"),
         "source_code": [attachment(ROOT / path, "source") for path in code if not path.endswith(".gitkeep")],
     }

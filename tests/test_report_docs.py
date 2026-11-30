@@ -85,6 +85,13 @@ class RagFileTest(unittest.TestCase):
         self.assertTrue(all({"memory_type", "path", "source"} <= d.keys() for d in docs.values()))
         self.assertEqual(docs["quarterly_fundamentals"]["tickers"], sorted({r["ticker"] for r in CURATED_FUNDAMENTAL_RECORDS}))
         self.assertTrue(all(isinstance(i, int) for i in docs["quarterly_fundamentals"]["source"]["kap_reference"]))
+        self.assertEqual(docs["quarterly_fundamentals"]["content"], CURATED_FUNDAMENTAL_RECORDS)
+        self.assertEqual(len(docs["study_universe"]["content"]["universe"]), 30)
+        self.assertEqual(len(docs["macro_tuik_cpi"]["content"]), docs["macro_tuik_cpi"]["rows"])
+        for d in rag["knowledge_documents"]:  # the text is the document's own, word for word
+            self.assertIn(d["text"], (ROOT / d["source"]["path"]).read_text(encoding="utf-8"))
+            self.assertIs(d["used_by_model_at_run_time"], False)
+        self.assertEqual(len({d["id"] for d in rag["knowledge_documents"]}), len(rag["knowledge_documents"]))
         self.assertEqual(docs["news_events"]["rows"], 0)
 
 
