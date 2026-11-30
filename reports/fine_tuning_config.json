@@ -62,7 +62,13 @@
    "data": "bist_data.zip (prices and macro up to 2026-09-10); the same result is obtained with the full local cache",
    "regenerated_at": "2026-11-26",
    "match_with_original_manifest": "1230 records; by_task, by_family, holdout_tickers and seed identical. report_status differs by one record: WATCH 121 vs 122, TECHNICAL_REVERSAL_CANDIDATE 30 vs 29 (manifest_regenerated.json). Most likely a price-data difference in the original Colab run.",
-   "note": "Targets are deterministic templates over tool outputs, not model text, so the file is rebuilt by running the builder. The current code builds different records; check out builder_commit first."
+   "note": "Targets are deterministic templates over tool outputs, not model text, so the file is rebuilt by running the builder. The current code builds different records; check out builder_commit first.",
+   "known_limitations": [
+    "Fundamental figures: builder_commit used 40 hand-entered SAMPLE records (5 companies). They are not KAP figures and must not be read as real company results. 64 of the 1230 records carry them in their evidence. Since 2026-11-30 the running system reads figures first published on KAP (src/fundamental_records.json) instead; the adapter was not retrained.",
+    "Prices: builder_commit used the Yahoo prices before two repairs made on 2026-11-30 (CCOLA's unadjusted split of 2024-08-01, which touches 23 evidence records, and 2026-05-27 to 29 stored as sessions although the exchange was closed).",
+    "records.jsonl was left as it is on purpose: it documents what the adapter was trained on. Rebuilding it with the new data would describe a training run that never happened."
+   ],
+   "purpose": "The records teach two skills: write a JSON tool plan for a question, and summarise the evidence that the tools return. They are not a source of market facts: at run time every figure is expected to come from the current tool output and a guard checks the numbers of each draft against it (the guard checks that a number occurs in the evidence, not always that it is used in the right place)."
   },
   "split": "src.llm.training_data.stable_split (train+test used for training, validation for eval)",
   "manifest": {
