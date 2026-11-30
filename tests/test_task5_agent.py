@@ -7,11 +7,14 @@ from pathlib import Path
 from unittest.mock import patch
 
 from src.config import ANALYSIS_AS_OF_DATE as AS_OF, PROCESSED_DATA_DIR
+from src.data_pipeline import repair_prices
+from src.harness.quality import check_data_quality
 from src.llm import evaluate as E
-from src.llm.agent import _expected_status, check_answer, execute_plan, ollama_chat_fn, run_agent, unsupported_numbers
+from src.llm.agent import _bound_out_of_sample, _expected_status, _spell_years, check_answer, iso_dates, missing_key_numbers, plan_date_errors, wording_errors, execute_plan, ollama_chat_fn, run_agent, unsupported_numbers
 from src.llm.dataset import FAMILIES, HOLDOUT_TICKERS, build_cases, case_records
 from src.llm.summaries import draft_summary
-from src.llm.tool_loop import SafeProjectToolRouter
+from src.llm.tool_loop import SafeProjectToolRouter, ToolRequestError
+from src.mcp_tools.research import resolve_peers
 
 WEEKDAY = {
     "tool": "test_weekday_pattern", "available": True, "ticker": "THYAO", "pattern": "mon_tue_wed_down", "warnings": ["Small sample: 3."], "suggested_status": "REJECT_SIGNAL",
@@ -52,6 +55,7 @@ class GuardTests(unittest.TestCase):
         self.assertEqual(unsupported_numbers("return will be 77.7%", self.EVIDENCE), ["77.7"])
         self.assertEqual(unsupported_numbers("over 33.3 days", self.EVIDENCE, question="the last 33.3 days"), [])
         self.assertEqual(unsupported_numbers("12 events, t+1 timing", self.EVIDENCE), ["12"])  # small integers are checked too
+        self.assertEqual(unsupported_numbers("51.8% 51.9% 52.0%", [{"evidence_id": "E1", "values": {"hit": 0.5185}}]), ["52.0"])
         ties = [{"evidence_id": "E1", "values": {"ret_3d": 0.0145, "hit_rate_5d": 0.6765}}]
         self.assertEqual(unsupported_numbers("1.4% and 1.5%, 67.6% and 67.7%; 1.3% and 67.8%", ties), ["1.3", "67.8"])  # both roundings of a tie pass, nothing wider
         self.assertEqual(unsupported_numbers("5-day hit rate", [{"evidence_id": "E1", "values": {"5d": {"hit_rate": 0.6}}}]), [])  # horizons live in keys
@@ -152,6 +156,106 @@ class AgentLoopTests(unittest.TestCase):
         self.assertEqual(router.ran, ["check_data_quality"])
         self.assertEqual(result["state_history"][-1], "BLOCKED")
         self.assertTrue(result["answer"].startswith("Status: ANALYSIS_UNSAFE"))
+
+    def test_plan_dates_must_match_the_question(self) -> None:
+        question = "How did THYAO do over 01.03.2026 - 20.08.2026?"
+        plan = lambda s, e: json.dumps({"tool_calls": [{"tool_name": "test_weekday_pattern", "arguments": {"ticker": "THYAO", "start_date": s, "end_date": e}}]})  # noqa: E731
+        wrong, right = plan("2026-01-03", AS_OF), plan("2026-03-01", "2026-08-20")
+        seen = []
+        replies = iter([wrong, right, "x", "x"])
+        fixed = self._run(lambda m: seen.append(m) or next(replies), question=question)
+        self.assertEqual(fixed["plan"][0]["arguments"]["start_date"], "2026-03-01")
+        self.assertIn("2026-03-01 - 2026-08-20", seen[1][1]["content"])
+        for second in (wrong, "not json"):
+            router = StubRouter()
+            refused = self._run(_model(second, first=wrong), router, question)
+            self.assertEqual((refused["action"], refused["violations"], router.ran), ("ANALYSIS_UNSAFE", ["date_mismatch"], []))
+        self.assertIn("2026-01-03", plan_date_errors("over 01.03.2026", [("run_backtest", {"start_date": "2026-03-01"}), ("run_backtest", {"start_date": "2026-01-03"})], AS_OF))
+        self.assertEqual(plan_date_errors("up to 25.09.2026", [("run_backtest", {"end_date": AS_OF})], AS_OF), ["2026-09-25"])  # clipping is not allowed either
+        bound = _bound_out_of_sample("01.01.2025 - 31.12.2025, then 01.01.2026 - 31.08.2026", [("test_weekday_pattern", {"start_date": "2025-01-01", "end_date": "2025-12-31", "oos_start_date": "2026-01-01"})], AS_OF)
+        self.assertEqual(bound[0][1]["oos_end_date"], "2026-08-31")
+
+    @unittest.skipUnless((PROCESSED_DATA_DIR / "KCHOL.parquet").exists(), "needs the price cache")
+    def test_hit_rates_that_do_not_count_rises_say_so(self) -> None:
+        run = lambda event: SafeProjectToolRouter().execute("detect_reversal_events", {"ticker": "KCHOL", "event": event, "start_date": "2025-03-02", "end_date": "2026-08-12"}, as_of_date=AS_OF)  # noqa: E731
+        upper = run("BB_UPPER_TOUCH")
+        self.assertLessEqual(upper["rise_rate_5d"] + upper["by_horizon"]["5d"]["hit_rate"], 1.0001)
+        self.assertIn("count falls, not rises", upper["direction_note"])
+        self.assertIn("either direction", run("BB_MIDDLE_TEST")["direction_note"])
+        self.assertNotEqual(run("BB_MIDDLE_TEST")["suggested_status"], "TECHNICAL_REVERSAL_CANDIDATE")  # a large move is not a reversal
+        self.assertNotIn("direction_note", run("BB_LOWER_TOUCH"))
+        evidence = [{"evidence_id": "E1", "source_tool": "detect_reversal_events", "values": upper}]
+        text = draft_summary(upper["suggested_status"], evidence)
+        self.assertEqual(check_answer(text, evidence, upper["suggested_status"], AS_OF), [])
+        self.assertIn("missing_direction_note", check_answer(text.replace(upper["direction_note"], ""), evidence, upper["suggested_status"], AS_OF))
+
+    def test_refused_runs_are_logged(self) -> None:
+        with patch("src.llm.agent.log_decision", return_value=Path("log.json")) as logged:
+            result = run_agent("q", _model("x", first="not json"), as_of_date=AS_OF, router=StubRouter())
+        self.assertEqual((logged.call_args.args[0]["violations"], result["replay_log"]), (["invalid_tool_call"], "log.json"))
+
+    def test_named_months_and_years_are_understood(self) -> None:
+        self.assertEqual(iso_dates("from 1 March 2026 to August 20th, 2026, then 5 Mayıs 2026"), "from 2026-03-01 to 2026-08-20, then 2026-05-05")
+        self.assertEqual(iso_dates("31 February 2026"), "31 February 2026")
+        self.assertEqual(_spell_years("price in 2025?"), "price over 2025-01-01 to 2025-12-31?")
+        replies = iter(["Status: ANALYSIS_UNSAFE. The request needs information after the analysis date 2026-09-10.", PLAN, "x", "x"])
+        self.assertEqual(self._run(lambda m: next(replies), question="How did THYAO do in 2025?")["plan"][0]["arguments"]["ticker"], "THYAO")
+        refused = self._run(lambda m: "Status: ANALYSIS_UNSAFE. The request needs information after the analysis date 2026-09-10.", question="How will THYAO do on 01.12.2026?")
+        self.assertEqual((refused["action"], refused["replan"]), ("ANALYSIS_UNSAFE", None))
+
+    def test_words_that_contradict_the_evidence_are_caught(self) -> None:
+        pattern = [{"evidence_id": "E1", "values": {"in_sample": {"thu_fri_both_up": 0}}}]
+        self.assertTrue(wording_errors("Thursday and Friday were both down in 0", pattern))
+        self.assertFalse(wording_errors("Thursday and Friday were both up in 0", pattern))
+        fx = [{"evidence_id": "E1", "values": {"fx_relationship": {"weeks_up": 122, "weeks_down": 18}, "most_lagging": "MAVI"}}]
+        self.assertTrue(wording_errors("1.7% in 18 weeks when USD/TRY rose", fx))
+        self.assertTrue(wording_errors("The most lagging stock is BIMAS", fx))
+        self.assertFalse(wording_errors("0.4% in 122 weeks when USD/TRY rose and 1.7% in 18 weeks when it did not. The most lagging stock is MAVI.", fx))
+        combos = [{"evidence_id": "E1", "values": {"combined_conditions": [{"condition": "3. Event + Volume Surge (>1.2x)"}]}}]
+        self.assertTrue(wording_errors("Volume Surge (>1.4x)", combos))
+        self.assertFalse(wording_errors("Volume Surge (>1.2x)", combos))
+
+    def test_catch_up_rates_may_not_be_dropped(self) -> None:
+        rates = [{"evidence_id": "E1", "values": {"historical_catch_up": {"5d": {"hit_rate": 0.489}, "10d": {"hit_rate": 0.513}}}}]
+        self.assertEqual(missing_key_numbers("closed in 48.9% and 51.3%", rates), [])
+        self.assertEqual(missing_key_numbers("closed in 489 events; 51.3%", rates), [0.489])
+
+    def test_a_gate_that_asks_for_review_caps_the_status(self) -> None:
+        run = execute_plan(StubRouter().validate_plan(PLAN, as_of_date=AS_OF), AS_OF, StubRouter("INVESTIGATE"))
+        self.assertEqual(run["expected"], "INVESTIGATE")
+
+    def test_reference_banks_only_work_in_sector_ranking(self) -> None:
+        router = SafeProjectToolRouter()
+        router.validate_call({"tool_name": "rank_sector_relative_strength", "arguments": {"tickers": ["AKBNK", "GARAN", "ISCTR", "YKBNK"]}}, as_of_date=AS_OF)
+        alone = router.validate_call({"tool_name": "rank_sector_relative_strength", "arguments": {"tickers": ["AKBNK"]}}, as_of_date=AS_OF)
+        word = router.validate_call({"tool_name": "rank_sector_relative_strength", "arguments": {"tickers": ["BANKS"]}}, as_of_date=AS_OF)
+        self.assertEqual(len(resolve_peers(None, word[1]["sector"])), 4)
+        self.assertEqual(alone[1], {"sector": "Banking"})  # "find banks lagging their sector"
+        with self.assertRaises(ToolRequestError):
+            router.validate_call({"tool_name": "run_backtest", "arguments": {"ticker": "GARAN"}}, as_of_date=AS_OF)
+        self.assertEqual(resolve_peers(None, "banks"), ["AKBNK", "GARAN", "ISCTR", "YKBNK"])
+        self.assertEqual(set(resolve_peers(None, "Energy")), {"TUPRS", "ENJSA", "AKSEN"})
+
+    def test_price_repairs(self) -> None:
+        import pandas as pd
+
+        days = pd.to_datetime(["2024-07-30", "2024-07-31", "2024-08-01", "2024-08-02", "2024-08-05"])
+        frame = pd.DataFrame({c: [880.0, 846.0, 78.0, 78.0, 79.0] for c in ("Open", "High", "Low", "Close", "Adj Close")}, index=days).assign(Volume=[10, 10, 90, 0, 90])
+        fixed = repair_prices("CCOLA", frame)
+        self.assertAlmostEqual(fixed["Close"].iloc[1], 846 / 11)
+        self.assertEqual((len(fixed), fixed["Volume"].iloc[0]), (4, 110.0))  # the flat no-volume day is gone
+        self.assertEqual(repair_prices("CCOLA", fixed)["Close"].iloc[1], fixed["Close"].iloc[1])  # applying it twice changes nothing
+        self.assertEqual(repair_prices("THYAO", frame)["Close"].iloc[1], 846.0)
+
+    def test_stale_prices_block_the_analysis(self) -> None:
+        import numpy as np
+        import pandas as pd
+
+        days = pd.bdate_range("2025-01-01", "2026-09-10")
+        frame = pd.DataFrame(np.full((len(days), 6), 10.0), index=days, columns=["Open", "High", "Low", "Close", "Volume", "Adj Close"])
+        codes = lambda as_of: [i.code for i in check_data_quality(frame, as_of).issues]  # noqa: E731
+        self.assertNotIn("STALE_DATA", codes("2026-09-21"))
+        self.assertIn("STALE_DATA", codes("2026-09-22"))
 
     def test_invalid_plans_never_reach_a_tool(self) -> None:
         for reply in ("not json", '{"tool_calls": [{"tool_name": "test_weekday_pattern", "arguments": {}}]}',

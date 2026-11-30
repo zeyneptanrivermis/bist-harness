@@ -18,6 +18,7 @@ from src.config import (
     MAX_ALLOWED_MISSING_RATIO,
 )
 from src.universe import (
+    REFERENCE_PEERS,
     BIST_30_UNIVERSE,
     BENCHMARK_SYMBOL,
     get_all_tickers,
@@ -65,6 +66,30 @@ def save_ticker_data(ticker: str, df: pd.DataFrame, is_raw: bool = True) -> Path
     return parquet_path
 
 
+# Yahoo's price series misses these bonus issues/splits: (ticker, first day at the new price, factor). CCOLA: 1,000% bonus issue,
+# factor 11 in Yahoo's own split list (dated 2024-08-13 there; the price drops on 2024-08-01).
+UNADJUSTED_SPLITS = (("CCOLA", "2024-08-01", 11.0),)
+
+
+def repair_prices(ticker: str, df: pd.DataFrame) -> pd.DataFrame:
+    """Back-adjust splits Yahoo missed and drop holidays stored as sessions (no volume and one unchanged price all day)."""
+    if not {"Open", "High", "Low", "Close", "Adj Close", "Volume"} <= set(df.columns):
+        return df
+    df = df.copy()
+    for name, day, factor in UNADJUSTED_SPLITS:
+        before = df.index < pd.Timestamp(day)
+        if name == ticker and before.any() and not before.all() and df.loc[~before, "Close"].iloc[0] < df.loc[before, "Close"].iloc[-1] / 2:
+            prices = ["Open", "High", "Low", "Close", "Adj Close"]
+            df["Volume"] = df["Volume"].astype(float)
+            df.loc[before, prices] /= factor
+            df.loc[before, "Volume"] *= factor
+    closed = (df["Volume"] == 0) & (df["Open"] == df["Close"]) & (df["High"] == df["Low"]) & (df["Close"] == df["Close"].shift(1))
+    df = df[~closed]
+    if "Daily_Return" in df:
+        df = df.assign(Daily_Return=df["Adj Close"].pct_change(), Turnover=df["Close"] * df["Volume"])
+    return df
+
+
 def load_ticker_data(
     ticker: str,
     is_raw: bool = False,
@@ -83,6 +108,8 @@ def load_ticker_data(
     else:
         raise FileNotFoundError(f"No cached data found for ticker {ticker} in {target_dir}")
 
+    if not is_raw:
+        df = repair_prices(ticker, df)
     if start_date:
         df = df[df.index >= pd.to_datetime(start_date)]
     if end_date:
@@ -155,6 +182,12 @@ def download_entire_universe(
                 print(f"Error fetching {ticker} ({yahoo_symbol}): {e}")
         else:
             all_data[ticker] = load_ticker_data(ticker, is_raw=False)
+
+    for peer in REFERENCE_PEERS:  # sector comparison only, not part of the 30-stock universe
+        if force_refresh or not (RAW_DATA_DIR / f"{peer['ticker']}.parquet").exists():
+            raw_df = fetch_single_ticker(peer["yahoo_symbol"], start_date, end_date)
+            save_ticker_data(peer["ticker"], raw_df, is_raw=True)
+            save_ticker_data(peer["ticker"], clean_and_preprocess_ohlcv(raw_df), is_raw=False)
 
     print(f"Successfully processed {len(all_data)} series (30 stocks + Benchmark).")
     return all_data

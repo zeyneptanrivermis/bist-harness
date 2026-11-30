@@ -33,18 +33,19 @@ Her cevap `data/analysis_logs/analysis_<kimlik>.json` olarak yazılır. Kimlik, 
 
 ### İz kaydı (`trace`)
 
-Şartname, her örnek için yalnızca nihai yanıtın değil, yanıtın üretildiği sürecin tam kaydının da sunulmasını ister. Bu yüzden `run_agent` her çalışmada bir `trace` alanı üretir. Alan günlüğe yazılır (karmaya dahildir) ve web arayüzünde her cevabın altındaki **Run trace** düğmesiyle açılır.
+Şartname, her örnek için yalnızca nihai yanıtın değil, yanıtın üretildiği sürecin tam kaydının da sunulmasını ister. Bu yüzden `run_agent` her çalışmada bir `trace` alanı üretir. Alan günlüğe yazılır (karmaya dahildir) ve web arayüzünde her cevabın **Trace** sekmesinde görünür.
 
 | `trace` alanı | İçerik |
 |---|---|
 | `model` | Arka uç, taban model adı ve revizyonu, LoRA adaptörü ve SHA-256'sı, duyarlık (4-bit NF4 ya da bf16), `max_new_tokens`, `temperature`, `do_sample`, `seed`, torch/transformers/peft sürümleri |
+| `data` | Veri kesim tarihi ve araçların okuduğu tüm veri dosyalarının ortak SHA-256'sı |
 | `started_at`, `finished_at` | Tüm çalışmanın UTC zaman damgaları (ms) |
-| `model_calls[]` | Her model çağrısı: `step` (`plan_tools`, `write_summary` ya da guard isterse `rewrite_summary`), başlangıç ve bitiş zamanı, **sistem ve kullanıcı istemi** (`messages`), modelin ham çıktısı |
+| `model_calls[]` | Her model çağrısı: `step` (`plan_tools`, `write_summary` ya da guard isterse `rewrite_summary`), başlangıç ve bitiş zamanı, **sistem ve kullanıcı istemi** (`messages`), modelin ham çıktısı, girdi ve çıktı token sayısı (`usage`) |
 | `tool_calls[]` | Her araç çağrısı: `tool_name`, `arguments` (tarih aralıkları dahil), `as_of_date`, başlangıç ve bitiş zamanı, tam `output`. Harness'in kendi eklediği kalite kapısı, makro bağlam ve zorunlu backtest çağrıları da buradadır |
 
-**Temperature ve seed.** Çözümleme greedy'dir (`do_sample=False`): her adımda en olası belirteç seçilir, örnekleme yoktur. Bu yüzden `temperature=0` yazılır ve `seed` **kullanılmaz** (`null`); rastgelelik olmadığı için seed sonucu etkilemez. Ollama yolunda `temperature: 0` gönderilir, seed gönderilmez.
+**Temperature ve seed.** Çözümleme greedy'dir (`do_sample=False`): her adımda en olası belirteç seçilir, örnekleme yoktur. `temperature=0` kaydedilir. Her üretimden önce `seed=42` ayarlanır; örnekleme olmadığı için sonucu değiştirmez. Ollama yolunda `temperature: 0` ve `seed: 42` gönderilir.
 
-**Arayüz.** Pencere varsayılan olarak kapalıdır. **Run trace** düğmesi, tarayıcı geçmişindeki eski cevaplarda da çalışır (iz kaydı cevabın içinde saklanır); iz kaydı eklenmeden önce kaydedilmiş eski geçmiş girdilerinde düğme görünmez. Tarayıcı kotası dolarsa en eski girdiler kalıcı geçmişe yazılmaz.
+**Arayüz.** Her cevabın **Trace** sekmesi tam iz kaydını, **Raw JSON** düğmesi aynı kaydı dosya olarak açar. **Recorded runs** bölümü `reports/execution_traces.json` içindeki beş kayıtlı koşuyu tarihiyle gösterir. Sorulan her soru modelde çalışır, kayıttan cevap verilmez. Tarayıcı kotası dolarsa en eski canlı koşular saklanmaz.
 
 **Sınırlar.**
 - Ollama yolunda model etiketi kaydedilir, ağırlık özeti (digest) kaydedilmez; HF yolunda adaptör SHA-256'sı kaydedilir.
@@ -78,6 +79,6 @@ Betik günlüğün bir **kopyasında** tek bir ifadeyi (`REJECT_SIGNAL` → `WAT
 ## 4. Hocanın "kanıt ve tekrarlanabilirlik" ölçütü için kontrol listesi
 
 1. Soruyu sor, `data/analysis_logs/` içindeki dosyayı göster.
-2. Dosyada `plan`, `evidence`, `state_history`, `raw_answer`, `violations` ve `trace` alanlarını göster. Web arayüzünde aynı kaydı **Run trace** penceresinden aç.
+2. Dosyada `plan`, `evidence`, `state_history`, `raw_answer`, `violations` ve `trace` alanlarını göster. Web arayüzünde aynı kaydı **Trace** sekmesinden aç.
 3. `python scripts/replay_demo.py <dosya>` ile bozulmamış kaydın açıldığını ve değiştirilmiş kopyanın reddedildiğini göster.
 4. Aynı soruyu tekrar sor: aynı `analysis_id`, aynı cevap.

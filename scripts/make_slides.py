@@ -81,40 +81,40 @@ slide("Mimari", [
 slide("Veri", [
     "30 hisselik sabit evren, XU100, günlük fiyat (2024-01-02 →, analiz 2026-09-10'a kesik)",
     "Makro: USD/TRY, EUR/TRY, TCMB faizi, TÜFE, Fed faizi (yayın tarihine göre). Kaynak siteleri: evds2.tcmb.gov.tr, tuik.gov.tr, fred.stlouisfed.org",
-    "Çeyreklik temel veri: 5 hisse, elle girilmiş örnek (KAP kaynak kimliği yok)",
+    "Çeyreklik temel veri: 6 hisse, KAP'ta ilk yayımlanan raporlardan (65 çeyrek)",
     "Haber ve konuşma: araçlar hazır (get_news_events, get_speech_features), veri dosyaları boş; araç uyarı verir, içerik uydurmaz",
 ], size=20)
 
 slide("Senaryo 1: Sektörde geride kalanlar", [
     "Perakende grubunda MAVI en geride (sektör medyanına göre %−3,25).",
-    "Geçmiş benzer gerilikler 10 günde %51,8 kapandı (494 olay, 53 bağımsız dönem).",
-    "Yakalama hipotezi desteklenmiyor → INVESTIGATE.",
+    "Geçmiş benzer gerilikler 10 günde %51,3 kapandı (489 olay, 52 bağımsız dönem).",
+    "Yakalama hipotezi desteklenmiyor → WATCH, POTENTIAL_CATCH_UP_CANDIDATE değil.",
 ])
 
 slide("Senaryo 2: Hafta içi kalıbı (THYAO)", [
     "\"Pzt-Sal-Çar düşer, Per-Cum yükselir\": örnek içi 87 haftanın 19'unda görüldü, yalnızca 6'sında Per+Cum birlikte yükseldi (p = 0,26).",
-    "Örnek dışı: 30 haftanın 3'ünde görüldü, hiçbirinde yükselmedi.",
+    "Örnek dışı: 29 haftanın 3'ünde görüldü, hiçbirinde yükselmedi.",
     "Maliyet sonrası Çarşamba → Cuma: örnek içi %1,1, örnek dışı %−0,2.",
     "32 aday dizi için Bonferroni α = 0,0016 → REJECT_SIGNAL.",
 ])
 
 slide("Senaryo 3: Teknik dönüşler (ASELS)", [
-    "34 alt bant teması; 5 günde isabet %67,6 (genel eğilim %59,2).",
+    "34 alt bant teması; 5 günde isabet %64,7 (genel eğilim %59,2).",
     "İdeal birleşik koşul hiç oluşmadı (n = 0); \"RSI dibi + hacim\" yalnızca 3 olay.",
     "Olay aileleri: Bollinger, RSI tepe/dip, KAMA, Supertrend, Ichimoku, destek/direnç; piyasa ve oynaklık rejimi kırılımı.",
     "TECHNICAL_REVERSAL_CANDIDATE, küçük örneklem uyarılı.",
 ])
 
 slide("Senaryo 4 ve makro bağlam", [
-    "TUPRS: iyileşen çeyrekler 20 günde daha iyi görünüyor, ama fark tek çeyreğe dayanıyor ve 5 günde ortadan kalkıyor. Tüm sayılar örnek veri → INVESTIGATE.",
+    "TUPRS (KAP, 10 çeyrek): iyileşen çeyrekler 1 ve 5 günde daha iyi, 20 günde fark yok; fark büyük ölçüde 2026Q2'ye dayanıyor → WATCH.",
     "Anormal getiri XU100'e ve (akranı varsa) sektör sepetine göre.",
     "Makro: USD/TRY %+67,1; EREGL ile haftalık korelasyon −0,26 (zayıf ve ters). \"Kur artınca ihracatçı yükselir\" desteklenmiyor.",
 ])
 
 slide("Backtest ve benchmark", [
     "t+1 zamanlama, %0,10 komisyon, %0,05 kayma; A–E strateji varyantları, 30 hisse.",
-    "Hiçbir varyant al-tut'u ya da XU100'ü sistematik geçmedi: medyan strateji getirisi ~%12, medyan al-tut %85,2, XU100 %+88,8.",
-    "Al-tut'u geçen 4/30, XU100'ü geçen 2–3/30.",
+    "Hiçbir varyant al-tut'u ya da XU100'ü sistematik geçmedi: medyan strateji getirisi %12–13, medyan al-tut %85,2, XU100 %+88,8.",
+    "Al-tut'u geçen 3–4/30, XU100'ü geçen 1–3/30.",
     "Dürüst bulgu: güçlü yükselen piyasada basit kurallar al-tut'un gerisinde.",
 ])
 
@@ -147,10 +147,12 @@ slide("Bu çalışmada bulunup düzeltilen hatalar", [
     "Replay günlüğü guard'ın değişikliğini saklamıyordu.",
     "Sektör sorusunda makro kanıt eksikti; harness artık kendisi ekliyor.",
     "Hafta içi kalıbında maliyet ve çoklu test eksikti.",
+    "Gün ile ay karışabiliyordu: plan tarihleri artık soruyla karşılaştırılıyor. Eski fiyat verisi analizi durduruyor.",
+    "Örnek bilançolar KAP verisiyle değiştirildi; CCOLA bölünmesi ve sahte bayram günleri düzeltildi.",
 ])
 
 slide("Sınırlamalar", [
-    "Temel veri 5 hisse, elle girilmiş; haber ve konuşma dosyaları boş; TÜFE dosyası endeks düzeyi gibi görünüyor.",
+    "Temel veri 6 hisse (KAP), dördüncü çeyrekler hesaplanmış; haber ve konuşma dosyaları boş; Fed serisi Ağustos 2026'da biter. Model ölçümleri son kod ve veri düzeltmelerinden önce yapıldı.",
     "Değerlendirme seti küçük (12 ve 15 soru); Colab 4-bit ve Mac bf16 küçük farklar verir.",
     "A–E yalnızca Colab'da koşuldu; base model A–E'de ölçülmedi.",
     "Teknik dönüşte yeni olay aileleri yalnızca ASELS için raporlandı; çoklu test düzeltmesi yok.",

@@ -1,6 +1,6 @@
 {
  "project": "BIST 100 agent harness (CSE-481 Engineering Economics)",
- "generated_at": "2026-11-27T15:30:27+00:00",
+ "generated_at": "2026-11-30T14:24:04+00:00",
  "base_model": {
   "name": "Qwen/Qwen3-4B",
   "version": "1cfa9a7208912126459214e8b04321603b3df60c",
@@ -50,31 +50,52 @@
    "path": "reports/fine_tuning_config.json",
    "role": "configuration and hyperparameters (JSON)",
    "present": true,
-   "bytes": 3456,
-   "sha256": "56da0fdc18766055a4c9346cfae908023889bef55eaa4589b781ab5e94627225"
+   "bytes": 3464,
+   "sha256": "eca1513531d0487024ee17d393b8777f89b50e1463d9bf16eedd71907d773ee0"
   }
  ],
  "rag": {
   "path": "reports/rag_knowledge_base.json",
   "role": "knowledge sources and source metadata (no RAG is used; see the file)",
   "present": true,
-  "bytes": 16416,
-  "sha256": "08cc64aa12e0924f4262d3575082674c1db82af4552cda2567d8129799f7f1af"
+  "bytes": 17846,
+  "sha256": "c537f7dcd9b918dfb6b8b79ba2b41b26077ed3269f0909488d5401754534c440"
  },
  "execution_traces": {
   "path": "reports/execution_traces.json",
   "role": "question-answer records with full traces for the five scenarios",
   "present": true,
-  "bytes": 122618,
-  "sha256": "1929f66fdea02da0f21f91490c89ffa899fd46fef9a793138745c3fb2573407f"
+  "bytes": 139231,
+  "sha256": "dbe90cf3d7de6f35a87abb17987d9aab96b064bfd358b7d3407e8c4b7be4434a"
  },
  "source_code": [
+  {
+   "path": "scripts/fetch_fundamentals.py",
+   "role": "source",
+   "present": true,
+   "bytes": 11277,
+   "sha256": "236f204c2afcc577fe4804298568312b7dfd0162709a387109d6cbc6ee5c4fc9"
+  },
+  {
+   "path": "scripts/make_zip.py",
+   "role": "source",
+   "present": true,
+   "bytes": 1281,
+   "sha256": "0ff06d9ec7a9476333a92442ce68b69940ac23dfd5a80b46310dee73e3f92d5e"
+  },
+  {
+   "path": "src/fundamental_records.json",
+   "role": "source",
+   "present": true,
+   "bytes": 20862,
+   "sha256": "a37c36d9d4616ef04688867daa91c8e67ae8f6f82a75b75f29968c2a3ad9ded3"
+  },
   {
    "path": "README.md",
    "role": "source",
    "present": true,
-   "bytes": 14117,
-   "sha256": "637c91b76616a9a33be10aa44bc6e9d517ebe68e6cd328f2f33173a7dca6dd79"
+   "bytes": 15056,
+   "sha256": "eaaa5ae9e8459f11c599928a56a0ea56607295663006bb049c3f93ef9683de84"
   },
   {
    "path": "notebooks/05_local_llm_finetuning.ipynb",
@@ -115,8 +136,8 @@
    "path": "scripts/make_rag_file.py",
    "role": "source",
    "present": true,
-   "bytes": 8636,
-   "sha256": "df15109bbc35468d1b4b4f8804d03f40fa6d0a88b844110bdd50091cf6b1b725"
+   "bytes": 8936,
+   "sha256": "531e3594a3d9aad36b0012159bf9e739fe5052ea85a5a737b83fc35e18755865"
   },
   {
    "path": "scripts/make_report_evidence.py",
@@ -129,8 +150,8 @@
    "path": "scripts/make_slides.py",
    "role": "source",
    "present": true,
-   "bytes": 9816,
-   "sha256": "2bd60d6620bf3b6b52be660fa210a43b4abaea9787b4bb4f4d5f7687f01271ea"
+   "bytes": 10158,
+   "sha256": "602a8ddf48f80fc7e26f50338b16847c79132433eee7abcf708334b536870fab"
   },
   {
    "path": "scripts/make_submission.py",
@@ -158,7 +179,7 @@
    "role": "source",
    "present": true,
    "bytes": 2559,
-   "sha256": "34a53f25f40e284809975dd1b0ec772e699272c604182915bcfb32010557e058"
+   "sha256": "aeef3f95103ba8246c42de0a31b5875eb1d3f32952bea6e766407f7792d8a905"
   },
   {
    "path": "scripts/run_strategy_variants.py",
@@ -199,8 +220,8 @@
    "path": "src/config.py",
    "role": "source",
    "present": true,
-   "bytes": 1966,
-   "sha256": "cecac8cc1320b2c7e76e27a23cd70b399d5e4a387ff29c968e4342ff904df733"
+   "bytes": 2062,
+   "sha256": "4cb01a9d976d628b5f47d51930896cfd2d04f64cd2ea00ca3cf8e56d2a552e5b"
   },
   {
    "path": "src/context/__init__.py",
@@ -234,8 +255,8 @@
    "path": "src/data_pipeline.py",
    "role": "source",
    "present": true,
-   "bytes": 7050,
-   "sha256": "4134aff2bce585057e4abc802836ff1a3a86c79d23f7e91e15d30db2443134ff"
+   "bytes": 8899,
+   "sha256": "08c62c4b6811a3e0f83c6ef74a80264da6669f053add4470d784104d4a7fde4d"
   },
   {
    "path": "src/experiments/__init__.py",
@@ -304,8 +325,8 @@
    "path": "src/fundamentals.py",
    "role": "source",
    "present": true,
-   "bytes": 11521,
-   "sha256": "b2b3fe6cfa7aa5f502f73e6db4bdd254b97cd8cd35bfb4090208e03469a85ad8"
+   "bytes": 3508,
+   "sha256": "4e6f4030d688089e6c11bec5efca83dda85d23125ebbec8597d21f1b7f9ab076"
   },
   {
    "path": "src/harness/__init__.py",
@@ -339,8 +360,8 @@
    "path": "src/harness/quality.py",
    "role": "source",
    "present": true,
-   "bytes": 6611,
-   "sha256": "2c8a738b1d05b769332fb3680bd729377b5c16eced4317d59f4730dce4bd5929"
+   "bytes": 7197,
+   "sha256": "0ea561c6bd861f00181bc4f97b64acbaf041936c724a4acb6cfc6bace47907dc"
   },
   {
    "path": "src/harness/replay.py",
@@ -367,8 +388,8 @@
    "path": "src/llm/agent.py",
    "role": "source",
    "present": true,
-   "bytes": 22368,
-   "sha256": "8497d4ba1b2b1dbbd656e5a578d925cddd45a60a88774131cda6cde7a819cac6"
+   "bytes": 31911,
+   "sha256": "97ac31b6ce417e7f530bbb8230c73811f161a1d79b9c36a53931b973fe9b239f"
   },
   {
    "path": "src/llm/build_corpus.py",
@@ -409,36 +430,8 @@
    "path": "src/llm/infer.py",
    "role": "source",
    "present": true,
-   "bytes": 3619,
-   "sha256": "4c849db95331b3d466ea0ceed7ee7afcaf53cf07d008f691daf3a9687d09eb35"
-  },
-  {
-   "path": "src/llm/mascot/idle.jpg",
-   "role": "source",
-   "present": true,
-   "bytes": 28682,
-   "sha256": "af09b05b2150be8989166d051780b6334473368e64205c6b5808567a663c8fa8"
-  },
-  {
-   "path": "src/llm/mascot/investigate.jpg",
-   "role": "source",
-   "present": true,
-   "bytes": 36671,
-   "sha256": "724bd193ca175a0bf80ff0dd4cbf2b701a50e7bf119a0784dd74990f2aab6b32"
-  },
-  {
-   "path": "src/llm/mascot/thinking.jpg",
-   "role": "source",
-   "present": true,
-   "bytes": 37906,
-   "sha256": "07d388711d75b6ed4fabac62224877861689c8605a58f3c586fcbb3a8762ddba"
-  },
-  {
-   "path": "src/llm/mascot/verified.jpg",
-   "role": "source",
-   "present": true,
-   "bytes": 36812,
-   "sha256": "108220e910b7a3d7bbd0e7af1790bfe779656329e542b673c1bf9970b3b55603"
+   "bytes": 4289,
+   "sha256": "0c6c50e057caa22c1d359b5ff0a1013d00df4e1ded553d8678bf4754770e32fb"
   },
   {
    "path": "src/llm/prepare_reviewed_records.py",
@@ -458,8 +451,8 @@
    "path": "src/llm/tool_loop.py",
    "role": "source",
    "present": true,
-   "bytes": 6957,
-   "sha256": "f8534b142387fc8e3b048ab61c4f2eb4c32e599118e821eb49c298e3f5cff961"
+   "bytes": 7554,
+   "sha256": "d23358121a55940a55c439942d1f895754dc2f3e04fc0c3f490da98b2af1122c"
   },
   {
    "path": "src/llm/training_data.py",
@@ -472,15 +465,15 @@
    "path": "src/llm/web.py",
    "role": "source",
    "present": true,
-   "bytes": 8275,
-   "sha256": "bf956f95c4694938a7c45aaf21b4eaa0d3a4edcba066654b8553964353eec183"
+   "bytes": 12236,
+   "sha256": "60d6fadbc676aeb9d574796c69947ace94c5f21ab4b1686aafd427971cdbfe4e"
   },
   {
    "path": "src/llm/web_page.html",
    "role": "source",
    "present": true,
-   "bytes": 12130,
-   "sha256": "1c01630e27ba1012827a7c124de38119cbb21bd8b597f40b05c4b525b64cd120"
+   "bytes": 44220,
+   "sha256": "8f0c8d308429648794eb78515a55852f676970e5d606d6237a8228b026aea3b6"
   },
   {
    "path": "src/macro.py",
@@ -507,8 +500,8 @@
    "path": "src/mcp_tools/research.py",
    "role": "source",
    "present": true,
-   "bytes": 24542,
-   "sha256": "863942405e0aa8d4a14cd419f008c9ee69624ae7f87dfceeeecea5a01024aa9c"
+   "bytes": 26253,
+   "sha256": "7e5ca5bf0c7bb8b895bfec51a4653e30cdfad1f9c35c5d76244f63269398dd79"
   },
   {
    "path": "src/mcp_tools/serialization.py",
@@ -528,15 +521,15 @@
    "path": "src/mcp_tools/tools.py",
    "role": "source",
    "present": true,
-   "bytes": 11081,
-   "sha256": "373cfaa8499c3c23568b109d0fcb99645fd3766b4cd46baa0d77df28ad9ca84e"
+   "bytes": 11079,
+   "sha256": "e92c6b8fd5008c975d288ca43d5013518d2689371d5446fee0363e3cb182bcd5"
   },
   {
    "path": "src/scenarios/fundamental_reaction.py",
    "role": "source",
    "present": true,
    "bytes": 8807,
-   "sha256": "86ce6645d3593aa087de24a9ea18c5c4e148f8d9cf61af2a56c571e58a44df97"
+   "sha256": "3ccafa9d5e98085cbf0deb28d82b16869f8caf485223268768b37427c9667555"
   },
   {
    "path": "src/scenarios/sector_laggard.py",
@@ -577,8 +570,8 @@
    "path": "src/universe.py",
    "role": "source",
    "present": true,
-   "bytes": 5078,
-   "sha256": "72547bcbaabfc93d4986c129f33133e157ba102bfaa35c1ecdea2790fb261c32"
+   "bytes": 5710,
+   "sha256": "6d5e7a35dab4385d1eaa7ef987ae36f354abad83f4eb3da28da8096f329a1ec3"
   },
   {
    "path": "tests/__init__.py",
@@ -605,8 +598,8 @@
    "path": "tests/test_report_docs.py",
    "role": "source",
    "present": true,
-   "bytes": 6458,
-   "sha256": "e2ef5e5323cea8ab367bf71ce7c4df1511962de4718253aa2014cb1fa6681bec"
+   "bytes": 6900,
+   "sha256": "fc96f52b2057c7643285e9b6e7d3b3d75cd007f4510f6420b73933cb01b764b4"
   },
   {
    "path": "tests/test_task3_harness.py",
@@ -626,22 +619,22 @@
    "path": "tests/test_task5_agent.py",
    "role": "source",
    "present": true,
-   "bytes": 18710,
-   "sha256": "864a6045e594bf58564765ad489f5d8b94c468ff14f0f223081d8b143f0717cf"
+   "bytes": 27370,
+   "sha256": "6b3c0b50de5b3a526df5ca13e95a56f73abafb5ec68ea0dd4e6c09b92ab90d2b"
   },
   {
    "path": "tests/test_task5_local_llm.py",
    "role": "source",
    "present": true,
-   "bytes": 8910,
-   "sha256": "3e5b2b43f3e478f159b65b8c3c11d2df5664f4b3c1c3bd278d83749b9cda94b1"
+   "bytes": 8912,
+   "sha256": "54c3678f9fd68e8b42ba96a04649cdb16577da53ca731caaf46ab68159d066e0"
   },
   {
    "path": "tests/test_web.py",
    "role": "source",
    "present": true,
-   "bytes": 3887,
-   "sha256": "8f6e8df65d44ca2a7d2874207152c8d16c171d8449e2f38fb18b1441c68b358d"
+   "bytes": 6939,
+   "sha256": "a7164096b87633d91382e0f771675955c96f1ac56d99a9cc53a4fa686013bb24"
   }
  ]
 }

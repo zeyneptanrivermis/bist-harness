@@ -8,7 +8,7 @@ Perakende grubunda (BIMAS, MGROS, MAVI) son 20 işlem gününde sektör medyanı
 
 ## 2. Hangi sayı seti kullanılır (karar)
 
-Repoda iki farklı hesap vardı ve birbirini yalanlıyor gibi görünüyordu: Task 1 belgesindeki **746 olay** ve örnek cevaplardaki **494 olay**. Bunlar **farklı tanımlardır**, biri diğerinin hatası değildir:
+Repoda iki farklı hesap vardı ve birbirini yalanlıyor gibi görünüyordu: Task 1 belgesindeki **746 olay** ve örnek cevaplardaki **489 olay**. Bunlar **farklı tanımlardır**, biri diğerinin hatası değildir:
 
 | | Task 1 motoru (`evaluate_laggard_catchup`) | Araç (`rank_sector_relative_strength`) |
 |---|---|---|
@@ -20,7 +20,7 @@ Repoda iki farklı hesap vardı ve birbirini yalanlıyor gibi görünüyordu: Ta
 
 **Bu raporun ana sayı seti araçtan gelir** (`reports/evidence/sector_retail.json`), çünkü: (1) soruya doğrudan cevap verir, (2) analiz tarihinde kesilmiştir, (3) bağımsız dönem sayısı verir, (4) modelin ve harness'in kullandığı yoldur.
 
-Task 1 motoru yalnızca **tutarlılık kontrolü** olarak kullanılır (§5). Önemli düzeltme: Task 1 belgesindeki **746 olay ve %52,41 / %53,75 / %55,83** sayıları, fiyat önbelleğinin 2026-09-30'a kadar uzanan hâliyle üretilmişti; son sinyal günü 2026-09-11'e kadar çıkıyor. Yani **analiz tarihinden sonraki fiyatlar** kullanılmıştı (ileri bakış). Veri 2026-09-10'da kesilince 743 olay ve %52,7 / %54,1 / %55,9 çıkıyor.
+Task 1 motoru yalnızca **tutarlılık kontrolü** olarak kullanılır (§5). Önemli düzeltme: Task 1 belgesindeki **746 olay ve %52,41 / %53,75 / %55,83** sayıları, fiyat önbelleğinin 2026-09-30'a kadar uzanan hâliyle üretilmişti; son sinyal günü 2026-09-11'e kadar çıkıyor. Yani **analiz tarihinden sonraki fiyatlar** kullanılmıştı (ileri bakış). Veri 2026-09-10'da kesilince 743 olay ve %53,1 / %54,3 / %55,9 çıkıyor.
 
 ## 3. Mevcut durum (2026-09-10, 20 günlük pencere)
 
@@ -40,39 +40,41 @@ Benzer geriliğin tanımı: gruptan en az %1,62 geride kalma. Giriş t+1'de, ç�
 
 | Ufuk | Olay | Tamamlanmayan (hariç) | Bağımsız dönem | İsabet | Yanlış pozitif | Medyan fazla getiri |
 |---|---|---|---|---|---|---|
-| 5 gün | 499 | 5 | 53 | %49,7 | %50,3 | %−0,02 |
-| 10 gün | 494 | 10 | 53 | %51,8 | %48,2 | %+0,21 |
-| 20 gün | 484 | 20 | 53 | %45,9 | %54,1 | %−0,60 |
+| 5 gün | 494 | 5 | 52 | %49,0 | %51,0 | %−0,09 |
+| 10 gün | 489 | 10 | 52 | %51,3 | %48,7 | %+0,17 |
+| 20 gün | 479 | 20 | 52 | %44,9 | %55,1 | %−0,70 |
 
-**Dikkat:** 494 sayısı **10 günlük ufkun** olay sayısıdır, 5 günde 499, 20 günde 484 olay vardır.
+**Dikkat:** 489 sayısı **10 günlük ufkun** olay sayısıdır, 5 günde 494, 20 günde 479 olay vardır. (Önceki sürümdeki 499/494/484, 27–29 Mayıs 2026 bayram günleri işlem günü sanıldığı için farklıydı.)
 
-Olaylar ardışık günlerde tekrar eder, bu yüzden bağımsız bilgi 53 dönemdir (olaylar değil). 53 dönemde bile isabet oranları yazı-tura düzeyinde (%46–52) ve ufka göre işaret değiştiriyor (20 günde %45,9 < %50).
+Olaylar ardışık günlerde tekrar eder, bu yüzden bağımsız bilgi 52 dönemdir (olaylar değil). 52 dönemde bile isabet oranları yazı-tura düzeyinde (%45–51) ve ufka göre işaret değiştiriyor (20 günde %44,9 < %50).
 
 ## 5. Tutarlılık kontrolü: tüm evrende Task 1 motoru (2026-09-10'da kesilmiş)
 
 | | Değer |
 |---|---|
 | Olay | 743 (12 hisse, 6 sektör) |
-| Bağımsız dönem (28 takvim günü ara, hisse bazında) | 91 |
-| 5 gün isabet (n=738) | %52,7, medyan fazla getiri %+0,18 |
-| 10 gün isabet (n=737) | %54,1, medyan fazla getiri %+0,53 |
-| 20 gün isabet (n=737) | %55,9, medyan fazla getiri %+1,24 |
+| Bağımsız dönem (28 takvim günü ara, hisse bazında) | 115 |
+| 5 gün isabet (n=738) | %53,1, medyan fazla getiri %+0,26 |
+| 10 gün isabet (n=737) | %54,3, medyan fazla getiri %+0,53 |
+| 20 gün isabet (n=737) | %55,9, medyan fazla getiri %+1,23 |
 
-Olaylar yalnızca 2 veya daha fazla hissesi olan 6 sektörde oluşur (Electric Utilities 167, Automotive 144, Basic Metals / Steel 144, Transportation / Airlines 108, Retail Trade 106, Telecommunications 74). Bu daha sıkı tanımla (sektör güçlü + hisse geride) isabet oranları biraz daha yüksek (%53–56) ama yine zayıf; 91 bağımsız dönemin istatistiksel gücü sınırlı.
+Olaylar yalnızca 2 veya daha fazla hissesi olan 6 sektörde oluşur (Electric Utilities 167, Basic Metals / Steel 145, Automotive 142, Transportation / Airlines 109, Retail Trade 106, Telecommunications 74). Bu daha sıkı tanımla (sektör güçlü + hisse geride) isabet oranları biraz daha yüksek (%53–56) ama yine zayıf; 115 bağımsız dönemin istatistiksel gücü sınırlı.
 
 ## 6. Etiket kararı
 
-**`POTENTIAL_CATCH_UP_CANDIDATE` verilemez.** Araç durumu `INVESTIGATE` verir. Gerekçeler:
+**`POTENTIAL_CATCH_UP_CANDIDATE` verilemez.** Araç durumu `WATCH` verir. Gerekçeler:
 - Etiket için gerilik en az −%3 olmalı: MAVI −%3,25 ile eşiğin hemen üstünde.
-- 10 günlük isabet en az %55 olmalı: **%51,8**.
-- Bağımsız dönem en az 10 olmalı: 53 (karşılanıyor).
-- Hissenin temel verisi olmalı: **MAVI için temel veri kaydı yok**, bu yüzden "yapısal gerilik geçici gerilikten ayrılamıyor" uyarısı çıkıyor (temel veri yalnızca 5 hisse için var).
+- 10 günlük isabet en az %55 olmalı: **%51,3** (karşılanmıyor).
+- Bağımsız dönem en az 10 olmalı: 52 (karşılanıyor).
+- Hissenin temel verisi olmalı: MAVI için KAP raporlarından 10 çeyrek var (karşılanıyor).
 
 Makro açıklama: aracın uyarısı, FX/faiz etkisini görmek için `get_macro_context` çağrılması gerektiğini söyler; bu raporda yapılmadı.
 
-## 7. Bankacılık sınırlaması
+## 7. Bankacılık
 
-Banking sektöründe evrende yalnızca AKBNK var. Araç "en az 2 hisse gerekir" uyarısıyla `available: false` döner (`reports/evidence/sector_banking.json`). Bankacılık sektörü bu yöntemle **sıralanamaz**.
+Evrende (şartname bölüm 5) tek banka AKBNK'dır. Şartnamenin bankacılık örneğindeki GARAN, ISCTR ve YKBNK yalnızca sektör sıralamasında **akran** olarak kullanılır; evrene eklenmez, başka hiçbir araç onları kabul etmez ve çıktı bunu uyarı olarak söyler.
+
+2026-09-10'da 20 günlük grup medyanı %3,7: YKBNK %1,9 (fark %−1,8), GARAN %2,9 (fark %−0,7), AKBNK %4,4 (fark %0,7), ISCTR %9,8 (fark %6,2). En geride YKBNK. Benzer gerilikler 5, 10 ve 20 günde %55,0, %54,1, %57,5 kapandı (919 olay, 84 bağımsız dönem). Bankalar için endüstriyel oranlar anlamlı olmadığından temel veri yoktur; durum `INVESTIGATE` (`reports/evidence/sector_banking.json`).
 
 ## 8. Sınırlamalar
 

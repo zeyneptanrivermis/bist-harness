@@ -24,7 +24,7 @@ from src.macro import ALL_SERIES, FX_SYMBOLS, load_macro_series
 from src.mcp_tools.serialization import json_safe
 from src.scenarios.fundamental_reaction import align_financial_disclosure_dates, calculate_quarterly_changes
 from src.scenarios.technical_reversals import compare_single_vs_combined_reversals, detect_reversal_events
-from src.universe import get_universe_df
+from src.universe import REFERENCE_PEERS, SECTOR_ALIASES, get_universe_df
 from src.config import DEFAULT_COMMISSION_RATE, DEFAULT_SLIPPAGE_RATE
 
 ROUNDTRIP_COST = 2.0 * (DEFAULT_COMMISSION_RATE + DEFAULT_SLIPPAGE_RATE)
@@ -81,6 +81,13 @@ def detect_reversal_events_summary(ticker: str, as_of: str, start_date: Optional
         out["warnings"].append(f"Small sample: {len(base)} events (fewer than {SMALL_SAMPLE}).")
     out["by_horizon"] = {f"{h}d": {**_stat(base[f"Fwd_{h}d_Return"]), "hit_rate": _r(base[f"Fwd_{h}d_Hit"].dropna().mean()) if base[f"Fwd_{h}d_Hit"].notna().any() else None}
                          for h in (1, 3, 5, 10)}
+    kind = None if base.empty else base["Event_Direction_Bias"].iloc[0]
+    if kind in ("BEARISH", "NEUTRAL") and len(complete):  # "hit" does not mean "the price rose" for these events, so say what it means
+        rise = _r((complete["Fwd_5d_Return"] > 0).mean())
+        counts = "falls, not rises" if kind == "BEARISH" else "moves above 1% in either direction, not rises"
+        out["rise_rate_5d"] = rise
+        out["direction_note"] = f"Hit rates here count {counts}: 5 days later the price had risen in {rise * 100:.1f}% of {len(complete)} cases."
+        out["warnings"].insert(0, out["direction_note"])
     comparison = compare_single_vs_combined_reversals(events, base_event=event, target_horizon=5)
     out["combined_conditions"] = [{"condition": r["Condition"], "n": int(r["Sample_Count"]), "hit_rate_5d": _r(r["Win_Rate"]), "mean_5d": _r(r["Mean_Return"])}
                                   for r in json_safe(comparison)] if not comparison.empty else []
@@ -88,7 +95,7 @@ def detect_reversal_events_summary(ticker: str, as_of: str, start_date: Optional
     if thin:
         out["warnings"].append(f"Small sample: fewer than {MIN_EPISODES} events in " + "; ".join(thin) + ". Their hit rates are anecdotal.")
     hit5 = out["by_horizon"]["5d"]["hit_rate"]
-    out["suggested_status"] = "INVESTIGATE" if len(complete) < 10 else "TECHNICAL_REVERSAL_CANDIDATE" if (hit5 or 0) >= 0.6 else "WATCH"
+    out["suggested_status"] = "INVESTIGATE" if len(complete) < 10 else "TECHNICAL_REVERSAL_CANDIDATE" if (hit5 or 0) >= 0.6 and kind != "NEUTRAL" else "WATCH"
     return out
 
 
@@ -149,7 +156,7 @@ def _pattern_significant(period: dict[str, Any], alpha: float) -> Optional[bool]
 
 
 def test_weekday_pattern_summary(ticker: str, as_of: str, pattern: str = "weekday", start_date: Optional[str] = None,
-                                 end_date: Optional[str] = None, oos_start_date: Optional[str] = None) -> dict[str, Any]:
+                                 end_date: Optional[str] = None, oos_start_date: Optional[str] = None, oos_end_date: Optional[str] = None) -> dict[str, Any]:
     end = _end(as_of, end_date)
     frame = _px(ticker, as_of)
     in_end = end if not oos_start_date else min(end, str((pd.Timestamp(oos_start_date) - pd.Timedelta(days=1)).date()))
@@ -161,8 +168,9 @@ def test_weekday_pattern_summary(ticker: str, as_of: str, pattern: str = "weekda
     sig_in = _pattern_significant(out["in_sample"], alpha)
     sig_out = None
     if oos_start_date:
-        oos = frame.loc[frame.index >= pd.Timestamp(oos_start_date)]
-        out["out_of_sample"] = {"period": {"start": oos_start_date, "end": as_of}, **_weekday_period(oos, pattern)}
+        oos_end = _end(as_of, oos_end_date)
+        oos = frame.loc[(frame.index >= pd.Timestamp(oos_start_date)) & (frame.index <= pd.Timestamp(oos_end))]
+        out["out_of_sample"] = {"period": {"start": oos_start_date, "end": oos_end}, **_weekday_period(oos, pattern)}
         sig_out = _pattern_significant(out["out_of_sample"], alpha)
     n_in = out["in_sample"].get("occurrences", 0)
     if n_in and n_in < 10:
@@ -175,10 +183,12 @@ def test_weekday_pattern_summary(ticker: str, as_of: str, pattern: str = "weekda
 
 # --- sector relative strength (Scenario 1) --------------------------------------------------------
 def resolve_peers(tickers: Optional[list[str]], sector: Optional[str]) -> list[str]:
-    universe = get_universe_df()
+    universe = pd.concat([get_universe_df(), pd.DataFrame(REFERENCE_PEERS)], ignore_index=True)
     if tickers:
         return [t for t in tickers if t in set(universe["ticker"])]
-    key = (sector or "").lower().rstrip("s")
+    key = (sector or "").lower().strip().removesuffix(" sector").rstrip("s")
+    if key in SECTOR_ALIASES:
+        return universe[universe["sector"].isin(SECTOR_ALIASES[key])]["ticker"].tolist()
     return universe[universe["sector"].str.lower().str.contains(key, regex=False)]["ticker"].tolist() if key else []
 
 
@@ -196,8 +206,12 @@ def rank_sector_relative_strength_summary(as_of: str, tickers: Optional[list[str
     out = _base("rank_sector_relative_strength", as_of, start_date, end, peers=peers, horizon_days=horizon_days, window_end=str(px.index[-1].date()),
                 peer_median_return=_r(ret.iloc[-1].median()),
                 ranking=[{"ticker": t, "return": _r(ret.iloc[-1][t]), "lag_gap": _r(v), "rank": i + 1} for i, (t, v) in enumerate(now.items())], most_lagging=worst)
+    extra = [t for t in peers if t in {p["ticker"] for p in REFERENCE_PEERS}]
+    if extra:
+        out["warnings"].append(f"{', '.join(extra)} are reference peers outside the study universe, used for this ranking only.")
     thr = min(0.03, abs(now.iloc[0]) / 2)  # "similar" lag: at least half as deep as the current one, never shallower than 3%
     start = pd.Timestamp(start_date or px.index[0])
+    out["period"]["start"] = str(start.date())  # stated even when the plan left it open
     out["lag_threshold"] = _r(thr)
     stats_by_h: dict[str, Any] = {}
     for h in (5, 10, 20):
@@ -228,6 +242,7 @@ def rank_sector_relative_strength_summary(as_of: str, tickers: Optional[list[str
     if h10["independent_episodes"] < MIN_EPISODES:
         out["warnings"].append(f"Small sample: {h10['independent_episodes']} independent episodes.")
     ok = now.iloc[0] <= -0.03 and (h10["hit_rate"] or 0) >= 0.55 and h10["independent_episodes"] >= MIN_EPISODES and has_fund
+    out["warnings"].append(f"{worst} {'can' if ok else 'cannot'} be labeled POTENTIAL_CATCH_UP_CANDIDATE on this evidence.")
     out["suggested_status"] = "POTENTIAL_CATCH_UP_CANDIDATE" if ok else "INVESTIGATE" if (h10["independent_episodes"] < MIN_EPISODES or not has_fund) else "WATCH"
     return out
 
@@ -239,6 +254,9 @@ def _fund_tickers() -> list[str]:
 
 
 # --- fundamentals (Scenario 4) -----------------------------------------------------------------
+KAP_FUNDAMENTALS = "Figures are taken from the financial reports first published on KAP; EBITDA is computed from them."
+
+
 def _funds(ticker: str, as_of: str) -> Optional[pd.DataFrame]:
     try:
         frame = get_fundamental_metrics(ticker)
@@ -256,7 +274,7 @@ def get_fundamental_metrics_summary(ticker: str, as_of: str) -> dict[str, Any]:
     out = _base("get_fundamental_metrics", as_of, None, as_of, ticker=ticker, quarters=[
         {"period": r["period"], "disclosed": str(r["kap_disclosure_date"].date()), "ebitda_margin": _r(r["ebitda_margin"]), "net_debt_to_annualized_ebitda": _r(r["net_debt_to_annualized_ebitda"], 2),
          "roe": _r(r["roe"])} for _, r in frame.iterrows()])
-    out["warnings"].append("Curated dataset: source identifiers are required before treating it as verified KAP evidence.")
+    out["warnings"].append(KAP_FUNDAMENTALS)
     out["suggested_status"] = "WATCH"
     return out
 
@@ -289,7 +307,7 @@ def calculate_fundamental_change_summary(ticker: str, as_of: str, start_date: Op
         e = events.loc[c["period"]] if c["period"] in events.index else None
         row = {"period": c["period"], "disclosed": str(c["kap_disclosure_date"].date()), "ebitda_margin": _r(c["ebitda_margin"]),
                "ebitda_margin_change_qoq": _r(c["EBITDA_Margin_Change_QoQ"]), "net_debt_to_annualized_ebitda": _r(c["net_debt_to_annualized_ebitda"], 2),
-               "nd_ebitda_change_qoq": _r(c["nd_change"], 2), "improving": bool(c["EBITDA_Margin_Change_QoQ"] > 0 and c["nd_change"] < 0)}
+               "nd_ebitda_change_qoq": _r(c["nd_change"], 2), "improving": bool(c["EBITDA_Margin_Change_QoQ"] > 0 and (c["nd_change"] < 0 or c["net_debt"] <= 0))}  # with net cash the ratio moves towards zero when EBITDA grows
         for h in (1, 5, 20):
             car, sector_excess = (e[f"Fwd_{h}d_CAR"] if e is not None else np.nan), None
             row[f"ret_{h}d"] = _r(e[f"Fwd_{h}d_Stock_Return"]) if e is not None else None
@@ -306,6 +324,7 @@ def calculate_fundamental_change_summary(ticker: str, as_of: str, start_date: Op
         out["warnings"].append(f"Incomplete post-disclosure windows by {end} (excluded from averages): {', '.join(incomplete)}.")
     if all(r["car_sector_5d"] is None for r in rows):
         out["warnings"].append("Sector-basket comparison unavailable: no sector peers with data.")
+    out["warnings"].append(KAP_FUNDAMENTALS)
     out["warnings"].append("Association only: no causal claim that better earnings raise the price.")
     groups = {}
     for label, flag in (("improving", True), ("other", False)):
@@ -380,6 +399,6 @@ def get_stock_history_summary(ticker: str, as_of: str, start_date: Optional[str]
 def check_data_quality_summary(ticker: str, as_of: str) -> dict[str, Any]:
     report = check_data_quality(load_ticker_data(ticker), as_of, metadata={"signal_shift": 1})
     out = _base("check_data_quality", as_of, None, as_of, ticker=ticker, gate_status=report.status, rows_evaluated=report.rows_evaluated,
-                issue_codes=[i.code for i in report.issues], fingerprint=report.data_fingerprint)
+                last_date=str(report.filtered_data.index.max().date()) if report.rows_evaluated else None, issue_codes=[i.code for i in report.issues], fingerprint=report.data_fingerprint)
     out["suggested_status"] = "ANALYSIS_UNSAFE" if report.status in {"HARD_BLOCK", "ANALYSIS_UNSAFE"} else "WATCH"
     return out

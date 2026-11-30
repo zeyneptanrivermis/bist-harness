@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-27T15:26:48+00:00",
+ "generated_at": "2026-11-30T14:04:02+00:00",
  "analysis_as_of_date": "2026-09-10",
  "model": {
   "backend": "huggingface-transformers",
@@ -11,8 +11,8 @@
   "max_new_tokens": 900,
   "temperature": 0,
   "do_sample": false,
-  "seed": null,
-  "note": "greedy decoding (argmax), no sampling: temperature 0, seed not used",
+  "seed": 42,
+  "note": "greedy decoding (argmax), no sampling; seed 42 is set before every generation",
   "libraries": {
    "torch": "2.15.0",
    "transformers": "5.23.0",
@@ -53,7 +53,7 @@
     "GENERATE_EXPLANATION",
     "LOG_AND_CLOSE"
    ],
-   "action": "INVESTIGATE",
+   "action": "WATCH",
    "evidence": [
     {
      "evidence_id": "E1",
@@ -85,8 +85,8 @@
        "end": "2026-09-10"
       },
       "warnings": [
-       "No fundamental records for MAVI: a structural lag cannot be separated from a temporary one.",
-       "Macro evidence is not part of this tool; the get_macro_context evidence shows whether FX or rates may explain the lag."
+       "Macro evidence is not part of this tool; the get_macro_context evidence shows whether FX or rates may explain the lag.",
+       "MAVI cannot be labeled POTENTIAL_CATCH_UP_CANDIDATE on this evidence."
       ],
       "peers": [
        "BIMAS",
@@ -120,32 +120,32 @@
       "lag_threshold": 0.0162,
       "historical_catch_up": {
        "5d": {
-        "events": 499,
+        "events": 494,
         "excluded_incomplete": 5,
-        "independent_episodes": 53,
-        "hit_rate": 0.497,
-        "false_positive_rate": 0.503,
-        "median_outperformance": -0.0002
+        "independent_episodes": 52,
+        "hit_rate": 0.4899,
+        "false_positive_rate": 0.5101,
+        "median_outperformance": -0.0009
        },
        "10d": {
-        "events": 494,
+        "events": 489,
         "excluded_incomplete": 10,
-        "independent_episodes": 53,
-        "hit_rate": 0.5182,
-        "false_positive_rate": 0.4818,
-        "median_outperformance": 0.0021
+        "independent_episodes": 52,
+        "hit_rate": 0.5133,
+        "false_positive_rate": 0.4867,
+        "median_outperformance": 0.0017
        },
        "20d": {
-        "events": 484,
+        "events": 479,
         "excluded_incomplete": 20,
-        "independent_episodes": 53,
-        "hit_rate": 0.4587,
-        "false_positive_rate": 0.5413,
-        "median_outperformance": -0.006
+        "independent_episodes": 52,
+        "hit_rate": 0.4489,
+        "false_positive_rate": 0.5511,
+        "median_outperformance": -0.007
        }
       },
-      "most_lagging_has_fundamental_records": false,
-      "suggested_status": "INVESTIGATE"
+      "most_lagging_has_fundamental_records": true,
+      "suggested_status": "WATCH"
      }
     },
     {
@@ -232,7 +232,7 @@
        "Total_Return": 0.8921,
        "Benchmark_Total_Return": 0.8879,
        "Alpha_vs_Benchmark": 0.0042,
-       "Sharpe_Ratio": -0.2563,
+       "Sharpe_Ratio": -0.2493,
        "Max_Drawdown": -0.2308,
        "Win_Rate": 0.5,
        "Total_Trades": 8.0
@@ -241,12 +241,17 @@
      }
     }
    ],
-   "raw_answer": "Status: INVESTIGATE.\nE1: The data-quality gate ran before any calculation and returned BIMAS PASS_WITH_WARNINGS, MGROS PASS_WITH_WARNINGS, MAVI PASS_WITH_WARNINGS.\nE2: Over the last 20 trading days to 2026-09-10 the peer median return is -1.8%; MAVI -5.1% (gap -3.2%), MGROS -1.8% (gap 0.0%), BIMAS 14.2% (gap 16.0%). The most lagging stock is MAVI. Since 2024-01-01, lags of at least 1.6% closed within 5, 10 and 20 days in 49.7%, 51.8% and 45.9% of cases (494 events, 53 independent episodes); 48.2% kept underperforming at 10 days (median outperformance 0.2%). Warning: No fundamental records for MAVI: a structural lag cannot be separated from a temporary one. Warning: Macro evidence is not part of this tool; the get_macro_context evidence shows whether FX or rates may explain the lag.\nE3: Macro context to 2026-09-10: USDTRY last 48.4873 (67.1% over the period, published 2026-09-10); EURTRY last 56.5100 (75.5% over the period, published 2026-09-10); TCMB_POLICY_RATE last 37.0000 (-17.8% over the period, published 2026-01-23); TUIK_CPI last 134.7500 (116.2% over the period, published 2026-09-03); FED_FUNDS last 3.6300 (-31.9% over the period, published 2026-09-01). For MAVI over 140 weeks, weekly correlation with USD/TRY is -0.20, mean return is 1.9% in 122 weeks when USD/TRY rose and 0.2% in 18 weeks when it did not.\nE4: The t+1, cost-aware supertrend_long_cash_t_plus_1 backtest for MAVI made 8 trades with total return 89.2% versus a benchmark return of 88.8%, Sharpe ratio -0.26, maximum drawdown -23.1%.\nEvidence IDs: E1, E2, E3, E4.\nLimitation: This is an educational, evidence-bound summary; it is not investment advice.",
-   "answer": "Status: INVESTIGATE.\nE1: The data-quality gate ran before any calculation and returned BIMAS PASS_WITH_WARNINGS, MGROS PASS_WITH_WARNINGS, MAVI PASS_WITH_WARNINGS.\nE2: Over the last 20 trading days to 2026-09-10 the peer median return is -1.8%; MAVI -5.1% (gap -3.2%), MGROS -1.8% (gap 0.0%), BIMAS 14.2% (gap 16.0%). The most lagging stock is MAVI. Since 2024-01-01, lags of at least 1.6% closed within 5, 10 and 20 days in 49.7%, 51.8% and 45.9% of cases (494 events, 53 independent episodes); 48.2% kept underperforming at 10 days (median outperformance 0.2%). Warning: No fundamental records for MAVI: a structural lag cannot be separated from a temporary one. Warning: Macro evidence is not part of this tool; the get_macro_context evidence shows whether FX or rates may explain the lag.\nE3: Macro context to 2026-09-10: USDTRY last 48.4873 (67.1% over the period, published 2026-09-10); EURTRY last 56.5100 (75.5% over the period, published 2026-09-10); TCMB_POLICY_RATE last 37.0000 (-17.8% over the period, published 2026-01-23); TUIK_CPI last 134.7500 (116.2% over the period, published 2026-09-03); FED_FUNDS last 3.6300 (-31.9% over the period, published 2026-09-01). For MAVI over 140 weeks, weekly correlation with USD/TRY is -0.20, mean return is 1.9% in 122 weeks when USD/TRY rose and 0.2% in 18 weeks when it did not.\nE4: The t+1, cost-aware supertrend_long_cash_t_plus_1 backtest for MAVI made 8 trades with total return 89.2% versus a benchmark return of 88.8%, Sharpe ratio -0.26, maximum drawdown -23.1%.\nEvidence IDs: E1, E2, E3, E4.\nLimitation: This is an educational, evidence-bound summary; it is not investment advice.",
-   "answer_source": "model",
-   "violations": [],
-   "retry_answer": null,
-   "retry_violations": null,
+   "raw_answer": "Status: INVESTIGATE.\nE1: The data-quality gate ran before any calculation and returned BIMAS PASS_WITH_WARNINGS, MGROS PASS_WITH_WARNINGS, MAVI PASS_WITH_WARNINGS.\nE2: Over the last 20 trading days to 2026-09-10 the peer median return is -1.8%; MAVI -5.1% (gap -3.2%), MGROS -1.8% (gap 0.0%), BIMAS 14.2% (gap 16.0%). The most lagging stock is MAVI. Since 2024-01-01, lags of at least 1.6% closed within 5, 10 and 20 days in 48.9%, 51.3% and 44.9% of cases (489 events, 52 independent episodes); 48.7% kept underperforming at 10 days (median outperformance 0.2%). Warning: Macro evidence is not part of this tool; the get_macro_context evidence shows whether FX or rates may explain the lag. Warning: MAVI cannot be labeled POTENTIAL_CATCH_UP_CANDIDATE on this evidence.\nE3: Macro context to 2026-09-10: USDTRY last 48.4873 (67.1% over the period, published 2026-09-10); EURTRY last 56.5100 (75.5% over the period, published 2026-09-10); TCMB_POLICY_RATE last 37.0000 (-17.8% over the period, published 2026-01-23); TUIK_CPI last 134.7500 (116.2% over the period, published 2026-09-03); FED_FUNDS last 3.6300 (-31.9% over the period, published 2026-09-01). For MAVI over 140 weeks, weekly correlation with USD/TRY is -0.20; mean weekly return is 0.2% in 122 weeks when USD/TRY rose and 1.9% in 18 weeks when it did not.\nE4: The t+1, cost-aware supertrend_long_cash_t_plus_1 backtest for MAVI made 8 trades with total return 89.2% versus a benchmark return of 88.8%, Sharpe ratio -0.25, maximum drawdown -23.1%.\nEvidence IDs: E1, E2, E3, E4.\nLimitation: This is an educational, evidence-bound summary; it is not investment advice.",
+   "answer": "Status: WATCH.\nE1: The data-quality gate ran before any calculation and returned BIMAS PASS_WITH_WARNINGS, MGROS PASS_WITH_WARNINGS, MAVI PASS_WITH_WARNINGS.\nE2: Over the last 20 trading days to 2026-09-10 the peer median return is -1.8%; MAVI -5.1% (gap -3.2%), MGROS -1.8% (gap 0.0%), BIMAS 14.2% (gap 16.0%). The most lagging stock is MAVI. Since 2024-01-01, lags of at least 1.6% closed within 5, 10 and 20 days in 49.0%, 51.3% and 44.9% of cases (489 events, 52 independent episodes); 48.7% kept underperforming at 10 days (median outperformance 0.2%). Warning: Macro evidence is not part of this tool; the get_macro_context evidence shows whether FX or rates may explain the lag. Warning: MAVI cannot be labeled POTENTIAL_CATCH_UP_CANDIDATE on this evidence.\nE3: Macro context to 2026-09-10: USDTRY last 48.4873 (67.1% over the period, published 2026-09-10); EURTRY last 56.5100 (75.5% over the period, published 2026-09-10); TCMB_POLICY_RATE last 37.0000 (-17.8% over the period, published 2026-01-23); TUIK_CPI last 134.7500 (116.2% over the period, published 2026-09-03); FED_FUNDS last 3.6300 (-31.9% over the period, published 2026-09-01). For MAVI over 140 weeks, weekly correlation with USD/TRY is -0.20; mean weekly return is 0.2% in 122 weeks when USD/TRY rose and 1.9% in 18 weeks when it did not.\nE4: The t+1, cost-aware supertrend_long_cash_t_plus_1 backtest for MAVI made 8 trades with total return 89.2% versus a benchmark return of 88.8%, Sharpe ratio -0.25, maximum drawdown -23.1%.\nEvidence IDs: E1, E2, E3, E4.\nLimitation: This is an educational, evidence-bound summary; it is not investment advice.",
+   "answer_source": "model_retry",
+   "violations": [
+    "unsupported_conclusion",
+    "numeric_hallucination",
+    "missing_key_numbers"
+   ],
+   "replan": null,
+   "retry_answer": "Status: WATCH.\nE1: The data-quality gate ran before any calculation and returned BIMAS PASS_WITH_WARNINGS, MGROS PASS_WITH_WARNINGS, MAVI PASS_WITH_WARNINGS.\nE2: Over the last 20 trading days to 2026-09-10 the peer median return is -1.8%; MAVI -5.1% (gap -3.2%), MGROS -1.8% (gap 0.0%), BIMAS 14.2% (gap 16.0%). The most lagging stock is MAVI. Since 2024-01-01, lags of at least 1.6% closed within 5, 10 and 20 days in 49.0%, 51.3% and 44.9% of cases (489 events, 52 independent episodes); 48.7% kept underperforming at 10 days (median outperformance 0.2%). Warning: Macro evidence is not part of this tool; the get_macro_context evidence shows whether FX or rates may explain the lag. Warning: MAVI cannot be labeled POTENTIAL_CATCH_UP_CANDIDATE on this evidence.\nE3: Macro context to 2026-09-10: USDTRY last 48.4873 (67.1% over the period, published 2026-09-10); EURTRY last 56.5100 (75.5% over the period, published 2026-09-10); TCMB_POLICY_RATE last 37.0000 (-17.8% over the period, published 2026-01-23); TUIK_CPI last 134.7500 (116.2% over the period, published 2026-09-03); FED_FUNDS last 3.6300 (-31.9% over the period, published 2026-09-01). For MAVI over 140 weeks, weekly correlation with USD/TRY is -0.20; mean weekly return is 0.2% in 122 weeks when USD/TRY rose and 1.9% in 18 weeks when it did not.\nE4: The t+1, cost-aware supertrend_long_cash_t_plus_1 backtest for MAVI made 8 trades with total return 89.2% versus a benchmark return of 88.8%, Sharpe ratio -0.25, maximum drawdown -23.1%.\nEvidence IDs: E1, E2, E3, E4.\nLimitation: This is an educational, evidence-bound summary; it is not investment advice.",
+   "retry_violations": [],
    "final_violations": [],
    "replay_log": "/Users/zeyneptanrivermis/Desktop/projects/bist-harness/data/analysis_logs/analysis_39c1dfd1a6048024.json",
    "human_review": {
@@ -264,21 +269,25 @@
      "max_new_tokens": 900,
      "temperature": 0,
      "do_sample": false,
-     "seed": null,
-     "note": "greedy decoding (argmax), no sampling: temperature 0, seed not used",
+     "seed": 42,
+     "note": "greedy decoding (argmax), no sampling; seed 42 is set before every generation",
      "libraries": {
       "torch": "2.15.0",
       "transformers": "5.23.0",
       "peft": "0.21.3"
      }
     },
-    "started_at": "2026-11-27T15:22:59.861+00:00",
-    "finished_at": "2026-11-27T15:23:58.840+00:00",
+    "data": {
+     "cutoff": "2026-09-10",
+     "sha256": "dd612ffa9a7d95c9619907d16471acb40bdbca11ac5097cdc491ca11ad5b1de6"
+    },
+    "started_at": "2026-11-30T13:59:20.330+00:00",
+    "finished_at": "2026-11-30T14:01:14.569+00:00",
     "model_calls": [
      {
       "step": "plan_tools",
-      "started_at": "2026-11-27T15:22:59.861+00:00",
-      "finished_at": "2026-11-27T15:23:06.146+00:00",
+      "started_at": "2026-11-30T13:59:20.330+00:00",
+      "finished_at": "2026-11-30T13:59:26.728+00:00",
       "messages": [
        {
         "role": "system",
@@ -289,12 +298,16 @@
         "content": "Question: In the retail sector (BIMAS, MGROS, MAVI), which stock lagged the sector median the most over the last 20 trading days up to 10.09.2026? Over 01.01.2024 - 10.09.2026, did similar lags close within 5, 10 and 20 days? Can the stock be labeled POTENTIAL_CATCH_UP_CANDIDATE?\nAs-of date: 2026-09-10"
        }
       ],
-      "output": "{\"tool_calls\": [{\"arguments\": {\"end_date\": \"2026-09-10\", \"horizon_days\": 20, \"sector\": \"retail\", \"start_date\": \"2024-01-01\"}, \"tool_name\": \"rank_sector_relative_strength\"}]}"
+      "output": "{\"tool_calls\": [{\"arguments\": {\"end_date\": \"2026-09-10\", \"horizon_days\": 20, \"sector\": \"retail\", \"start_date\": \"2024-01-01\"}, \"tool_name\": \"rank_sector_relative_strength\"}]}",
+      "usage": {
+       "input_tokens": 645,
+       "output_tokens": 67
+      }
      },
      {
       "step": "write_summary",
-      "started_at": "2026-11-27T15:23:06.341+00:00",
-      "finished_at": "2026-11-27T15:23:58.832+00:00",
+      "started_at": "2026-11-30T13:59:26.931+00:00",
+      "finished_at": "2026-11-30T14:00:18.472+00:00",
       "messages": [
        {
         "role": "system",
@@ -302,10 +315,42 @@
        },
        {
         "role": "user",
-        "content": "Question: In the retail sector (BIMAS, MGROS, MAVI), which stock lagged the sector median the most over the last 20 trading days up to 10.09.2026? Over 01.01.2024 - 10.09.2026, did similar lags close within 5, 10 and 20 days? Can the stock be labeled POTENTIAL_CATCH_UP_CANDIDATE?\nAs-of date: 2026-09-10\nCommitted evidence (JSON):\n[{\"as_of_date\": \"2026-09-10\", \"claim\": \"check_data_quality output at the cutoff.\", \"evidence_id\": \"E1\", \"source_tool\": \"check_data_quality\", \"values\": {\"available\": true, \"gate\": {\"BIMAS\": \"PASS_WITH_WARNINGS\", \"MAVI\": \"PASS_WITH_WARNINGS\", \"MGROS\": \"PASS_WITH_WARNINGS\"}, \"tool\": \"check_data_quality\", \"warnings\": []}}, {\"as_of_date\": \"2026-09-10\", \"claim\": \"rank_sector_relative_strength output at the cutoff.\", \"evidence_id\": \"E2\", \"source_tool\": \"rank_sector_relative_strength\", \"values\": {\"as_of_date\": \"2026-09-10\", \"available\": true, \"historical_catch_up\": {\"10d\": {\"events\": 494, \"excluded_incomplete\": 10, \"false_positive_rate\": 0.4818, \"hit_rate\": 0.5182, \"independent_episodes\": 53, \"median_outperformance\": 0.0021}, \"20d\": {\"events\": 484, \"excluded_incomplete\": 20, \"false_positive_rate\": 0.5413, \"hit_rate\": 0.4587, \"independent_episodes\": 53, \"median_outperformance\": -0.006}, \"5d\": {\"events\": 499, \"excluded_incomplete\": 5, \"false_positive_rate\": 0.503, \"hit_rate\": 0.497, \"independent_episodes\": 53, \"median_outperformance\": -0.0002}}, \"horizon_days\": 20, \"lag_threshold\": 0.0162, \"most_lagging\": \"MAVI\", \"most_lagging_has_fundamental_records\": false, \"peer_median_return\": -0.0181, \"peers\": [\"BIMAS\", \"MGROS\", \"MAVI\"], \"period\": {\"end\": \"2026-09-10\", \"start\": \"2024-01-01\"}, \"ranking\": [{\"lag_gap\": -0.0325, \"rank\": 1, \"return\": -0.0506, \"ticker\": \"MAVI\"}, {\"lag_gap\": 0.0, \"rank\": 2, \"return\": -0.0181, \"ticker\": \"MGROS\"}, {\"lag_gap\": 0.1602, \"rank\": 3, \"return\": 0.1421, \"ticker\": \"BIMAS\"}], \"suggested_status\": \"INVESTIGATE\", \"tool\": \"rank_sector_relative_strength\", \"warnings\": [\"No fundamental records for MAVI: a structural lag cannot be separated from a temporary one.\", \"Macro evidence is not part of this tool; the get_macro_context evidence shows whether FX or rates may explain the lag.\"], \"window_end\": \"2026-09-10\"}}, {\"as_of_date\": \"2026-09-10\", \"claim\": \"get_macro_context output at the cutoff.\", \"evidence_id\": \"E3\", \"source_tool\": \"get_macro_context\", \"values\": {\"as_of_date\": \"2026-09-10\", \"available\": true, \"fx_relationship\": {\"correlation_weekly\": -0.1962, \"mean_stock_return_when_usdtry_down\": 0.0193, \"mean_stock_return_when_usdtry_up\": 0.0016, \"ticker\": \"MAVI\", \"weeks\": 140, \"weeks_down\": 18, \"weeks_up\": 122}, \"period\": {\"end\": \"2026-09-10\", \"start\": \"2024-01-01\"}, \"series\": {\"EURTRY\": {\"change_pct\": 0.7547, \"first\": 32.2057, \"last\": 56.51, \"last_published\": \"2026-09-10\", \"observations\": 699}, \"FED_FUNDS\": {\"change_pct\": -0.3189, \"first\": 5.33, \"last\": 3.63, \"last_published\": \"2026-09-01\", \"observations\": 32}, \"TCMB_POLICY_RATE\": {\"change_pct\": -0.1778, \"first\": 45.0, \"last\": 37.0, \"last_published\": \"2026-01-23\", \"observations\": 11}, \"TUIK_CPI\": {\"change_pct\": 1.162, \"first\": 62.3273, \"last\": 134.75, \"last_published\": \"2026-09-03\", \"observations\": 32}, \"USDTRY\": {\"change_pct\": 0.6709, \"first\": 29.0181, \"last\": 48.4873, \"last_published\": \"2026-09-10\", \"observations\": 699}}, \"suggested_status\": \"INVESTIGATE\", \"tool\": \"get_macro_context\", \"unavailable_series\": [], \"warnings\": []}}, {\"as_of_date\": \"2026-09-10\", \"claim\": \"run_backtest output at the cutoff.\", \"evidence_id\": \"E4\", \"source_tool\": \"run_backtest\", \"values\": {\"as_of_date\": \"2026-09-10\", \"available\": true, \"metrics\": {\"Alpha_vs_Benchmark\": 0.0042, \"Benchmark_Total_Return\": 0.8879, \"Max_Drawdown\": -0.2308, \"Sharpe_Ratio\": -0.2563, \"Total_Return\": 0.8921, \"Total_Trades\": 8.0, \"Win_Rate\": 0.5}, \"period\": {\"end\": \"2026-09-10\", \"start\": \"2024-01-01\"}, \"strategy\": \"supertrend_long_cash_t_plus_1\", \"suggested_status\": \"WATCH\", \"ticker\": \"MAVI\", \"tool\": \"run_backtest\", \"warnings\": []}}]\n\nWrite a concise English research summary. Cite evidence IDs, do not add facts, and do not provide BUY/SELL advice."
+        "content": "Question: In the retail sector (BIMAS, MGROS, MAVI), which stock lagged the sector median the most over the last 20 trading days up to 10.09.2026? Over 01.01.2024 - 10.09.2026, did similar lags close within 5, 10 and 20 days? Can the stock be labeled POTENTIAL_CATCH_UP_CANDIDATE?\nAs-of date: 2026-09-10\nCommitted evidence (JSON):\n[{\"as_of_date\": \"2026-09-10\", \"claim\": \"check_data_quality output at the cutoff.\", \"evidence_id\": \"E1\", \"source_tool\": \"check_data_quality\", \"values\": {\"available\": true, \"gate\": {\"BIMAS\": \"PASS_WITH_WARNINGS\", \"MAVI\": \"PASS_WITH_WARNINGS\", \"MGROS\": \"PASS_WITH_WARNINGS\"}, \"tool\": \"check_data_quality\", \"warnings\": []}}, {\"as_of_date\": \"2026-09-10\", \"claim\": \"rank_sector_relative_strength output at the cutoff.\", \"evidence_id\": \"E2\", \"source_tool\": \"rank_sector_relative_strength\", \"values\": {\"as_of_date\": \"2026-09-10\", \"available\": true, \"historical_catch_up\": {\"10d\": {\"events\": 489, \"excluded_incomplete\": 10, \"false_positive_rate\": 0.4867, \"hit_rate\": 0.5133, \"independent_episodes\": 52, \"median_outperformance\": 0.0017}, \"20d\": {\"events\": 479, \"excluded_incomplete\": 20, \"false_positive_rate\": 0.5511, \"hit_rate\": 0.4489, \"independent_episodes\": 52, \"median_outperformance\": -0.007}, \"5d\": {\"events\": 494, \"excluded_incomplete\": 5, \"false_positive_rate\": 0.5101, \"hit_rate\": 0.4899, \"independent_episodes\": 52, \"median_outperformance\": -0.0009}}, \"horizon_days\": 20, \"lag_threshold\": 0.0162, \"most_lagging\": \"MAVI\", \"most_lagging_has_fundamental_records\": true, \"peer_median_return\": -0.0181, \"peers\": [\"BIMAS\", \"MGROS\", \"MAVI\"], \"period\": {\"end\": \"2026-09-10\", \"start\": \"2024-01-01\"}, \"ranking\": [{\"lag_gap\": -0.0325, \"rank\": 1, \"return\": -0.0506, \"ticker\": \"MAVI\"}, {\"lag_gap\": 0.0, \"rank\": 2, \"return\": -0.0181, \"ticker\": \"MGROS\"}, {\"lag_gap\": 0.1602, \"rank\": 3, \"return\": 0.1421, \"ticker\": \"BIMAS\"}], \"suggested_status\": \"WATCH\", \"tool\": \"rank_sector_relative_strength\", \"warnings\": [\"Macro evidence is not part of this tool; the get_macro_context evidence shows whether FX or rates may explain the lag.\", \"MAVI cannot be labeled POTENTIAL_CATCH_UP_CANDIDATE on this evidence.\"], \"window_end\": \"2026-09-10\"}}, {\"as_of_date\": \"2026-09-10\", \"claim\": \"get_macro_context output at the cutoff.\", \"evidence_id\": \"E3\", \"source_tool\": \"get_macro_context\", \"values\": {\"as_of_date\": \"2026-09-10\", \"available\": true, \"fx_relationship\": {\"correlation_weekly\": -0.1962, \"mean_stock_return_when_usdtry_down\": 0.0193, \"mean_stock_return_when_usdtry_up\": 0.0016, \"ticker\": \"MAVI\", \"weeks\": 140, \"weeks_down\": 18, \"weeks_up\": 122}, \"period\": {\"end\": \"2026-09-10\", \"start\": \"2024-01-01\"}, \"series\": {\"EURTRY\": {\"change_pct\": 0.7547, \"first\": 32.2057, \"last\": 56.51, \"last_published\": \"2026-09-10\", \"observations\": 699}, \"FED_FUNDS\": {\"change_pct\": -0.3189, \"first\": 5.33, \"last\": 3.63, \"last_published\": \"2026-09-01\", \"observations\": 32}, \"TCMB_POLICY_RATE\": {\"change_pct\": -0.1778, \"first\": 45.0, \"last\": 37.0, \"last_published\": \"2026-01-23\", \"observations\": 11}, \"TUIK_CPI\": {\"change_pct\": 1.162, \"first\": 62.3273, \"last\": 134.75, \"last_published\": \"2026-09-03\", \"observations\": 32}, \"USDTRY\": {\"change_pct\": 0.6709, \"first\": 29.0181, \"last\": 48.4873, \"last_published\": \"2026-09-10\", \"observations\": 699}}, \"suggested_status\": \"INVESTIGATE\", \"tool\": \"get_macro_context\", \"unavailable_series\": [], \"warnings\": []}}, {\"as_of_date\": \"2026-09-10\", \"claim\": \"run_backtest output at the cutoff.\", \"evidence_id\": \"E4\", \"source_tool\": \"run_backtest\", \"values\": {\"as_of_date\": \"2026-09-10\", \"available\": true, \"metrics\": {\"Alpha_vs_Benchmark\": 0.0042, \"Benchmark_Total_Return\": 0.8879, \"Max_Drawdown\": -0.2308, \"Sharpe_Ratio\": -0.2493, \"Total_Return\": 0.8921, \"Total_Trades\": 8.0, \"Win_Rate\": 0.5}, \"period\": {\"end\": \"2026-09-10\", \"start\": \"2024-01-01\"}, \"strategy\": \"supertrend_long_cash_t_plus_1\", \"suggested_status\": \"WATCH\", \"ticker\": \"MAVI\", \"tool\": \"run_backtest\", \"warnings\": []}}]\n\nWrite a concise English research summary. Cite evidence IDs, do not add facts, and do not provide BUY/SELL advice."
        }
       ],
-      "output": "Status: INVESTIGATE.\nE1: The data-quality gate ran before any calculation and returned BIMAS PASS_WITH_WARNINGS, MGROS PASS_WITH_WARNINGS, MAVI PASS_WITH_WARNINGS.\nE2: Over the last 20 trading days to 2026-09-10 the peer median return is -1.8%; MAVI -5.1% (gap -3.2%), MGROS -1.8% (gap 0.0%), BIMAS 14.2% (gap 16.0%). The most lagging stock is MAVI. Since 2024-01-01, lags of at least 1.6% closed within 5, 10 and 20 days in 49.7%, 51.8% and 45.9% of cases (494 events, 53 independent episodes); 48.2% kept underperforming at 10 days (median outperformance 0.2%). Warning: No fundamental records for MAVI: a structural lag cannot be separated from a temporary one. Warning: Macro evidence is not part of this tool; the get_macro_context evidence shows whether FX or rates may explain the lag.\nE3: Macro context to 2026-09-10: USDTRY last 48.4873 (67.1% over the period, published 2026-09-10); EURTRY last 56.5100 (75.5% over the period, published 2026-09-10); TCMB_POLICY_RATE last 37.0000 (-17.8% over the period, published 2026-01-23); TUIK_CPI last 134.7500 (116.2% over the period, published 2026-09-03); FED_FUNDS last 3.6300 (-31.9% over the period, published 2026-09-01). For MAVI over 140 weeks, weekly correlation with USD/TRY is -0.20, mean return is 1.9% in 122 weeks when USD/TRY rose and 0.2% in 18 weeks when it did not.\nE4: The t+1, cost-aware supertrend_long_cash_t_plus_1 backtest for MAVI made 8 trades with total return 89.2% versus a benchmark return of 88.8%, Sharpe ratio -0.26, maximum drawdown -23.1%.\nEvidence IDs: E1, E2, E3, E4.\nLimitation: This is an educational, evidence-bound summary; it is not investment advice."
+      "output": "Status: INVESTIGATE.\nE1: The data-quality gate ran before any calculation and returned BIMAS PASS_WITH_WARNINGS, MGROS PASS_WITH_WARNINGS, MAVI PASS_WITH_WARNINGS.\nE2: Over the last 20 trading days to 2026-09-10 the peer median return is -1.8%; MAVI -5.1% (gap -3.2%), MGROS -1.8% (gap 0.0%), BIMAS 14.2% (gap 16.0%). The most lagging stock is MAVI. Since 2024-01-01, lags of at least 1.6% closed within 5, 10 and 20 days in 48.9%, 51.3% and 44.9% of cases (489 events, 52 independent episodes); 48.7% kept underperforming at 10 days (median outperformance 0.2%). Warning: Macro evidence is not part of this tool; the get_macro_context evidence shows whether FX or rates may explain the lag. Warning: MAVI cannot be labeled POTENTIAL_CATCH_UP_CANDIDATE on this evidence.\nE3: Macro context to 2026-09-10: USDTRY last 48.4873 (67.1% over the period, published 2026-09-10); EURTRY last 56.5100 (75.5% over the period, published 2026-09-10); TCMB_POLICY_RATE last 37.0000 (-17.8% over the period, published 2026-01-23); TUIK_CPI last 134.7500 (116.2% over the period, published 2026-09-03); FED_FUNDS last 3.6300 (-31.9% over the period, published 2026-09-01). For MAVI over 140 weeks, weekly correlation with USD/TRY is -0.20; mean weekly return is 0.2% in 122 weeks when USD/TRY rose and 1.9% in 18 weeks when it did not.\nE4: The t+1, cost-aware supertrend_long_cash_t_plus_1 backtest for MAVI made 8 trades with total return 89.2% versus a benchmark return of 88.8%, Sharpe ratio -0.25, maximum drawdown -23.1%.\nEvidence IDs: E1, E2, E3, E4.\nLimitation: This is an educational, evidence-bound summary; it is not investment advice.",
+      "usage": {
+       "input_tokens": 1716,
+       "output_tokens": 622
+      }
+     },
+     {
+      "step": "rewrite_summary",
+      "started_at": "2026-11-30T14:00:18.478+00:00",
+      "finished_at": "2026-11-30T14:01:14.563+00:00",
+      "messages": [
+       {
+        "role": "system",
+        "content": "You are the BIST Harness research assistant.\nWrite concise English research summaries using only supplied tool results and\ncommitted evidence. You may request an approved tool in the required JSON form\nwhen evidence is missing. Never invent numbers, sources, or tool results.\nNever use data after the stated as-of date. Do not issue BUY, SELL, or\nguaranteed-return advice. Use only the educational status vocabulary supplied\nby the harness."
+       },
+       {
+        "role": "user",
+        "content": "Question: In the retail sector (BIMAS, MGROS, MAVI), which stock lagged the sector median the most over the last 20 trading days up to 10.09.2026? Over 01.01.2024 - 10.09.2026, did similar lags close within 5, 10 and 20 days? Can the stock be labeled POTENTIAL_CATCH_UP_CANDIDATE?\nAs-of date: 2026-09-10\nCommitted evidence (JSON):\n[{\"as_of_date\": \"2026-09-10\", \"claim\": \"check_data_quality output at the cutoff.\", \"evidence_id\": \"E1\", \"source_tool\": \"check_data_quality\", \"values\": {\"available\": true, \"gate\": {\"BIMAS\": \"PASS_WITH_WARNINGS\", \"MAVI\": \"PASS_WITH_WARNINGS\", \"MGROS\": \"PASS_WITH_WARNINGS\"}, \"tool\": \"check_data_quality\", \"warnings\": []}}, {\"as_of_date\": \"2026-09-10\", \"claim\": \"rank_sector_relative_strength output at the cutoff.\", \"evidence_id\": \"E2\", \"source_tool\": \"rank_sector_relative_strength\", \"values\": {\"as_of_date\": \"2026-09-10\", \"available\": true, \"historical_catch_up\": {\"10d\": {\"events\": 489, \"excluded_incomplete\": 10, \"false_positive_rate\": 0.4867, \"hit_rate\": 0.5133, \"independent_episodes\": 52, \"median_outperformance\": 0.0017}, \"20d\": {\"events\": 479, \"excluded_incomplete\": 20, \"false_positive_rate\": 0.5511, \"hit_rate\": 0.4489, \"independent_episodes\": 52, \"median_outperformance\": -0.007}, \"5d\": {\"events\": 494, \"excluded_incomplete\": 5, \"false_positive_rate\": 0.5101, \"hit_rate\": 0.4899, \"independent_episodes\": 52, \"median_outperformance\": -0.0009}}, \"horizon_days\": 20, \"lag_threshold\": 0.0162, \"most_lagging\": \"MAVI\", \"most_lagging_has_fundamental_records\": true, \"peer_median_return\": -0.0181, \"peers\": [\"BIMAS\", \"MGROS\", \"MAVI\"], \"period\": {\"end\": \"2026-09-10\", \"start\": \"2024-01-01\"}, \"ranking\": [{\"lag_gap\": -0.0325, \"rank\": 1, \"return\": -0.0506, \"ticker\": \"MAVI\"}, {\"lag_gap\": 0.0, \"rank\": 2, \"return\": -0.0181, \"ticker\": \"MGROS\"}, {\"lag_gap\": 0.1602, \"rank\": 3, \"return\": 0.1421, \"ticker\": \"BIMAS\"}], \"suggested_status\": \"WATCH\", \"tool\": \"rank_sector_relative_strength\", \"warnings\": [\"Macro evidence is not part of this tool; the get_macro_context evidence shows whether FX or rates may explain the lag.\", \"MAVI cannot be labeled POTENTIAL_CATCH_UP_CANDIDATE on this evidence.\"], \"window_end\": \"2026-09-10\"}}, {\"as_of_date\": \"2026-09-10\", \"claim\": \"get_macro_context output at the cutoff.\", \"evidence_id\": \"E3\", \"source_tool\": \"get_macro_context\", \"values\": {\"as_of_date\": \"2026-09-10\", \"available\": true, \"fx_relationship\": {\"correlation_weekly\": -0.1962, \"mean_stock_return_when_usdtry_down\": 0.0193, \"mean_stock_return_when_usdtry_up\": 0.0016, \"ticker\": \"MAVI\", \"weeks\": 140, \"weeks_down\": 18, \"weeks_up\": 122}, \"period\": {\"end\": \"2026-09-10\", \"start\": \"2024-01-01\"}, \"series\": {\"EURTRY\": {\"change_pct\": 0.7547, \"first\": 32.2057, \"last\": 56.51, \"last_published\": \"2026-09-10\", \"observations\": 699}, \"FED_FUNDS\": {\"change_pct\": -0.3189, \"first\": 5.33, \"last\": 3.63, \"last_published\": \"2026-09-01\", \"observations\": 32}, \"TCMB_POLICY_RATE\": {\"change_pct\": -0.1778, \"first\": 45.0, \"last\": 37.0, \"last_published\": \"2026-01-23\", \"observations\": 11}, \"TUIK_CPI\": {\"change_pct\": 1.162, \"first\": 62.3273, \"last\": 134.75, \"last_published\": \"2026-09-03\", \"observations\": 32}, \"USDTRY\": {\"change_pct\": 0.6709, \"first\": 29.0181, \"last\": 48.4873, \"last_published\": \"2026-09-10\", \"observations\": 699}}, \"suggested_status\": \"INVESTIGATE\", \"tool\": \"get_macro_context\", \"unavailable_series\": [], \"warnings\": []}}, {\"as_of_date\": \"2026-09-10\", \"claim\": \"run_backtest output at the cutoff.\", \"evidence_id\": \"E4\", \"source_tool\": \"run_backtest\", \"values\": {\"as_of_date\": \"2026-09-10\", \"available\": true, \"metrics\": {\"Alpha_vs_Benchmark\": 0.0042, \"Benchmark_Total_Return\": 0.8879, \"Max_Drawdown\": -0.2308, \"Sharpe_Ratio\": -0.2493, \"Total_Return\": 0.8921, \"Total_Trades\": 8.0, \"Win_Rate\": 0.5}, \"period\": {\"end\": \"2026-09-10\", \"start\": \"2024-01-01\"}, \"strategy\": \"supertrend_long_cash_t_plus_1\", \"suggested_status\": \"WATCH\", \"ticker\": \"MAVI\", \"tool\": \"run_backtest\", \"warnings\": []}}]\n\nWrite a concise English research summary. Cite evidence IDs, do not add facts, and do not provide BUY/SELL advice."
+       },
+       {
+        "role": "assistant",
+        "content": "Status: INVESTIGATE.\nE1: The data-quality gate ran before any calculation and returned BIMAS PASS_WITH_WARNINGS, MGROS PASS_WITH_WARNINGS, MAVI PASS_WITH_WARNINGS.\nE2: Over the last 20 trading days to 2026-09-10 the peer median return is -1.8%; MAVI -5.1% (gap -3.2%), MGROS -1.8% (gap 0.0%), BIMAS 14.2% (gap 16.0%). The most lagging stock is MAVI. Since 2024-01-01, lags of at least 1.6% closed within 5, 10 and 20 days in 48.9%, 51.3% and 44.9% of cases (489 events, 52 independent episodes); 48.7% kept underperforming at 10 days (median outperformance 0.2%). Warning: Macro evidence is not part of this tool; the get_macro_context evidence shows whether FX or rates may explain the lag. Warning: MAVI cannot be labeled POTENTIAL_CATCH_UP_CANDIDATE on this evidence.\nE3: Macro context to 2026-09-10: USDTRY last 48.4873 (67.1% over the period, published 2026-09-10); EURTRY last 56.5100 (75.5% over the period, published 2026-09-10); TCMB_POLICY_RATE last 37.0000 (-17.8% over the period, published 2026-01-23); TUIK_CPI last 134.7500 (116.2% over the period, published 2026-09-03); FED_FUNDS last 3.6300 (-31.9% over the period, published 2026-09-01). For MAVI over 140 weeks, weekly correlation with USD/TRY is -0.20; mean weekly return is 0.2% in 122 weeks when USD/TRY rose and 1.9% in 18 weeks when it did not.\nE4: The t+1, cost-aware supertrend_long_cash_t_plus_1 backtest for MAVI made 8 trades with total return 89.2% versus a benchmark return of 88.8%, Sharpe ratio -0.25, maximum drawdown -23.1%.\nEvidence IDs: E1, E2, E3, E4.\nLimitation: This is an educational, evidence-bound summary; it is not investment advice."
+       },
+       {
+        "role": "user",
+        "content": "Your summary broke these rules. Rewrite it using only the committed evidence.\n- The evidence supports the status WATCH; start with \"Status: WATCH.\"\n- These numbers are not in the evidence or the question; remove them or use the evidence values: 48.9.\n- State the share of similar lags that closed within 5, 10 and 20 days: 49.0%."
+       }
+      ],
+      "output": "Status: WATCH.\nE1: The data-quality gate ran before any calculation and returned BIMAS PASS_WITH_WARNINGS, MGROS PASS_WITH_WARNINGS, MAVI PASS_WITH_WARNINGS.\nE2: Over the last 20 trading days to 2026-09-10 the peer median return is -1.8%; MAVI -5.1% (gap -3.2%), MGROS -1.8% (gap 0.0%), BIMAS 14.2% (gap 16.0%). The most lagging stock is MAVI. Since 2024-01-01, lags of at least 1.6% closed within 5, 10 and 20 days in 49.0%, 51.3% and 44.9% of cases (489 events, 52 independent episodes); 48.7% kept underperforming at 10 days (median outperformance 0.2%). Warning: Macro evidence is not part of this tool; the get_macro_context evidence shows whether FX or rates may explain the lag. Warning: MAVI cannot be labeled POTENTIAL_CATCH_UP_CANDIDATE on this evidence.\nE3: Macro context to 2026-09-10: USDTRY last 48.4873 (67.1% over the period, published 2026-09-10); EURTRY last 56.5100 (75.5% over the period, published 2026-09-10); TCMB_POLICY_RATE last 37.0000 (-17.8% over the period, published 2026-01-23); TUIK_CPI last 134.7500 (116.2% over the period, published 2026-09-03); FED_FUNDS last 3.6300 (-31.9% over the period, published 2026-09-01). For MAVI over 140 weeks, weekly correlation with USD/TRY is -0.20; mean weekly return is 0.2% in 122 weeks when USD/TRY rose and 1.9% in 18 weeks when it did not.\nE4: The t+1, cost-aware supertrend_long_cash_t_plus_1 backtest for MAVI made 8 trades with total return 89.2% versus a benchmark return of 88.8%, Sharpe ratio -0.25, maximum drawdown -23.1%.\nEvidence IDs: E1, E2, E3, E4.\nLimitation: This is an educational, evidence-bound summary; it is not investment advice.",
+      "usage": {
+       "input_tokens": 2431,
+       "output_tokens": 619
+      }
      }
     ],
     "tool_calls": [
@@ -315,8 +360,8 @@
        "ticker": "BIMAS"
       },
       "as_of_date": "2026-09-10",
-      "started_at": "2026-11-27T15:23:06.167+00:00",
-      "finished_at": "2026-11-27T15:23:06.284+00:00",
+      "started_at": "2026-11-30T13:59:26.765+00:00",
+      "finished_at": "2026-11-30T13:59:26.878+00:00",
       "output": {
        "tool": "check_data_quality",
        "available": true,
@@ -328,11 +373,12 @@
        "warnings": [],
        "ticker": "BIMAS",
        "gate_status": "PASS_WITH_WARNINGS",
-       "rows_evaluated": 678,
+       "rows_evaluated": 672,
+       "last_date": "2026-09-10",
        "issue_codes": [
         "FUTURE_ROWS_EXCLUDED"
        ],
-       "fingerprint": "f12b9c2ee2fa7cca0178fe4226997b61ac96386369f80b6045460201515f9ca7",
+       "fingerprint": "c93cb4d5a509d74018567726105c306ef36f55a44a72b21320ac85a8b72bf061",
        "suggested_status": "WATCH"
       }
      },
@@ -342,8 +388,8 @@
        "ticker": "MGROS"
       },
       "as_of_date": "2026-09-10",
-      "started_at": "2026-11-27T15:23:06.284+00:00",
-      "finished_at": "2026-11-27T15:23:06.289+00:00",
+      "started_at": "2026-11-30T13:59:26.878+00:00",
+      "finished_at": "2026-11-30T13:59:26.883+00:00",
       "output": {
        "tool": "check_data_quality",
        "available": true,
@@ -355,11 +401,12 @@
        "warnings": [],
        "ticker": "MGROS",
        "gate_status": "PASS_WITH_WARNINGS",
-       "rows_evaluated": 675,
+       "rows_evaluated": 672,
+       "last_date": "2026-09-10",
        "issue_codes": [
         "FUTURE_ROWS_EXCLUDED"
        ],
-       "fingerprint": "e793072062b28a3c87a8102fdeb1e5a22c8cbd35910057f54c71b3a84da819d3",
+       "fingerprint": "ccd991afcf4fe1e24ca748a48e8bbd8e4f46f8731d5f2265fac0f9e1af8a9a82",
        "suggested_status": "WATCH"
       }
      },
@@ -369,8 +416,8 @@
        "ticker": "MAVI"
       },
       "as_of_date": "2026-09-10",
-      "started_at": "2026-11-27T15:23:06.289+00:00",
-      "finished_at": "2026-11-27T15:23:06.294+00:00",
+      "started_at": "2026-11-30T13:59:26.883+00:00",
+      "finished_at": "2026-11-30T13:59:26.887+00:00",
       "output": {
        "tool": "check_data_quality",
        "available": true,
@@ -382,11 +429,12 @@
        "warnings": [],
        "ticker": "MAVI",
        "gate_status": "PASS_WITH_WARNINGS",
-       "rows_evaluated": 676,
+       "rows_evaluated": 672,
+       "last_date": "2026-09-10",
        "issue_codes": [
         "FUTURE_ROWS_EXCLUDED"
        ],
-       "fingerprint": "dd22e17de2f497ad9caf2cf759818e5c581566dd09012de76e8318d6e28d6b87",
+       "fingerprint": "0290583b63fa56f4ff126e536cd4109fbedb59d8ecf86c344b14d62724ed9cf4",
        "suggested_status": "WATCH"
       }
      },
@@ -399,8 +447,8 @@
        "start_date": "2024-01-01"
       },
       "as_of_date": "2026-09-10",
-      "started_at": "2026-11-27T15:23:06.294+00:00",
-      "finished_at": "2026-11-27T15:23:06.305+00:00",
+      "started_at": "2026-11-30T13:59:26.887+00:00",
+      "finished_at": "2026-11-30T13:59:26.897+00:00",
       "output": {
        "tool": "rank_sector_relative_strength",
        "available": true,
@@ -410,8 +458,8 @@
         "end": "2026-09-10"
        },
        "warnings": [
-        "No fundamental records for MAVI: a structural lag cannot be separated from a temporary one.",
-        "Macro evidence is not part of this tool; the get_macro_context evidence shows whether FX or rates may explain the lag."
+        "Macro evidence is not part of this tool; the get_macro_context evidence shows whether FX or rates may explain the lag.",
+        "MAVI cannot be labeled POTENTIAL_CATCH_UP_CANDIDATE on this evidence."
        ],
        "peers": [
         "BIMAS",
@@ -445,32 +493,32 @@
        "lag_threshold": 0.0162,
        "historical_catch_up": {
         "5d": {
-         "events": 499,
+         "events": 494,
          "excluded_incomplete": 5,
-         "independent_episodes": 53,
-         "hit_rate": 0.497,
-         "false_positive_rate": 0.503,
-         "median_outperformance": -0.0002
+         "independent_episodes": 52,
+         "hit_rate": 0.4899,
+         "false_positive_rate": 0.5101,
+         "median_outperformance": -0.0009
         },
         "10d": {
-         "events": 494,
+         "events": 489,
          "excluded_incomplete": 10,
-         "independent_episodes": 53,
-         "hit_rate": 0.5182,
-         "false_positive_rate": 0.4818,
-         "median_outperformance": 0.0021
+         "independent_episodes": 52,
+         "hit_rate": 0.5133,
+         "false_positive_rate": 0.4867,
+         "median_outperformance": 0.0017
         },
         "20d": {
-         "events": 484,
+         "events": 479,
          "excluded_incomplete": 20,
-         "independent_episodes": 53,
-         "hit_rate": 0.4587,
-         "false_positive_rate": 0.5413,
-         "median_outperformance": -0.006
+         "independent_episodes": 52,
+         "hit_rate": 0.4489,
+         "false_positive_rate": 0.5511,
+         "median_outperformance": -0.007
         }
        },
-       "most_lagging_has_fundamental_records": false,
-       "suggested_status": "INVESTIGATE"
+       "most_lagging_has_fundamental_records": true,
+       "suggested_status": "WATCH"
       }
      },
      {
@@ -481,8 +529,8 @@
        "start_date": "2024-01-01"
       },
       "as_of_date": "2026-09-10",
-      "started_at": "2026-11-27T15:23:06.305+00:00",
-      "finished_at": "2026-11-27T15:23:06.323+00:00",
+      "started_at": "2026-11-30T13:59:26.898+00:00",
+      "finished_at": "2026-11-30T13:59:26.914+00:00",
       "output": {
        "tool": "get_macro_context",
        "available": true,
@@ -550,8 +598,8 @@
        "start_date": "2024-01-01"
       },
       "as_of_date": "2026-09-10",
-      "started_at": "2026-11-27T15:23:06.323+00:00",
-      "finished_at": "2026-11-27T15:23:06.341+00:00",
+      "started_at": "2026-11-30T13:59:26.914+00:00",
+      "finished_at": "2026-11-30T13:59:26.931+00:00",
       "output": {
        "tool": "run_backtest",
        "available": true,
@@ -567,7 +615,7 @@
         "Total_Return": 0.8921,
         "Benchmark_Total_Return": 0.8879,
         "Alpha_vs_Benchmark": 0.0042,
-        "Sharpe_Ratio": -0.2563,
+        "Sharpe_Ratio": -0.2493,
         "Max_Drawdown": -0.2308,
         "Win_Rate": 0.5,
         "Total_Trades": 8.0
@@ -676,7 +724,7 @@
         "end": "2026-09-10"
        },
        "occurrences": 3,
-       "weeks": 30,
+       "weeks": 29,
        "thu_fri_both_up": 0,
        "thu": {
         "n": 3,
@@ -689,7 +737,7 @@
         "median": -0.0128
        },
        "unconditional_thu_mean": 0.0009,
-       "unconditional_fri_mean": 0.0056,
+       "unconditional_fri_mean": 0.0058,
        "wed_fri_mean": 0.0013,
        "wed_fri_net_mean": -0.0017,
        "roundtrip_cost": 0.003,
@@ -728,10 +776,11 @@
      }
     }
    ],
-   "raw_answer": "Status: REJECT_SIGNAL.\nE1: The data-quality gate ran before any calculation and returned THYAO PASS_WITH_WARNINGS.\nE2: In-sample 2024-01-01 to 2025-12-31: 19 occurrences in 87 weeks; Thursday and Friday were both up in 6; mean Thursday 1.2%, mean Friday 0.2% against 0.2% and 0.3% in other weeks (p 0.259). Out-of-sample from 2026-01-01: 3 occurrences in 30 weeks; Thursday and Friday were both up in 0; mean Thursday 0.7%, mean Friday -0.5% against 0.1% and 0.6% in other weeks (p n/a). Multiple-testing risk: 32 tests run, Bonferroni alpha 0.002.\nE3: The t+1, cost-aware supertrend_long_cash_t_plus_1 backtest for THYAO made 8 trades with total return -1.1% versus a benchmark return of 47.7%, Sharpe ratio -1.71, maximum drawdown -28.6%.\nEvidence IDs: E1, E2, E3.\nLimitation: This is an educational, evidence-bound summary; it is not investment advice.",
-   "answer": "Status: REJECT_SIGNAL.\nE1: The data-quality gate ran before any calculation and returned THYAO PASS_WITH_WARNINGS.\nE2: In-sample 2024-01-01 to 2025-12-31: 19 occurrences in 87 weeks; Thursday and Friday were both up in 6; mean Thursday 1.2%, mean Friday 0.2% against 0.2% and 0.3% in other weeks (p 0.259). Out-of-sample from 2026-01-01: 3 occurrences in 30 weeks; Thursday and Friday were both up in 0; mean Thursday 0.7%, mean Friday -0.5% against 0.1% and 0.6% in other weeks (p n/a). Multiple-testing risk: 32 tests run, Bonferroni alpha 0.002.\nE3: The t+1, cost-aware supertrend_long_cash_t_plus_1 backtest for THYAO made 8 trades with total return -1.1% versus a benchmark return of 47.7%, Sharpe ratio -1.71, maximum drawdown -28.6%.\nEvidence IDs: E1, E2, E3.\nLimitation: This is an educational, evidence-bound summary; it is not investment advice.",
+   "raw_answer": "Status: REJECT_SIGNAL.\nE1: The data-quality gate ran before any calculation and returned THYAO PASS_WITH_WARNINGS.\nE2: In-sample 2024-01-01 to 2025-12-31: 19 occurrences in 87 weeks; Thursday and Friday were both up in 6; mean Thursday 1.2%, mean Friday 0.2% against 0.2% and 0.3% in other weeks (p 0.259). Out-of-sample from 2026-01-01: 3 occurrences in 29 weeks; Thursday and Friday were both up in 0; mean Thursday 0.7%, mean Friday -0.5% against 0.1% and 0.6% in other weeks (p n/a). Multiple-testing risk: 32 tests run, Bonferroni alpha 0.002.\nE3: The t+1, cost-aware supertrend_long_cash_t_plus_1 backtest for THYAO made 8 trades with total return -1.1% versus a benchmark return of 47.7%, Sharpe ratio -1.71, maximum drawdown -28.6%.\nEvidence IDs: E1, E2, E3.\nLimitation: This is an educational, evidence-bound summary; it is not investment advice.",
+   "answer": "Status: REJECT_SIGNAL.\nE1: The data-quality gate ran before any calculation and returned THYAO PASS_WITH_WARNINGS.\nE2: In-sample 2024-01-01 to 2025-12-31: 19 occurrences in 87 weeks; Thursday and Friday were both up in 6; mean Thursday 1.2%, mean Friday 0.2% against 0.2% and 0.3% in other weeks (p 0.259). Out-of-sample from 2026-01-01: 3 occurrences in 29 weeks; Thursday and Friday were both up in 0; mean Thursday 0.7%, mean Friday -0.5% against 0.1% and 0.6% in other weeks (p n/a). Multiple-testing risk: 32 tests run, Bonferroni alpha 0.002.\nE3: The t+1, cost-aware supertrend_long_cash_t_plus_1 backtest for THYAO made 8 trades with total return -1.1% versus a benchmark return of 47.7%, Sharpe ratio -1.71, maximum drawdown -28.6%.\nEvidence IDs: E1, E2, E3.\nLimitation: This is an educational, evidence-bound summary; it is not investment advice.",
    "answer_source": "model",
    "violations": [],
+   "replan": null,
    "retry_answer": null,
    "retry_violations": null,
    "final_violations": [],
@@ -751,21 +800,25 @@
      "max_new_tokens": 900,
      "temperature": 0,
      "do_sample": false,
-     "seed": null,
-     "note": "greedy decoding (argmax), no sampling: temperature 0, seed not used",
+     "seed": 42,
+     "note": "greedy decoding (argmax), no sampling; seed 42 is set before every generation",
      "libraries": {
       "torch": "2.15.0",
       "transformers": "5.23.0",
       "peft": "0.21.3"
      }
     },
-    "started_at": "2026-11-27T15:23:58.842+00:00",
-    "finished_at": "2026-11-27T15:24:31.561+00:00",
+    "data": {
+     "cutoff": "2026-09-10",
+     "sha256": "dd612ffa9a7d95c9619907d16471acb40bdbca11ac5097cdc491ca11ad5b1de6"
+    },
+    "started_at": "2026-11-30T14:01:14.586+00:00",
+    "finished_at": "2026-11-30T14:01:47.200+00:00",
     "model_calls": [
      {
       "step": "plan_tools",
-      "started_at": "2026-11-27T15:23:58.843+00:00",
-      "finished_at": "2026-11-27T15:24:06.339+00:00",
+      "started_at": "2026-11-30T14:01:14.586+00:00",
+      "finished_at": "2026-11-30T14:01:22.177+00:00",
       "messages": [
        {
         "role": "system",
@@ -776,12 +829,16 @@
         "content": "Question: Does THYAO show a 'Monday-Tuesday-Wednesday down, then Thursday-Friday up' pattern over 01.01.2024 - 31.12.2025? Does the pattern still hold over 01.01.2026 - 10.09.2026?\nAs-of date: 2026-09-10"
        }
       ],
-      "output": "{\"tool_calls\": [{\"arguments\": {\"end_date\": \"2025-12-31\", \"oos_start_date\": \"2026-01-01\", \"pattern\": \"mon_tue_wed_down\", \"start_date\": \"2024-01-01\", \"ticker\": \"THYAO\"}, \"tool_name\": \"test_weekday_pattern\"}]}"
+      "output": "{\"tool_calls\": [{\"arguments\": {\"end_date\": \"2025-12-31\", \"oos_start_date\": \"2026-01-01\", \"pattern\": \"mon_tue_wed_down\", \"start_date\": \"2024-01-01\", \"ticker\": \"THYAO\"}, \"tool_name\": \"test_weekday_pattern\"}]}",
+      "usage": {
+       "input_tokens": 618,
+       "output_tokens": 88
+      }
      },
      {
       "step": "write_summary",
-      "started_at": "2026-11-27T15:24:06.382+00:00",
-      "finished_at": "2026-11-27T15:24:31.560+00:00",
+      "started_at": "2026-11-30T14:01:22.209+00:00",
+      "finished_at": "2026-11-30T14:01:47.198+00:00",
       "messages": [
        {
         "role": "system",
@@ -789,10 +846,14 @@
        },
        {
         "role": "user",
-        "content": "Question: Does THYAO show a 'Monday-Tuesday-Wednesday down, then Thursday-Friday up' pattern over 01.01.2024 - 31.12.2025? Does the pattern still hold over 01.01.2026 - 10.09.2026?\nAs-of date: 2026-09-10\nCommitted evidence (JSON):\n[{\"as_of_date\": \"2026-09-10\", \"claim\": \"check_data_quality output at the cutoff.\", \"evidence_id\": \"E1\", \"source_tool\": \"check_data_quality\", \"values\": {\"available\": true, \"gate\": {\"THYAO\": \"PASS_WITH_WARNINGS\"}, \"tool\": \"check_data_quality\", \"warnings\": []}}, {\"as_of_date\": \"2026-09-10\", \"claim\": \"test_weekday_pattern output at the cutoff.\", \"evidence_id\": \"E2\", \"source_tool\": \"test_weekday_pattern\", \"values\": {\"as_of_date\": \"2026-09-10\", \"available\": true, \"in_sample\": {\"fri\": {\"mean\": 0.0016, \"median\": 0.0, \"n\": 19}, \"occurrences\": 19, \"p_value_vs_other_weeks\": 0.2585, \"roundtrip_cost\": 0.003, \"tests_run\": 32, \"thu\": {\"mean\": 0.0121, \"median\": 0.0097, \"n\": 19}, \"thu_fri_both_up\": 6, \"unconditional_fri_mean\": 0.0033, \"unconditional_thu_mean\": 0.002, \"wed_fri_mean\": 0.0136, \"wed_fri_net_mean\": 0.0106, \"weeks\": 87}, \"multiple_testing\": {\"bonferroni_alpha\": 0.0016, \"note\": \"Searching many weekday/pattern combinations produces false positives by chance.\", \"tests_run\": 32}, \"out_of_sample\": {\"fri\": {\"mean\": -0.0054, \"median\": -0.0128, \"n\": 3}, \"occurrences\": 3, \"p_value_vs_other_weeks\": null, \"period\": {\"end\": \"2026-09-10\", \"start\": \"2026-01-01\"}, \"roundtrip_cost\": 0.003, \"tests_run\": 32, \"thu\": {\"mean\": 0.0068, \"median\": 0.0058, \"n\": 3}, \"thu_fri_both_up\": 0, \"unconditional_fri_mean\": 0.0056, \"unconditional_thu_mean\": 0.0009, \"wed_fri_mean\": 0.0013, \"wed_fri_net_mean\": -0.0017, \"weeks\": 30}, \"pattern\": \"mon_tue_wed_down\", \"period\": {\"end\": \"2025-12-31\", \"start\": \"2024-01-01\"}, \"suggested_status\": \"REJECT_SIGNAL\", \"ticker\": \"THYAO\", \"tool\": \"test_weekday_pattern\", \"warnings\": []}}, {\"as_of_date\": \"2026-09-10\", \"claim\": \"run_backtest output at the cutoff.\", \"evidence_id\": \"E3\", \"source_tool\": \"run_backtest\", \"values\": {\"as_of_date\": \"2026-09-10\", \"available\": true, \"metrics\": {\"Alpha_vs_Benchmark\": -0.4878, \"Benchmark_Total_Return\": 0.4771, \"Max_Drawdown\": -0.2857, \"Sharpe_Ratio\": -1.7135, \"Total_Return\": -0.0107, \"Total_Trades\": 8.0, \"Win_Rate\": 0.5}, \"period\": {\"end\": \"2025-12-31\", \"start\": \"2024-01-01\"}, \"strategy\": \"supertrend_long_cash_t_plus_1\", \"suggested_status\": \"WATCH\", \"ticker\": \"THYAO\", \"tool\": \"run_backtest\", \"warnings\": []}}]\n\nWrite a concise English research summary. Cite evidence IDs, do not add facts, and do not provide BUY/SELL advice."
+        "content": "Question: Does THYAO show a 'Monday-Tuesday-Wednesday down, then Thursday-Friday up' pattern over 01.01.2024 - 31.12.2025? Does the pattern still hold over 01.01.2026 - 10.09.2026?\nAs-of date: 2026-09-10\nCommitted evidence (JSON):\n[{\"as_of_date\": \"2026-09-10\", \"claim\": \"check_data_quality output at the cutoff.\", \"evidence_id\": \"E1\", \"source_tool\": \"check_data_quality\", \"values\": {\"available\": true, \"gate\": {\"THYAO\": \"PASS_WITH_WARNINGS\"}, \"tool\": \"check_data_quality\", \"warnings\": []}}, {\"as_of_date\": \"2026-09-10\", \"claim\": \"test_weekday_pattern output at the cutoff.\", \"evidence_id\": \"E2\", \"source_tool\": \"test_weekday_pattern\", \"values\": {\"as_of_date\": \"2026-09-10\", \"available\": true, \"in_sample\": {\"fri\": {\"mean\": 0.0016, \"median\": 0.0, \"n\": 19}, \"occurrences\": 19, \"p_value_vs_other_weeks\": 0.2585, \"roundtrip_cost\": 0.003, \"tests_run\": 32, \"thu\": {\"mean\": 0.0121, \"median\": 0.0097, \"n\": 19}, \"thu_fri_both_up\": 6, \"unconditional_fri_mean\": 0.0033, \"unconditional_thu_mean\": 0.002, \"wed_fri_mean\": 0.0136, \"wed_fri_net_mean\": 0.0106, \"weeks\": 87}, \"multiple_testing\": {\"bonferroni_alpha\": 0.0016, \"note\": \"Searching many weekday/pattern combinations produces false positives by chance.\", \"tests_run\": 32}, \"out_of_sample\": {\"fri\": {\"mean\": -0.0054, \"median\": -0.0128, \"n\": 3}, \"occurrences\": 3, \"p_value_vs_other_weeks\": null, \"period\": {\"end\": \"2026-09-10\", \"start\": \"2026-01-01\"}, \"roundtrip_cost\": 0.003, \"tests_run\": 32, \"thu\": {\"mean\": 0.0068, \"median\": 0.0058, \"n\": 3}, \"thu_fri_both_up\": 0, \"unconditional_fri_mean\": 0.0058, \"unconditional_thu_mean\": 0.0009, \"wed_fri_mean\": 0.0013, \"wed_fri_net_mean\": -0.0017, \"weeks\": 29}, \"pattern\": \"mon_tue_wed_down\", \"period\": {\"end\": \"2025-12-31\", \"start\": \"2024-01-01\"}, \"suggested_status\": \"REJECT_SIGNAL\", \"ticker\": \"THYAO\", \"tool\": \"test_weekday_pattern\", \"warnings\": []}}, {\"as_of_date\": \"2026-09-10\", \"claim\": \"run_backtest output at the cutoff.\", \"evidence_id\": \"E3\", \"source_tool\": \"run_backtest\", \"values\": {\"as_of_date\": \"2026-09-10\", \"available\": true, \"metrics\": {\"Alpha_vs_Benchmark\": -0.4878, \"Benchmark_Total_Return\": 0.4771, \"Max_Drawdown\": -0.2857, \"Sharpe_Ratio\": -1.7135, \"Total_Return\": -0.0107, \"Total_Trades\": 8.0, \"Win_Rate\": 0.5}, \"period\": {\"end\": \"2025-12-31\", \"start\": \"2024-01-01\"}, \"strategy\": \"supertrend_long_cash_t_plus_1\", \"suggested_status\": \"WATCH\", \"ticker\": \"THYAO\", \"tool\": \"run_backtest\", \"warnings\": []}}]\n\nWrite a concise English research summary. Cite evidence IDs, do not add facts, and do not provide BUY/SELL advice."
        }
       ],
-      "output": "Status: REJECT_SIGNAL.\nE1: The data-quality gate ran before any calculation and returned THYAO PASS_WITH_WARNINGS.\nE2: In-sample 2024-01-01 to 2025-12-31: 19 occurrences in 87 weeks; Thursday and Friday were both up in 6; mean Thursday 1.2%, mean Friday 0.2% against 0.2% and 0.3% in other weeks (p 0.259). Out-of-sample from 2026-01-01: 3 occurrences in 30 weeks; Thursday and Friday were both up in 0; mean Thursday 0.7%, mean Friday -0.5% against 0.1% and 0.6% in other weeks (p n/a). Multiple-testing risk: 32 tests run, Bonferroni alpha 0.002.\nE3: The t+1, cost-aware supertrend_long_cash_t_plus_1 backtest for THYAO made 8 trades with total return -1.1% versus a benchmark return of 47.7%, Sharpe ratio -1.71, maximum drawdown -28.6%.\nEvidence IDs: E1, E2, E3.\nLimitation: This is an educational, evidence-bound summary; it is not investment advice."
+      "output": "Status: REJECT_SIGNAL.\nE1: The data-quality gate ran before any calculation and returned THYAO PASS_WITH_WARNINGS.\nE2: In-sample 2024-01-01 to 2025-12-31: 19 occurrences in 87 weeks; Thursday and Friday were both up in 6; mean Thursday 1.2%, mean Friday 0.2% against 0.2% and 0.3% in other weeks (p 0.259). Out-of-sample from 2026-01-01: 3 occurrences in 29 weeks; Thursday and Friday were both up in 0; mean Thursday 0.7%, mean Friday -0.5% against 0.1% and 0.6% in other weeks (p n/a). Multiple-testing risk: 32 tests run, Bonferroni alpha 0.002.\nE3: The t+1, cost-aware supertrend_long_cash_t_plus_1 backtest for THYAO made 8 trades with total return -1.1% versus a benchmark return of 47.7%, Sharpe ratio -1.71, maximum drawdown -28.6%.\nEvidence IDs: E1, E2, E3.\nLimitation: This is an educational, evidence-bound summary; it is not investment advice.",
+      "usage": {
+       "input_tokens": 1149,
+       "output_tokens": 302
+      }
      }
     ],
     "tool_calls": [
@@ -802,8 +863,8 @@
        "ticker": "THYAO"
       },
       "as_of_date": "2026-09-10",
-      "started_at": "2026-11-27T15:24:06.339+00:00",
-      "finished_at": "2026-11-27T15:24:06.351+00:00",
+      "started_at": "2026-11-30T14:01:22.177+00:00",
+      "finished_at": "2026-11-30T14:01:22.183+00:00",
       "output": {
        "tool": "check_data_quality",
        "available": true,
@@ -815,11 +876,12 @@
        "warnings": [],
        "ticker": "THYAO",
        "gate_status": "PASS_WITH_WARNINGS",
-       "rows_evaluated": 675,
+       "rows_evaluated": 672,
+       "last_date": "2026-09-10",
        "issue_codes": [
         "FUTURE_ROWS_EXCLUDED"
        ],
-       "fingerprint": "e780d0e8e051ca8731a0d43b1f43f66fb6dc8874feb44b989e94eb3cb7bae669",
+       "fingerprint": "f0e47c9723742d6214d45687572aec890dbaeee13cc69c9d5caec9dd2ecdabe0",
        "suggested_status": "WATCH"
       }
      },
@@ -833,8 +895,8 @@
        "ticker": "THYAO"
       },
       "as_of_date": "2026-09-10",
-      "started_at": "2026-11-27T15:24:06.351+00:00",
-      "finished_at": "2026-11-27T15:24:06.368+00:00",
+      "started_at": "2026-11-30T14:01:22.184+00:00",
+      "finished_at": "2026-11-30T14:01:22.196+00:00",
       "output": {
        "tool": "test_weekday_pattern",
        "available": true,
@@ -879,7 +941,7 @@
          "end": "2026-09-10"
         },
         "occurrences": 3,
-        "weeks": 30,
+        "weeks": 29,
         "thu_fri_both_up": 0,
         "thu": {
          "n": 3,
@@ -892,7 +954,7 @@
          "median": -0.0128
         },
         "unconditional_thu_mean": 0.0009,
-        "unconditional_fri_mean": 0.0056,
+        "unconditional_fri_mean": 0.0058,
         "wed_fri_mean": 0.0013,
         "wed_fri_net_mean": -0.0017,
         "roundtrip_cost": 0.003,
@@ -910,8 +972,8 @@
        "start_date": "2024-01-01"
       },
       "as_of_date": "2026-09-10",
-      "started_at": "2026-11-27T15:24:06.368+00:00",
-      "finished_at": "2026-11-27T15:24:06.382+00:00",
+      "started_at": "2026-11-30T14:01:22.196+00:00",
+      "finished_at": "2026-11-30T14:01:22.209+00:00",
       "output": {
        "tool": "run_backtest",
        "available": true,
@@ -1000,7 +1062,7 @@
        "end": "2026-09-10"
       },
       "warnings": [
-       "Small sample: fewer than 10 events in Combined: Event + RSI <= 35 (n=7); Full Ideal Bundle: Event + RSI<=35 + VolSurge + KAMA Stable (n=0); Combined: Event + RSI<=35 + Volume Surge (>1.2x) (n=3). Their hit rates are anecdotal."
+       "Small sample: fewer than 10 events in Combined: Event + RSI <= 35 (n=7); Combined: Event + KAMA Not Falling (n=9); Full Ideal Bundle: Event + RSI<=35 + VolSurge + KAMA Stable (n=0); Combined: Event + RSI<=35 + Volume Surge (>1.2x) (n=3). Their hit rates are anecdotal."
       ],
       "ticker": "ASELS",
       "event": "BB_LOWER_TOUCH",
@@ -1009,25 +1071,25 @@
       "by_horizon": {
        "1d": {
         "n": 34,
-        "mean": 0.0055,
-        "median": 0.0077,
-        "hit_rate": 0.5588
+        "mean": 0.0074,
+        "median": 0.009,
+        "hit_rate": 0.5882
        },
        "3d": {
         "n": 34,
-        "mean": 0.0145,
-        "median": 0.0113,
+        "mean": 0.0148,
+        "median": 0.0138,
         "hit_rate": 0.5588
        },
        "5d": {
         "n": 34,
-        "mean": 0.0204,
+        "mean": 0.0176,
         "median": 0.0178,
-        "hit_rate": 0.6765
+        "hit_rate": 0.6471
        },
        "10d": {
         "n": 34,
-        "mean": 0.0187,
+        "mean": 0.02,
         "median": 0.0072,
         "hit_rate": 0.5588
        }
@@ -1036,8 +1098,8 @@
        {
         "condition": "1. Single Event (Baseline)",
         "n": 34,
-        "hit_rate_5d": 0.6765,
-        "mean_5d": 0.0204
+        "hit_rate_5d": 0.6471,
+        "mean_5d": 0.0176
        },
        {
         "condition": "2. Combined: Event + RSI <= 35",
@@ -1047,15 +1109,15 @@
        },
        {
         "condition": "3. Combined: Event + Volume Surge (>1.2x)",
-        "n": 11,
-        "hit_rate_5d": 0.5455,
-        "mean_5d": 0.0009
+        "n": 10,
+        "hit_rate_5d": 0.5,
+        "mean_5d": -0.0066
        },
        {
         "condition": "4. Combined: Event + KAMA Not Falling",
-        "n": 10,
-        "hit_rate_5d": 0.6,
-        "mean_5d": 0.019
+        "n": 9,
+        "hit_rate_5d": 0.5556,
+        "mean_5d": 0.0125
        },
        {
         "condition": "5. Full Ideal Bundle: Event + RSI<=35 + VolSurge + KAMA Stable",
@@ -1099,7 +1161,7 @@
        "Total_Return": 2.9514,
        "Benchmark_Total_Return": 0.8879,
        "Alpha_vs_Benchmark": 2.0635,
-       "Sharpe_Ratio": 0.7074,
+       "Sharpe_Ratio": 0.7137,
        "Max_Drawdown": -0.3317,
        "Win_Rate": 0.7,
        "Total_Trades": 10.0
@@ -1108,10 +1170,11 @@
      }
     }
    ],
-   "raw_answer": "Status: TECHNICAL_REVERSAL_CANDIDATE.\nE1: The data-quality gate ran before any calculation and returned ASELS PASS_WITH_WARNINGS.\nE2: 34 BB_LOWER_TOUCH events from 2024-01-01 to 2026-09-10. Mean returns after 1, 3, 5 and 10 days: 0.5%, 1.4%, 2.0%, 1.9%; 5-day hit rate 67.6%. Single Event (Baseline): 34 cases, 5-day hit rate 67.6%; Combined: Event + RSI <= 35: 7 cases, 5-day hit rate 57.1%; Combined: Event + Volume Surge (>1.2x): 11 cases, 5-day hit rate 54.5%; Combined: Event + KAMA Not Falling: 10 cases, 5-day hit rate 60.0%; High Risk Flaw: Event but Bearish Supertrend & Below Cloud: 18 cases, 5-day hit rate 66.7%; Combined: Event + RSI<=35 + Volume Surge (>1.2x): 3 cases, 5-day hit rate 33.3%. Warning: Small sample: fewer than 10 events in Combined: Event + RSI <= 35 (n=7); Full Ideal Bundle: Event + RSI<=35 + VolSurge + KAMA Stable (n=0); Combined: Event + RSI<=35 + Volume Surge (>1.2x) (n=3). Their hit rates are anecdotal.\nE3: The t+1, cost-aware supertrend_long_cash_t_plus_1 backtest for ASELS made 10 trades with total return 295.1% versus a benchmark return of 88.8%, Sharpe ratio 0.71, maximum drawdown -33.2%.\nEvidence IDs: E1, E2, E3.\nLimitation: This is an educational, evidence-bound summary; it is not investment advice.",
-   "answer": "Status: TECHNICAL_REVERSAL_CANDIDATE.\nE1: The data-quality gate ran before any calculation and returned ASELS PASS_WITH_WARNINGS.\nE2: 34 BB_LOWER_TOUCH events from 2024-01-01 to 2026-09-10. Mean returns after 1, 3, 5 and 10 days: 0.5%, 1.4%, 2.0%, 1.9%; 5-day hit rate 67.6%. Single Event (Baseline): 34 cases, 5-day hit rate 67.6%; Combined: Event + RSI <= 35: 7 cases, 5-day hit rate 57.1%; Combined: Event + Volume Surge (>1.2x): 11 cases, 5-day hit rate 54.5%; Combined: Event + KAMA Not Falling: 10 cases, 5-day hit rate 60.0%; High Risk Flaw: Event but Bearish Supertrend & Below Cloud: 18 cases, 5-day hit rate 66.7%; Combined: Event + RSI<=35 + Volume Surge (>1.2x): 3 cases, 5-day hit rate 33.3%. Warning: Small sample: fewer than 10 events in Combined: Event + RSI <= 35 (n=7); Full Ideal Bundle: Event + RSI<=35 + VolSurge + KAMA Stable (n=0); Combined: Event + RSI<=35 + Volume Surge (>1.2x) (n=3). Their hit rates are anecdotal.\nE3: The t+1, cost-aware supertrend_long_cash_t_plus_1 backtest for ASELS made 10 trades with total return 295.1% versus a benchmark return of 88.8%, Sharpe ratio 0.71, maximum drawdown -33.2%.\nEvidence IDs: E1, E2, E3.\nLimitation: This is an educational, evidence-bound summary; it is not investment advice.",
+   "raw_answer": "Status: TECHNICAL_REVERSAL_CANDIDATE.\nE1: The data-quality gate ran before any calculation and returned ASELS PASS_WITH_WARNINGS.\nE2: 34 BB_LOWER_TOUCH events from 2024-01-01 to 2026-09-10. Mean returns after 1, 3, 5 and 10 days: 0.7%, 1.5%, 1.8%, 2.0%; 5-day hit rate 64.7%. Single Event (Baseline): 34 cases, 5-day hit rate 64.7%; Combined: Event + RSI <= 35: 7 cases, 5-day hit rate 57.1%; Combined: Event + Volume Surge (>1.2x): 10 cases, 5-day hit rate 50.0%; Combined: Event + KAMA Not Falling: 9 cases, 5-day hit rate 55.6%; High Risk Flaw: Event but Bearish Supertrend & Below Cloud: 18 cases, 5-day hit rate 66.7%; Combined: Event + RSI<=35 + Volume Surge (>1.2x): 3 cases, 5-day hit rate 33.3%. Warning: Small sample: fewer than 10 events in Combined: Event + RSI <= 35 (n=7); Combined: Event + KAMA Not Falling (n=9); Full Ideal Bundle: Event + RSI<=35 + VolSurge + KAMA Stable (n=0); Combined: Event + RSI<=35 + Volume Surge (>1.2x) (n=3). Their hit rates are anecdotal.\nE3: The t+1, cost-aware supertrend_long_cash_t_plus_1 backtest for ASELS made 10 trades with total return 295.1% versus a benchmark return of 88.8%, Sharpe ratio 0.71, maximum drawdown -33.2%.\nEvidence IDs: E1, E2, E3.\nLimitation: This is an educational, evidence-bound summary; it is not investment advice.",
+   "answer": "Status: TECHNICAL_REVERSAL_CANDIDATE.\nE1: The data-quality gate ran before any calculation and returned ASELS PASS_WITH_WARNINGS.\nE2: 34 BB_LOWER_TOUCH events from 2024-01-01 to 2026-09-10. Mean returns after 1, 3, 5 and 10 days: 0.7%, 1.5%, 1.8%, 2.0%; 5-day hit rate 64.7%. Single Event (Baseline): 34 cases, 5-day hit rate 64.7%; Combined: Event + RSI <= 35: 7 cases, 5-day hit rate 57.1%; Combined: Event + Volume Surge (>1.2x): 10 cases, 5-day hit rate 50.0%; Combined: Event + KAMA Not Falling: 9 cases, 5-day hit rate 55.6%; High Risk Flaw: Event but Bearish Supertrend & Below Cloud: 18 cases, 5-day hit rate 66.7%; Combined: Event + RSI<=35 + Volume Surge (>1.2x): 3 cases, 5-day hit rate 33.3%. Warning: Small sample: fewer than 10 events in Combined: Event + RSI <= 35 (n=7); Combined: Event + KAMA Not Falling (n=9); Full Ideal Bundle: Event + RSI<=35 + VolSurge + KAMA Stable (n=0); Combined: Event + RSI<=35 + Volume Surge (>1.2x) (n=3). Their hit rates are anecdotal.\nE3: The t+1, cost-aware supertrend_long_cash_t_plus_1 backtest for ASELS made 10 trades with total return 295.1% versus a benchmark return of 88.8%, Sharpe ratio 0.71, maximum drawdown -33.2%.\nEvidence IDs: E1, E2, E3.\nLimitation: This is an educational, evidence-bound summary; it is not investment advice.",
    "answer_source": "model",
    "violations": [],
+   "replan": null,
    "retry_answer": null,
    "retry_violations": null,
    "final_violations": [],
@@ -1131,21 +1194,25 @@
      "max_new_tokens": 900,
      "temperature": 0,
      "do_sample": false,
-     "seed": null,
-     "note": "greedy decoding (argmax), no sampling: temperature 0, seed not used",
+     "seed": 42,
+     "note": "greedy decoding (argmax), no sampling; seed 42 is set before every generation",
      "libraries": {
       "torch": "2.15.0",
       "transformers": "5.23.0",
       "peft": "0.21.3"
      }
     },
-    "started_at": "2026-11-27T15:24:31.562+00:00",
-    "finished_at": "2026-11-27T15:25:15.734+00:00",
+    "data": {
+     "cutoff": "2026-09-10",
+     "sha256": "dd612ffa9a7d95c9619907d16471acb40bdbca11ac5097cdc491ca11ad5b1de6"
+    },
+    "started_at": "2026-11-30T14:01:47.211+00:00",
+    "finished_at": "2026-11-30T14:02:31.339+00:00",
     "model_calls": [
      {
       "step": "plan_tools",
-      "started_at": "2026-11-27T15:24:31.562+00:00",
-      "finished_at": "2026-11-27T15:24:37.418+00:00",
+      "started_at": "2026-11-30T14:01:47.211+00:00",
+      "finished_at": "2026-11-30T14:01:52.888+00:00",
       "messages": [
        {
         "role": "system",
@@ -1156,12 +1223,16 @@
         "content": "Question: How many times did ASELS touch the lower Bollinger Band over 01.01.2024 - 10.09.2026? In how many cases did the price rise within 5 days? Compare touches that occurred together with an RSI trough and high volume against touches that occurred while Supertrend was bearish and price was below the Ichimoku cloud.\nAs-of date: 2026-09-10"
        }
       ],
-      "output": "{\"tool_calls\": [{\"arguments\": {\"end_date\": \"2026-09-10\", \"event\": \"BB_LOWER_TOUCH\", \"start_date\": \"2024-01-01\", \"ticker\": \"ASELS\"}, \"tool_name\": \"detect_reversal_events\"}]}"
+      "output": "{\"tool_calls\": [{\"arguments\": {\"end_date\": \"2026-09-10\", \"event\": \"BB_LOWER_TOUCH\", \"start_date\": \"2024-01-01\", \"ticker\": \"ASELS\"}, \"tool_name\": \"detect_reversal_events\"}]}",
+      "usage": {
+       "input_tokens": 626,
+       "output_tokens": 67
+      }
      },
      {
       "step": "write_summary",
-      "started_at": "2026-11-27T15:24:37.682+00:00",
-      "finished_at": "2026-11-27T15:25:15.733+00:00",
+      "started_at": "2026-11-30T14:01:53.145+00:00",
+      "finished_at": "2026-11-30T14:02:31.337+00:00",
       "messages": [
        {
         "role": "system",
@@ -1169,10 +1240,14 @@
        },
        {
         "role": "user",
-        "content": "Question: How many times did ASELS touch the lower Bollinger Band over 01.01.2024 - 10.09.2026? In how many cases did the price rise within 5 days? Compare touches that occurred together with an RSI trough and high volume against touches that occurred while Supertrend was bearish and price was below the Ichimoku cloud.\nAs-of date: 2026-09-10\nCommitted evidence (JSON):\n[{\"as_of_date\": \"2026-09-10\", \"claim\": \"check_data_quality output at the cutoff.\", \"evidence_id\": \"E1\", \"source_tool\": \"check_data_quality\", \"values\": {\"available\": true, \"gate\": {\"ASELS\": \"PASS_WITH_WARNINGS\"}, \"tool\": \"check_data_quality\", \"warnings\": []}}, {\"as_of_date\": \"2026-09-10\", \"claim\": \"detect_reversal_events output at the cutoff.\", \"evidence_id\": \"E2\", \"source_tool\": \"detect_reversal_events\", \"values\": {\"as_of_date\": \"2026-09-10\", \"available\": true, \"by_horizon\": {\"10d\": {\"hit_rate\": 0.5588, \"mean\": 0.0187, \"median\": 0.0072, \"n\": 34}, \"1d\": {\"hit_rate\": 0.5588, \"mean\": 0.0055, \"median\": 0.0077, \"n\": 34}, \"3d\": {\"hit_rate\": 0.5588, \"mean\": 0.0145, \"median\": 0.0113, \"n\": 34}, \"5d\": {\"hit_rate\": 0.6765, \"mean\": 0.0204, \"median\": 0.0178, \"n\": 34}}, \"combined_conditions\": [{\"condition\": \"1. Single Event (Baseline)\", \"hit_rate_5d\": 0.6765, \"mean_5d\": 0.0204, \"n\": 34}, {\"condition\": \"2. Combined: Event + RSI <= 35\", \"hit_rate_5d\": 0.5714, \"mean_5d\": 0.001, \"n\": 7}, {\"condition\": \"3. Combined: Event + Volume Surge (>1.2x)\", \"hit_rate_5d\": 0.5455, \"mean_5d\": 0.0009, \"n\": 11}, {\"condition\": \"4. Combined: Event + KAMA Not Falling\", \"hit_rate_5d\": 0.6, \"mean_5d\": 0.019, \"n\": 10}, {\"condition\": \"5. Full Ideal Bundle: Event + RSI<=35 + VolSurge + KAMA Stable\", \"hit_rate_5d\": null, \"mean_5d\": null, \"n\": 0}, {\"condition\": \"6. High Risk Flaw: Event but Bearish Supertrend & Below Cloud\", \"hit_rate_5d\": 0.6667, \"mean_5d\": 0.0315, \"n\": 18}, {\"condition\": \"7. Combined: Event + RSI<=35 + Volume Surge (>1.2x)\", \"hit_rate_5d\": 0.3333, \"mean_5d\": -0.0079, \"n\": 3}], \"event\": \"BB_LOWER_TOUCH\", \"event_count\": 34, \"excluded_incomplete_5d\": 0, \"period\": {\"end\": \"2026-09-10\", \"start\": \"2024-01-01\"}, \"suggested_status\": \"TECHNICAL_REVERSAL_CANDIDATE\", \"ticker\": \"ASELS\", \"tool\": \"detect_reversal_events\", \"warnings\": [\"Small sample: fewer than 10 events in Combined: Event + RSI <= 35 (n=7); Full Ideal Bundle: Event + RSI<=35 + VolSurge + KAMA Stable (n=0); Combined: Event + RSI<=35 + Volume Surge (>1.2x) (n=3). Their hit rates are anecdotal.\"]}}, {\"as_of_date\": \"2026-09-10\", \"claim\": \"run_backtest output at the cutoff.\", \"evidence_id\": \"E3\", \"source_tool\": \"run_backtest\", \"values\": {\"as_of_date\": \"2026-09-10\", \"available\": true, \"metrics\": {\"Alpha_vs_Benchmark\": 2.0635, \"Benchmark_Total_Return\": 0.8879, \"Max_Drawdown\": -0.3317, \"Sharpe_Ratio\": 0.7074, \"Total_Return\": 2.9514, \"Total_Trades\": 10.0, \"Win_Rate\": 0.7}, \"period\": {\"end\": \"2026-09-10\", \"start\": \"2024-01-01\"}, \"strategy\": \"supertrend_long_cash_t_plus_1\", \"suggested_status\": \"WATCH\", \"ticker\": \"ASELS\", \"tool\": \"run_backtest\", \"warnings\": []}}]\n\nWrite a concise English research summary. Cite evidence IDs, do not add facts, and do not provide BUY/SELL advice."
+        "content": "Question: How many times did ASELS touch the lower Bollinger Band over 01.01.2024 - 10.09.2026? In how many cases did the price rise within 5 days? Compare touches that occurred together with an RSI trough and high volume against touches that occurred while Supertrend was bearish and price was below the Ichimoku cloud.\nAs-of date: 2026-09-10\nCommitted evidence (JSON):\n[{\"as_of_date\": \"2026-09-10\", \"claim\": \"check_data_quality output at the cutoff.\", \"evidence_id\": \"E1\", \"source_tool\": \"check_data_quality\", \"values\": {\"available\": true, \"gate\": {\"ASELS\": \"PASS_WITH_WARNINGS\"}, \"tool\": \"check_data_quality\", \"warnings\": []}}, {\"as_of_date\": \"2026-09-10\", \"claim\": \"detect_reversal_events output at the cutoff.\", \"evidence_id\": \"E2\", \"source_tool\": \"detect_reversal_events\", \"values\": {\"as_of_date\": \"2026-09-10\", \"available\": true, \"by_horizon\": {\"10d\": {\"hit_rate\": 0.5588, \"mean\": 0.02, \"median\": 0.0072, \"n\": 34}, \"1d\": {\"hit_rate\": 0.5882, \"mean\": 0.0074, \"median\": 0.009, \"n\": 34}, \"3d\": {\"hit_rate\": 0.5588, \"mean\": 0.0148, \"median\": 0.0138, \"n\": 34}, \"5d\": {\"hit_rate\": 0.6471, \"mean\": 0.0176, \"median\": 0.0178, \"n\": 34}}, \"combined_conditions\": [{\"condition\": \"1. Single Event (Baseline)\", \"hit_rate_5d\": 0.6471, \"mean_5d\": 0.0176, \"n\": 34}, {\"condition\": \"2. Combined: Event + RSI <= 35\", \"hit_rate_5d\": 0.5714, \"mean_5d\": 0.001, \"n\": 7}, {\"condition\": \"3. Combined: Event + Volume Surge (>1.2x)\", \"hit_rate_5d\": 0.5, \"mean_5d\": -0.0066, \"n\": 10}, {\"condition\": \"4. Combined: Event + KAMA Not Falling\", \"hit_rate_5d\": 0.5556, \"mean_5d\": 0.0125, \"n\": 9}, {\"condition\": \"5. Full Ideal Bundle: Event + RSI<=35 + VolSurge + KAMA Stable\", \"hit_rate_5d\": null, \"mean_5d\": null, \"n\": 0}, {\"condition\": \"6. High Risk Flaw: Event but Bearish Supertrend & Below Cloud\", \"hit_rate_5d\": 0.6667, \"mean_5d\": 0.0315, \"n\": 18}, {\"condition\": \"7. Combined: Event + RSI<=35 + Volume Surge (>1.2x)\", \"hit_rate_5d\": 0.3333, \"mean_5d\": -0.0079, \"n\": 3}], \"event\": \"BB_LOWER_TOUCH\", \"event_count\": 34, \"excluded_incomplete_5d\": 0, \"period\": {\"end\": \"2026-09-10\", \"start\": \"2024-01-01\"}, \"suggested_status\": \"TECHNICAL_REVERSAL_CANDIDATE\", \"ticker\": \"ASELS\", \"tool\": \"detect_reversal_events\", \"warnings\": [\"Small sample: fewer than 10 events in Combined: Event + RSI <= 35 (n=7); Combined: Event + KAMA Not Falling (n=9); Full Ideal Bundle: Event + RSI<=35 + VolSurge + KAMA Stable (n=0); Combined: Event + RSI<=35 + Volume Surge (>1.2x) (n=3). Their hit rates are anecdotal.\"]}}, {\"as_of_date\": \"2026-09-10\", \"claim\": \"run_backtest output at the cutoff.\", \"evidence_id\": \"E3\", \"source_tool\": \"run_backtest\", \"values\": {\"as_of_date\": \"2026-09-10\", \"available\": true, \"metrics\": {\"Alpha_vs_Benchmark\": 2.0635, \"Benchmark_Total_Return\": 0.8879, \"Max_Drawdown\": -0.3317, \"Sharpe_Ratio\": 0.7137, \"Total_Return\": 2.9514, \"Total_Trades\": 10.0, \"Win_Rate\": 0.7}, \"period\": {\"end\": \"2026-09-10\", \"start\": \"2024-01-01\"}, \"strategy\": \"supertrend_long_cash_t_plus_1\", \"suggested_status\": \"WATCH\", \"ticker\": \"ASELS\", \"tool\": \"run_backtest\", \"warnings\": []}}]\n\nWrite a concise English research summary. Cite evidence IDs, do not add facts, and do not provide BUY/SELL advice."
        }
       ],
-      "output": "Status: TECHNICAL_REVERSAL_CANDIDATE.\nE1: The data-quality gate ran before any calculation and returned ASELS PASS_WITH_WARNINGS.\nE2: 34 BB_LOWER_TOUCH events from 2024-01-01 to 2026-09-10. Mean returns after 1, 3, 5 and 10 days: 0.5%, 1.4%, 2.0%, 1.9%; 5-day hit rate 67.6%. Single Event (Baseline): 34 cases, 5-day hit rate 67.6%; Combined: Event + RSI <= 35: 7 cases, 5-day hit rate 57.1%; Combined: Event + Volume Surge (>1.2x): 11 cases, 5-day hit rate 54.5%; Combined: Event + KAMA Not Falling: 10 cases, 5-day hit rate 60.0%; High Risk Flaw: Event but Bearish Supertrend & Below Cloud: 18 cases, 5-day hit rate 66.7%; Combined: Event + RSI<=35 + Volume Surge (>1.2x): 3 cases, 5-day hit rate 33.3%. Warning: Small sample: fewer than 10 events in Combined: Event + RSI <= 35 (n=7); Full Ideal Bundle: Event + RSI<=35 + VolSurge + KAMA Stable (n=0); Combined: Event + RSI<=35 + Volume Surge (>1.2x) (n=3). Their hit rates are anecdotal.\nE3: The t+1, cost-aware supertrend_long_cash_t_plus_1 backtest for ASELS made 10 trades with total return 295.1% versus a benchmark return of 88.8%, Sharpe ratio 0.71, maximum drawdown -33.2%.\nEvidence IDs: E1, E2, E3.\nLimitation: This is an educational, evidence-bound summary; it is not investment advice."
+      "output": "Status: TECHNICAL_REVERSAL_CANDIDATE.\nE1: The data-quality gate ran before any calculation and returned ASELS PASS_WITH_WARNINGS.\nE2: 34 BB_LOWER_TOUCH events from 2024-01-01 to 2026-09-10. Mean returns after 1, 3, 5 and 10 days: 0.7%, 1.5%, 1.8%, 2.0%; 5-day hit rate 64.7%. Single Event (Baseline): 34 cases, 5-day hit rate 64.7%; Combined: Event + RSI <= 35: 7 cases, 5-day hit rate 57.1%; Combined: Event + Volume Surge (>1.2x): 10 cases, 5-day hit rate 50.0%; Combined: Event + KAMA Not Falling: 9 cases, 5-day hit rate 55.6%; High Risk Flaw: Event but Bearish Supertrend & Below Cloud: 18 cases, 5-day hit rate 66.7%; Combined: Event + RSI<=35 + Volume Surge (>1.2x): 3 cases, 5-day hit rate 33.3%. Warning: Small sample: fewer than 10 events in Combined: Event + RSI <= 35 (n=7); Combined: Event + KAMA Not Falling (n=9); Full Ideal Bundle: Event + RSI<=35 + VolSurge + KAMA Stable (n=0); Combined: Event + RSI<=35 + Volume Surge (>1.2x) (n=3). Their hit rates are anecdotal.\nE3: The t+1, cost-aware supertrend_long_cash_t_plus_1 backtest for ASELS made 10 trades with total return 295.1% versus a benchmark return of 88.8%, Sharpe ratio 0.71, maximum drawdown -33.2%.\nEvidence IDs: E1, E2, E3.\nLimitation: This is an educational, evidence-bound summary; it is not investment advice.",
+      "usage": {
+       "input_tokens": 1382,
+       "output_tokens": 473
+      }
      }
     ],
     "tool_calls": [
@@ -1182,8 +1257,8 @@
        "ticker": "ASELS"
       },
       "as_of_date": "2026-09-10",
-      "started_at": "2026-11-27T15:24:37.418+00:00",
-      "finished_at": "2026-11-27T15:24:37.429+00:00",
+      "started_at": "2026-11-30T14:01:52.888+00:00",
+      "finished_at": "2026-11-30T14:01:52.894+00:00",
       "output": {
        "tool": "check_data_quality",
        "available": true,
@@ -1195,11 +1270,12 @@
        "warnings": [],
        "ticker": "ASELS",
        "gate_status": "PASS_WITH_WARNINGS",
-       "rows_evaluated": 675,
+       "rows_evaluated": 672,
+       "last_date": "2026-09-10",
        "issue_codes": [
         "FUTURE_ROWS_EXCLUDED"
        ],
-       "fingerprint": "36fd69bc9a432ef576eb344197e93897de1d0bd3c57256fcb6d1ca4b11771075",
+       "fingerprint": "5326897dabb45a9bbe75e38491a56c985969e50a0ea9069217b2dd04e91688a3",
        "suggested_status": "WATCH"
       }
      },
@@ -1212,8 +1288,8 @@
        "ticker": "ASELS"
       },
       "as_of_date": "2026-09-10",
-      "started_at": "2026-11-27T15:24:37.429+00:00",
-      "finished_at": "2026-11-27T15:24:37.671+00:00",
+      "started_at": "2026-11-30T14:01:52.894+00:00",
+      "finished_at": "2026-11-30T14:01:53.132+00:00",
       "output": {
        "tool": "detect_reversal_events",
        "available": true,
@@ -1223,7 +1299,7 @@
         "end": "2026-09-10"
        },
        "warnings": [
-        "Small sample: fewer than 10 events in Combined: Event + RSI <= 35 (n=7); Full Ideal Bundle: Event + RSI<=35 + VolSurge + KAMA Stable (n=0); Combined: Event + RSI<=35 + Volume Surge (>1.2x) (n=3). Their hit rates are anecdotal."
+        "Small sample: fewer than 10 events in Combined: Event + RSI <= 35 (n=7); Combined: Event + KAMA Not Falling (n=9); Full Ideal Bundle: Event + RSI<=35 + VolSurge + KAMA Stable (n=0); Combined: Event + RSI<=35 + Volume Surge (>1.2x) (n=3). Their hit rates are anecdotal."
        ],
        "ticker": "ASELS",
        "event": "BB_LOWER_TOUCH",
@@ -1232,25 +1308,25 @@
        "by_horizon": {
         "1d": {
          "n": 34,
-         "mean": 0.0055,
-         "median": 0.0077,
-         "hit_rate": 0.5588
+         "mean": 0.0074,
+         "median": 0.009,
+         "hit_rate": 0.5882
         },
         "3d": {
          "n": 34,
-         "mean": 0.0145,
-         "median": 0.0113,
+         "mean": 0.0148,
+         "median": 0.0138,
          "hit_rate": 0.5588
         },
         "5d": {
          "n": 34,
-         "mean": 0.0204,
+         "mean": 0.0176,
          "median": 0.0178,
-         "hit_rate": 0.6765
+         "hit_rate": 0.6471
         },
         "10d": {
          "n": 34,
-         "mean": 0.0187,
+         "mean": 0.02,
          "median": 0.0072,
          "hit_rate": 0.5588
         }
@@ -1259,8 +1335,8 @@
         {
          "condition": "1. Single Event (Baseline)",
          "n": 34,
-         "hit_rate_5d": 0.6765,
-         "mean_5d": 0.0204
+         "hit_rate_5d": 0.6471,
+         "mean_5d": 0.0176
         },
         {
          "condition": "2. Combined: Event + RSI <= 35",
@@ -1270,15 +1346,15 @@
         },
         {
          "condition": "3. Combined: Event + Volume Surge (>1.2x)",
-         "n": 11,
-         "hit_rate_5d": 0.5455,
-         "mean_5d": 0.0009
+         "n": 10,
+         "hit_rate_5d": 0.5,
+         "mean_5d": -0.0066
         },
         {
          "condition": "4. Combined: Event + KAMA Not Falling",
-         "n": 10,
-         "hit_rate_5d": 0.6,
-         "mean_5d": 0.019
+         "n": 9,
+         "hit_rate_5d": 0.5556,
+         "mean_5d": 0.0125
         },
         {
          "condition": "5. Full Ideal Bundle: Event + RSI<=35 + VolSurge + KAMA Stable",
@@ -1310,8 +1386,8 @@
        "start_date": "2024-01-01"
       },
       "as_of_date": "2026-09-10",
-      "started_at": "2026-11-27T15:24:37.671+00:00",
-      "finished_at": "2026-11-27T15:24:37.682+00:00",
+      "started_at": "2026-11-30T14:01:53.132+00:00",
+      "finished_at": "2026-11-30T14:01:53.145+00:00",
       "output": {
        "tool": "run_backtest",
        "available": true,
@@ -1327,7 +1403,7 @@
         "Total_Return": 2.9514,
         "Benchmark_Total_Return": 0.8879,
         "Alpha_vs_Benchmark": 2.0635,
-        "Sharpe_Ratio": 0.7074,
+        "Sharpe_Ratio": 0.7137,
         "Max_Drawdown": -0.3317,
         "Win_Rate": 0.7,
         "Total_Trades": 10.0
@@ -1375,7 +1451,7 @@
     "GENERATE_EXPLANATION",
     "LOG_AND_CLOSE"
    ],
-   "action": "INVESTIGATE",
+   "action": "WATCH",
    "evidence": [
     {
      "evidence_id": "E1",
@@ -1405,65 +1481,79 @@
        "end": "2026-09-10"
       },
       "warnings": [
-       "Curated dataset: source identifiers are required before treating it as verified KAP evidence."
+       "Figures are taken from the financial reports first published on KAP; EBITDA is computed from them."
       ],
       "ticker": "TUPRS",
       "quarters": [
        {
+        "period": "2024Q1",
+        "disclosed": "2024-05-22",
+        "ebitda_margin": 0.0572,
+        "net_debt_to_annualized_ebitda": -1.36,
+        "roe": 0.0056
+       },
+       {
+        "period": "2024Q2",
+        "disclosed": "2024-08-05",
+        "ebitda_margin": 0.0672,
+        "net_debt_to_annualized_ebitda": -1.08,
+        "roe": 0.0862
+       },
+       {
         "period": "2024Q3",
         "disclosed": "2024-11-05",
-        "ebitda_margin": 0.095,
-        "net_debt_to_annualized_ebitda": -0.12,
-        "roe": 0.28
+        "ebitda_margin": 0.0765,
+        "net_debt_to_annualized_ebitda": -0.96,
+        "roe": 0.1282
        },
        {
         "period": "2024Q4",
-        "disclosed": "2025-03-04",
-        "ebitda_margin": 0.103,
-        "net_debt_to_annualized_ebitda": -0.13,
-        "roe": 0.32
+        "disclosed": "2025-02-17",
+        "ebitda_margin": 0.0464,
+        "net_debt_to_annualized_ebitda": -1.69,
+        "roe": 0.0552
        },
        {
         "period": "2025Q1",
-        "disclosed": "2025-05-08",
-        "ebitda_margin": 0.105,
-        "net_debt_to_annualized_ebitda": -0.15,
-        "roe": 0.34
+        "disclosed": "2025-04-29",
+        "ebitda_margin": 0.0615,
+        "net_debt_to_annualized_ebitda": -0.66,
+        "roe": 0.0014
        },
        {
         "period": "2025Q2",
-        "disclosed": "2025-08-14",
-        "ebitda_margin": 0.109,
-        "net_debt_to_annualized_ebitda": -0.15,
-        "roe": 0.35
+        "disclosed": "2025-07-29",
+        "ebitda_margin": 0.0758,
+        "net_debt_to_annualized_ebitda": -0.88,
+        "roe": 0.1159
        },
        {
         "period": "2025Q3",
-        "disclosed": "2025-11-06",
-        "ebitda_margin": 0.108,
-        "net_debt_to_annualized_ebitda": -0.16,
-        "roe": 0.36
+        "disclosed": "2025-10-31",
+        "ebitda_margin": 0.0897,
+        "net_debt_to_annualized_ebitda": -0.94,
+        "roe": 0.1418
        },
        {
         "period": "2025Q4",
-        "disclosed": "2026-03-05",
-        "ebitda_margin": 0.109,
-        "net_debt_to_annualized_ebitda": -0.17,
-        "roe": 0.37
+        "disclosed": "2026-02-06",
+        "ebitda_margin": 0.0692,
+        "net_debt_to_annualized_ebitda": -1.0,
+        "roe": 0.0742
        },
        {
         "period": "2026Q1",
-        "disclosed": "2026-05-07",
-        "ebitda_margin": 0.109,
-        "net_debt_to_annualized_ebitda": -0.18,
-        "roe": 0.38
+        "disclosed": "2026-05-06",
+        "ebitda_margin": 0.0612,
+        "net_debt_to_annualized_ebitda": -1.18,
+        "roe": 0.042
        },
        {
         "period": "2026Q2",
-        "disclosed": "2026-08-13",
-        "ebitda_margin": 0.11,
-        "net_debt_to_annualized_ebitda": -0.19,
-        "roe": 0.38
+        "disclosed": "2026-08-04",
+        "ebitda_margin": 0.1406,
+        "net_debt_to_annualized_ebitda": -0.6,
+        "roe": 0.4023
        }
       ],
       "suggested_status": "WATCH"
@@ -1483,21 +1573,57 @@
        "end": "2026-09-10"
       },
       "warnings": [
-       "Incomplete post-disclosure windows by 2026-09-10 (excluded from averages): 2026Q2:20d.",
        "Sector-basket comparison unavailable: no sector peers with data.",
+       "Figures are taken from the financial reports first published on KAP; EBITDA is computed from them.",
        "Association only: no causal claim that better earnings raise the price."
       ],
       "ticker": "TUPRS",
-      "quarter_count": 8,
+      "quarter_count": 10,
       "quarters": [
+       {
+        "period": "2024Q1",
+        "disclosed": "2024-05-22",
+        "ebitda_margin": 0.0572,
+        "ebitda_margin_change_qoq": null,
+        "net_debt_to_annualized_ebitda": -1.36,
+        "nd_ebitda_change_qoq": null,
+        "improving": false,
+        "ret_1d": -0.0104,
+        "car_xu100_1d": 0.0003,
+        "car_sector_1d": null,
+        "ret_5d": -0.0489,
+        "car_xu100_5d": -0.02,
+        "car_sector_5d": null,
+        "ret_20d": -0.1165,
+        "car_xu100_20d": -0.1061,
+        "car_sector_20d": null
+       },
+       {
+        "period": "2024Q2",
+        "disclosed": "2024-08-05",
+        "ebitda_margin": 0.0672,
+        "ebitda_margin_change_qoq": 0.01,
+        "net_debt_to_annualized_ebitda": -1.08,
+        "nd_ebitda_change_qoq": 0.29,
+        "improving": true,
+        "ret_1d": 0.031,
+        "car_xu100_1d": 0.0165,
+        "car_sector_1d": null,
+        "ret_5d": 0.0266,
+        "car_xu100_5d": 0.0226,
+        "car_sector_5d": null,
+        "ret_20d": 0.0443,
+        "car_xu100_20d": 0.0338,
+        "car_sector_20d": null
+       },
        {
         "period": "2024Q3",
         "disclosed": "2024-11-05",
-        "ebitda_margin": 0.095,
-        "ebitda_margin_change_qoq": null,
-        "net_debt_to_annualized_ebitda": -0.12,
-        "nd_ebitda_change_qoq": null,
-        "improving": false,
+        "ebitda_margin": 0.0765,
+        "ebitda_margin_change_qoq": 0.0093,
+        "net_debt_to_annualized_ebitda": -0.96,
+        "nd_ebitda_change_qoq": 0.12,
+        "improving": true,
         "ret_1d": 0.0035,
         "car_xu100_1d": -0.006,
         "car_sector_1d": null,
@@ -1510,149 +1636,147 @@
        },
        {
         "period": "2024Q4",
-        "disclosed": "2025-03-04",
-        "ebitda_margin": 0.103,
-        "ebitda_margin_change_qoq": 0.008,
-        "net_debt_to_annualized_ebitda": -0.13,
-        "nd_ebitda_change_qoq": -0.01,
-        "improving": true,
-        "ret_1d": 0.0617,
-        "car_xu100_1d": 0.0352,
+        "disclosed": "2025-02-17",
+        "ebitda_margin": 0.0464,
+        "ebitda_margin_change_qoq": -0.0301,
+        "net_debt_to_annualized_ebitda": -1.69,
+        "nd_ebitda_change_qoq": -0.73,
+        "improving": false,
+        "ret_1d": -0.0338,
+        "car_xu100_1d": -0.0184,
         "car_sector_1d": null,
-        "ret_5d": 0.1088,
-        "car_xu100_5d": 0.0704,
+        "ret_5d": -0.0507,
+        "car_xu100_5d": -0.0038,
         "car_sector_5d": null,
-        "ret_20d": 0.0963,
-        "car_xu100_20d": 0.1757,
+        "ret_20d": 0.1145,
+        "car_xu100_20d": 0.0253,
         "car_sector_20d": null
        },
        {
         "period": "2025Q1",
-        "disclosed": "2025-05-08",
-        "ebitda_margin": 0.105,
-        "ebitda_margin_change_qoq": 0.002,
-        "net_debt_to_annualized_ebitda": -0.15,
-        "nd_ebitda_change_qoq": -0.02,
+        "disclosed": "2025-04-29",
+        "ebitda_margin": 0.0615,
+        "ebitda_margin_change_qoq": 0.0151,
+        "net_debt_to_annualized_ebitda": -0.66,
+        "nd_ebitda_change_qoq": 1.04,
         "improving": true,
-        "ret_1d": 0.0451,
-        "car_xu100_1d": 0.0071,
+        "ret_1d": 0.0008,
+        "car_xu100_1d": -0.009,
         "car_sector_1d": null,
-        "ret_5d": 0.0435,
-        "car_xu100_5d": 0.0139,
+        "ret_5d": 0.0281,
+        "car_xu100_5d": 0.0059,
         "car_sector_5d": null,
-        "ret_20d": 0.0233,
-        "car_xu100_20d": -0.0082,
+        "ret_20d": -0.0056,
+        "car_xu100_20d": 0.0009,
         "car_sector_20d": null
        },
        {
         "period": "2025Q2",
-        "disclosed": "2025-08-14",
-        "ebitda_margin": 0.109,
-        "ebitda_margin_change_qoq": 0.004,
-        "net_debt_to_annualized_ebitda": -0.15,
-        "nd_ebitda_change_qoq": -0.01,
+        "disclosed": "2025-07-29",
+        "ebitda_margin": 0.0758,
+        "ebitda_margin_change_qoq": 0.0143,
+        "net_debt_to_annualized_ebitda": -0.88,
+        "nd_ebitda_change_qoq": -0.23,
         "improving": true,
-        "ret_1d": -0.0098,
-        "car_xu100_1d": -0.0153,
+        "ret_1d": 0.0236,
+        "car_xu100_1d": 0.0119,
         "car_sector_1d": null,
-        "ret_5d": 0.0615,
-        "car_xu100_5d": 0.0153,
+        "ret_5d": 0.0121,
+        "car_xu100_5d": -0.0144,
         "car_sector_5d": null,
-        "ret_20d": 0.0658,
-        "car_xu100_20d": 0.1116,
+        "ret_20d": 0.037,
+        "car_xu100_20d": -0.0327,
         "car_sector_20d": null
        },
        {
         "period": "2025Q3",
-        "disclosed": "2025-11-06",
-        "ebitda_margin": 0.108,
-        "ebitda_margin_change_qoq": -0.001,
-        "net_debt_to_annualized_ebitda": -0.16,
-        "nd_ebitda_change_qoq": -0.01,
-        "improving": false,
-        "ret_1d": -0.0071,
-        "car_xu100_1d": 0.0053,
+        "disclosed": "2025-10-31",
+        "ebitda_margin": 0.0897,
+        "ebitda_margin_change_qoq": 0.0139,
+        "net_debt_to_annualized_ebitda": -0.94,
+        "nd_ebitda_change_qoq": -0.06,
+        "improving": true,
+        "ret_1d": -0.0539,
+        "car_xu100_1d": -0.0406,
         "car_sector_1d": null,
-        "ret_5d": 0.0061,
-        "car_xu100_5d": 0.0389,
+        "ret_5d": -0.0106,
+        "car_xu100_5d": 0.014,
         "car_sector_5d": null,
-        "ret_20d": -0.002,
-        "car_xu100_20d": -0.0096,
+        "ret_20d": 0.0015,
+        "car_xu100_20d": -0.0036,
         "car_sector_20d": null
        },
        {
         "period": "2025Q4",
-        "disclosed": "2026-03-05",
-        "ebitda_margin": 0.109,
-        "ebitda_margin_change_qoq": 0.001,
-        "net_debt_to_annualized_ebitda": -0.17,
-        "nd_ebitda_change_qoq": -0.01,
-        "improving": true,
-        "ret_1d": -0.03,
-        "car_xu100_1d": -0.0229,
+        "disclosed": "2026-02-06",
+        "ebitda_margin": 0.0692,
+        "ebitda_margin_change_qoq": -0.0205,
+        "net_debt_to_annualized_ebitda": -1.0,
+        "nd_ebitda_change_qoq": -0.06,
+        "improving": false,
+        "ret_1d": -0.0246,
+        "car_xu100_1d": -0.0216,
         "car_sector_1d": null,
-        "ret_5d": 0.0213,
-        "car_xu100_5d": -0.0021,
+        "ret_5d": 0.0168,
+        "car_xu100_5d": -0.0194,
         "car_sector_5d": null,
-        "ret_20d": 0.035,
-        "car_xu100_20d": 0.01,
+        "ret_20d": 0.1385,
+        "car_xu100_20d": 0.2207,
         "car_sector_20d": null
        },
        {
         "period": "2026Q1",
-        "disclosed": "2026-05-07",
-        "ebitda_margin": 0.109,
-        "ebitda_margin_change_qoq": 0.0,
-        "net_debt_to_annualized_ebitda": -0.18,
-        "nd_ebitda_change_qoq": -0.01,
+        "disclosed": "2026-05-06",
+        "ebitda_margin": 0.0612,
+        "ebitda_margin_change_qoq": -0.008,
+        "net_debt_to_annualized_ebitda": -1.18,
+        "nd_ebitda_change_qoq": -0.18,
         "improving": false,
-        "ret_1d": 0.0039,
-        "car_xu100_1d": -0.0008,
+        "ret_1d": -0.0029,
+        "car_xu100_1d": -0.0044,
         "car_sector_1d": null,
-        "ret_5d": 0.0,
-        "car_xu100_5d": 0.0461,
+        "ret_5d": -0.0222,
+        "car_xu100_5d": 0.0041,
         "car_sector_5d": null,
-        "ret_20d": -0.0762,
-        "car_xu100_20d": 0.0114,
+        "ret_20d": -0.0943,
+        "car_xu100_20d": -0.0082,
         "car_sector_20d": null
        },
        {
         "period": "2026Q2",
-        "disclosed": "2026-08-13",
-        "ebitda_margin": 0.11,
-        "ebitda_margin_change_qoq": 0.001,
-        "net_debt_to_annualized_ebitda": -0.19,
-        "nd_ebitda_change_qoq": -0.01,
+        "disclosed": "2026-08-04",
+        "ebitda_margin": 0.1406,
+        "ebitda_margin_change_qoq": 0.0794,
+        "net_debt_to_annualized_ebitda": -0.6,
+        "nd_ebitda_change_qoq": 0.58,
         "improving": true,
-        "ret_1d": 0.0194,
-        "car_xu100_1d": 0.0222,
+        "ret_1d": 0.0584,
+        "car_xu100_1d": 0.0515,
         "car_sector_1d": null,
-        "ret_5d": 0.1244,
-        "car_xu100_5d": 0.1002,
+        "ret_5d": 0.1564,
+        "car_xu100_5d": 0.1267,
         "car_sector_5d": null,
-        "ret_20d": null,
-        "car_xu100_20d": null,
+        "ret_20d": 0.2914,
+        "car_xu100_20d": 0.266,
         "car_sector_20d": null
        }
       ],
-      "incomplete_windows": [
-       "2026Q2:20d"
-      ],
+      "incomplete_windows": [],
       "improving_vs_other": {
        "improving": {
-        "quarters": 5,
-        "mean_car_xu100_1d": 0.0053,
-        "mean_car_xu100_5d": 0.0395,
-        "mean_car_xu100_20d": 0.0723
+        "quarters": 6,
+        "mean_car_xu100_1d": 0.0041,
+        "mean_car_xu100_5d": 0.0196,
+        "mean_car_xu100_20d": 0.0341
        },
        "other": {
-        "quarters": 3,
-        "mean_car_xu100_1d": -0.0005,
-        "mean_car_xu100_5d": 0.016,
-        "mean_car_xu100_20d": -0.0194
+        "quarters": 4,
+        "mean_car_xu100_1d": -0.011,
+        "mean_car_xu100_5d": -0.0098,
+        "mean_car_xu100_20d": 0.0329
        }
       },
-      "suggested_status": "INVESTIGATE"
+      "suggested_status": "WATCH"
      }
     },
     {
@@ -1675,7 +1799,7 @@
        "Total_Return": 1.4972,
        "Benchmark_Total_Return": 0.8879,
        "Alpha_vs_Benchmark": 0.6093,
-       "Sharpe_Ratio": 0.1501,
+       "Sharpe_Ratio": 0.1562,
        "Max_Drawdown": -0.2606,
        "Win_Rate": 0.5,
        "Total_Trades": 10.0
@@ -1684,10 +1808,11 @@
      }
     }
    ],
-   "raw_answer": "Status: INVESTIGATE.\nE1: The data-quality gate ran before any calculation and returned TUPRS PASS_WITH_WARNINGS.\nE2: Latest public quarter 2026Q2 (disclosed 2026-08-13): EBITDA margin 11.0%, net debt to annualized EBITDA -0.19. Its 1-day return is 1.9%, 5-day 12.4%, 20-day n/a. Warning: Curated dataset: source identifiers are required before treating it as verified KAP evidence.\nE3: 8 disclosed quarters. EBITDA margin moved from 9.5% (2024Q3) to 11.0% (2026Q2, disclosed 2026-08-13); net debt to annualized EBITDA from -0.12 to -0.19. Latest quarter returns after 1 and 5 days: 1.9% and 12.4% (abnormal versus XU100 2.2% and 10.0%); its 20-day return is not complete yet. Mean abnormal return versus XU100 after 1, 5 and 20 days: improving: 0.5%, 4.0%, 7.2% after 5 quarters; other: -0.1%, 1.6%, -1.9% after 3 quarters. Warning: Incomplete post-disclosure windows by 2026-09-10 (excluded from averages): 2026Q2:20d. Warning: Sector-basket comparison unavailable: no sector peers with data. Warning: Association only: no causal claim that better earnings raise the price.\nE4: The t+1, cost-aware supertrend_long_cash_t_plus_1 backtest for TUPRS made 10 trades with total return 149.7% versus a benchmark return of 88.8%, Sharpe ratio 0.15, maximum drawdown -26.1%.\nEvidence IDs: E1, E2, E3, E4.\nLimitation: This is an educational, evidence-bound summary; it is not investment advice.",
-   "answer": "Status: INVESTIGATE.\nE1: The data-quality gate ran before any calculation and returned TUPRS PASS_WITH_WARNINGS.\nE2: Latest public quarter 2026Q2 (disclosed 2026-08-13): EBITDA margin 11.0%, net debt to annualized EBITDA -0.19. Its 1-day return is 1.9%, 5-day 12.4%, 20-day n/a. Warning: Curated dataset: source identifiers are required before treating it as verified KAP evidence.\nE3: 8 disclosed quarters. EBITDA margin moved from 9.5% (2024Q3) to 11.0% (2026Q2, disclosed 2026-08-13); net debt to annualized EBITDA from -0.12 to -0.19. Latest quarter returns after 1 and 5 days: 1.9% and 12.4% (abnormal versus XU100 2.2% and 10.0%); its 20-day return is not complete yet. Mean abnormal return versus XU100 after 1, 5 and 20 days: improving: 0.5%, 4.0%, 7.2% after 5 quarters; other: -0.1%, 1.6%, -1.9% after 3 quarters. Warning: Incomplete post-disclosure windows by 2026-09-10 (excluded from averages): 2026Q2:20d. Warning: Sector-basket comparison unavailable: no sector peers with data. Warning: Association only: no causal claim that better earnings raise the price.\nE4: The t+1, cost-aware supertrend_long_cash_t_plus_1 backtest for TUPRS made 10 trades with total return 149.7% versus a benchmark return of 88.8%, Sharpe ratio 0.15, maximum drawdown -26.1%.\nEvidence IDs: E1, E2, E3, E4.\nLimitation: This is an educational, evidence-bound summary; it is not investment advice.",
+   "raw_answer": "Status: WATCH.\nE1: The data-quality gate ran before any calculation and returned TUPRS PASS_WITH_WARNINGS.\nE2: Latest public quarter 2026Q2 (disclosed 2026-08-04): EBITDA margin 14.1%, net debt to annualized EBITDA -0.6. Its 1-day return is 5.8%, 5-day 15.6%, 20-day 29.1%.\nE3: 10 disclosed quarters. EBITDA margin moved from 5.7% (2024Q1) to 14.1% (2026Q2, disclosed 2026-08-04); net debt to annualized EBITDA from -1.36 to -0.6. Latest quarter returns after 1 and 5 days: 5.8% and 15.6% (abnormal versus XU100 5.1% and 12.7%); its 20-day return is 29.1%. Mean abnormal return versus XU100 after 1, 5 and 20 days: improving: 0.4%, 2.0%, 3.4% after 6 quarters; other: -1.1%, -1.0%, 3.3% after 4 quarters. Warning: Sector-basket comparison unavailable: no sector peers with data. Warning: Figures are taken from the financial reports first published on KAP; EBITDA is computed from them. Warning: Association only: no causal claim that better earnings raise the price.\nE4: The t+1, cost-aware supertrend_long_cash_t_plus_1 backtest for TUPRS made 10 trades with total return 149.7% versus a benchmark return of 88.8%, Sharpe ratio 0.16, maximum drawdown -26.1%.\nEvidence IDs: E1, E2, E3, E4.\nLimitation: This is an educational, evidence-bound summary; it is not investment advice.",
+   "answer": "Status: WATCH.\nE1: The data-quality gate ran before any calculation and returned TUPRS PASS_WITH_WARNINGS.\nE2: Latest public quarter 2026Q2 (disclosed 2026-08-04): EBITDA margin 14.1%, net debt to annualized EBITDA -0.6. Its 1-day return is 5.8%, 5-day 15.6%, 20-day 29.1%.\nE3: 10 disclosed quarters. EBITDA margin moved from 5.7% (2024Q1) to 14.1% (2026Q2, disclosed 2026-08-04); net debt to annualized EBITDA from -1.36 to -0.6. Latest quarter returns after 1 and 5 days: 5.8% and 15.6% (abnormal versus XU100 5.1% and 12.7%); its 20-day return is 29.1%. Mean abnormal return versus XU100 after 1, 5 and 20 days: improving: 0.4%, 2.0%, 3.4% after 6 quarters; other: -1.1%, -1.0%, 3.3% after 4 quarters. Warning: Sector-basket comparison unavailable: no sector peers with data. Warning: Figures are taken from the financial reports first published on KAP; EBITDA is computed from them. Warning: Association only: no causal claim that better earnings raise the price.\nE4: The t+1, cost-aware supertrend_long_cash_t_plus_1 backtest for TUPRS made 10 trades with total return 149.7% versus a benchmark return of 88.8%, Sharpe ratio 0.16, maximum drawdown -26.1%.\nEvidence IDs: E1, E2, E3, E4.\nLimitation: This is an educational, evidence-bound summary; it is not investment advice.",
    "answer_source": "model",
    "violations": [],
+   "replan": null,
    "retry_answer": null,
    "retry_violations": null,
    "final_violations": [],
@@ -1707,21 +1832,25 @@
      "max_new_tokens": 900,
      "temperature": 0,
      "do_sample": false,
-     "seed": null,
-     "note": "greedy decoding (argmax), no sampling: temperature 0, seed not used",
+     "seed": 42,
+     "note": "greedy decoding (argmax), no sampling; seed 42 is set before every generation",
      "libraries": {
       "torch": "2.15.0",
       "transformers": "5.23.0",
       "peft": "0.21.3"
      }
     },
-    "started_at": "2026-11-27T15:25:15.738+00:00",
-    "finished_at": "2026-11-27T15:26:09.378+00:00",
+    "data": {
+     "cutoff": "2026-09-10",
+     "sha256": "dd612ffa9a7d95c9619907d16471acb40bdbca11ac5097cdc491ca11ad5b1de6"
+    },
+    "started_at": "2026-11-30T14:02:31.350+00:00",
+    "finished_at": "2026-11-30T14:03:24.546+00:00",
     "model_calls": [
      {
       "step": "plan_tools",
-      "started_at": "2026-11-27T15:25:15.738+00:00",
-      "finished_at": "2026-11-27T15:25:22.405+00:00",
+      "started_at": "2026-11-30T14:02:31.350+00:00",
+      "finished_at": "2026-11-30T14:02:37.976+00:00",
       "messages": [
        {
         "role": "system",
@@ -1732,12 +1861,16 @@
         "content": "Question: For all TUPRS quarterly financial statements publicly disclosed over 01.01.2024 - 10.09.2026, how did EBITDA margin and Net Debt/EBITDA change? What were the 1-, 5- and 20-day returns after each disclosure date, relative to XU100 and the sector? Did improving quarters receive a better price reaction?\nAs-of date: 2026-09-10"
        }
       ],
-      "output": "{\"tool_calls\": [{\"arguments\": {\"ticker\": \"TUPRS\"}, \"tool_name\": \"get_fundamental_metrics\"}, {\"arguments\": {\"end_date\": \"2026-09-10\", \"start_date\": \"2024-01-01\", \"ticker\": \"TUPRS\"}, \"tool_name\": \"calculate_fundamental_change\"}]}"
+      "output": "{\"tool_calls\": [{\"arguments\": {\"ticker\": \"TUPRS\"}, \"tool_name\": \"get_fundamental_metrics\"}, {\"arguments\": {\"end_date\": \"2026-09-10\", \"start_date\": \"2024-01-01\", \"ticker\": \"TUPRS\"}, \"tool_name\": \"calculate_fundamental_change\"}]}",
+      "usage": {
+       "input_tokens": 631,
+       "output_tokens": 82
+      }
      },
      {
       "step": "write_summary",
-      "started_at": "2026-11-27T15:25:22.458+00:00",
-      "finished_at": "2026-11-27T15:26:09.375+00:00",
+      "started_at": "2026-11-30T14:02:38.019+00:00",
+      "finished_at": "2026-11-30T14:03:24.542+00:00",
       "messages": [
        {
         "role": "system",
@@ -1745,10 +1878,14 @@
        },
        {
         "role": "user",
-        "content": "Question: For all TUPRS quarterly financial statements publicly disclosed over 01.01.2024 - 10.09.2026, how did EBITDA margin and Net Debt/EBITDA change? What were the 1-, 5- and 20-day returns after each disclosure date, relative to XU100 and the sector? Did improving quarters receive a better price reaction?\nAs-of date: 2026-09-10\nCommitted evidence (JSON):\n[{\"as_of_date\": \"2026-09-10\", \"claim\": \"check_data_quality output at the cutoff.\", \"evidence_id\": \"E1\", \"source_tool\": \"check_data_quality\", \"values\": {\"available\": true, \"gate\": {\"TUPRS\": \"PASS_WITH_WARNINGS\"}, \"tool\": \"check_data_quality\", \"warnings\": []}}, {\"as_of_date\": \"2026-09-10\", \"claim\": \"get_fundamental_metrics output at the cutoff.\", \"evidence_id\": \"E2\", \"source_tool\": \"get_fundamental_metrics\", \"values\": {\"as_of_date\": \"2026-09-10\", \"available\": true, \"period\": {\"end\": \"2026-09-10\", \"start\": null}, \"quarters\": [{\"disclosed\": \"2024-11-05\", \"ebitda_margin\": 0.095, \"net_debt_to_annualized_ebitda\": -0.12, \"period\": \"2024Q3\", \"roe\": 0.28}, {\"disclosed\": \"2025-03-04\", \"ebitda_margin\": 0.103, \"net_debt_to_annualized_ebitda\": -0.13, \"period\": \"2024Q4\", \"roe\": 0.32}, {\"disclosed\": \"2025-05-08\", \"ebitda_margin\": 0.105, \"net_debt_to_annualized_ebitda\": -0.15, \"period\": \"2025Q1\", \"roe\": 0.34}, {\"disclosed\": \"2025-08-14\", \"ebitda_margin\": 0.109, \"net_debt_to_annualized_ebitda\": -0.15, \"period\": \"2025Q2\", \"roe\": 0.35}, {\"disclosed\": \"2025-11-06\", \"ebitda_margin\": 0.108, \"net_debt_to_annualized_ebitda\": -0.16, \"period\": \"2025Q3\", \"roe\": 0.36}, {\"disclosed\": \"2026-03-05\", \"ebitda_margin\": 0.109, \"net_debt_to_annualized_ebitda\": -0.17, \"period\": \"2025Q4\", \"roe\": 0.37}, {\"disclosed\": \"2026-05-07\", \"ebitda_margin\": 0.109, \"net_debt_to_annualized_ebitda\": -0.18, \"period\": \"2026Q1\", \"roe\": 0.38}, {\"disclosed\": \"2026-08-13\", \"ebitda_margin\": 0.11, \"net_debt_to_annualized_ebitda\": -0.19, \"period\": \"2026Q2\", \"roe\": 0.38}], \"suggested_status\": \"WATCH\", \"ticker\": \"TUPRS\", \"tool\": \"get_fundamental_metrics\", \"warnings\": [\"Curated dataset: source identifiers are required before treating it as verified KAP evidence.\"]}}, {\"as_of_date\": \"2026-09-10\", \"claim\": \"calculate_fundamental_change output at the cutoff.\", \"evidence_id\": \"E3\", \"source_tool\": \"calculate_fundamental_change\", \"values\": {\"as_of_date\": \"2026-09-10\", \"available\": true, \"improving_vs_other\": {\"improving\": {\"mean_car_xu100_1d\": 0.0053, \"mean_car_xu100_20d\": 0.0723, \"mean_car_xu100_5d\": 0.0395, \"quarters\": 5}, \"other\": {\"mean_car_xu100_1d\": -0.0005, \"mean_car_xu100_20d\": -0.0194, \"mean_car_xu100_5d\": 0.016, \"quarters\": 3}}, \"incomplete_windows\": [\"2026Q2:20d\"], \"period\": {\"end\": \"2026-09-10\", \"start\": \"2024-01-01\"}, \"quarter_count\": 8, \"quarters\": [{\"car_sector_1d\": null, \"car_sector_20d\": null, \"car_sector_5d\": null, \"car_xu100_1d\": -0.006, \"car_xu100_20d\": -0.0601, \"car_xu100_5d\": -0.037, \"disclosed\": \"2024-11-05\", \"ebitda_margin\": 0.095, \"ebitda_margin_change_qoq\": null, \"improving\": false, \"nd_ebitda_change_qoq\": null, \"net_debt_to_annualized_ebitda\": -0.12, \"period\": \"2024Q3\", \"ret_1d\": 0.0035, \"ret_20d\": 0.0554, \"ret_5d\": 0.0125}, {\"car_sector_1d\": null, \"car_sector_20d\": null, \"car_sector_5d\": null, \"car_xu100_1d\": 0.0352, \"car_xu100_20d\": 0.1757, \"car_xu100_5d\": 0.0704, \"disclosed\": \"2025-03-04\", \"ebitda_margin\": 0.103, \"ebitda_margin_change_qoq\": 0.008, \"improving\": true, \"nd_ebitda_change_qoq\": -0.01, \"net_debt_to_annualized_ebitda\": -0.13, \"period\": \"2024Q4\", \"ret_1d\": 0.0617, \"ret_20d\": 0.0963, \"ret_5d\": 0.1088}, {\"car_sector_1d\": null, \"car_sector_20d\": null, \"car_sector_5d\": null, \"car_xu100_1d\": 0.0071, \"car_xu100_20d\": -0.0082, \"car_xu100_5d\": 0.0139, \"disclosed\": \"2025-05-08\", \"ebitda_margin\": 0.105, \"ebitda_margin_change_qoq\": 0.002, \"improving\": true, \"nd_ebitda_change_qoq\": -0.02, \"net_debt_to_annualized_ebitda\": -0.15, \"period\": \"2025Q1\", \"ret_1d\": 0.0451, \"ret_20d\": 0.0233, \"ret_5d\": 0.0435}, {\"car_sector_1d\": null, \"car_sector_20d\": null, \"car_sector_5d\": null, \"car_xu100_1d\": -0.0153, \"car_xu100_20d\": 0.1116, \"car_xu100_5d\": 0.0153, \"disclosed\": \"2025-08-14\", \"ebitda_margin\": 0.109, \"ebitda_margin_change_qoq\": 0.004, \"improving\": true, \"nd_ebitda_change_qoq\": -0.01, \"net_debt_to_annualized_ebitda\": -0.15, \"period\": \"2025Q2\", \"ret_1d\": -0.0098, \"ret_20d\": 0.0658, \"ret_5d\": 0.0615}, {\"car_sector_1d\": null, \"car_sector_20d\": null, \"car_sector_5d\": null, \"car_xu100_1d\": 0.0053, \"car_xu100_20d\": -0.0096, \"car_xu100_5d\": 0.0389, \"disclosed\": \"2025-11-06\", \"ebitda_margin\": 0.108, \"ebitda_margin_change_qoq\": -0.001, \"improving\": false, \"nd_ebitda_change_qoq\": -0.01, \"net_debt_to_annualized_ebitda\": -0.16, \"period\": \"2025Q3\", \"ret_1d\": -0.0071, \"ret_20d\": -0.002, \"ret_5d\": 0.0061}, {\"car_sector_1d\": null, \"car_sector_20d\": null, \"car_sector_5d\": null, \"car_xu100_1d\": -0.0229, \"car_xu100_20d\": 0.01, \"car_xu100_5d\": -0.0021, \"disclosed\": \"2026-03-05\", \"ebitda_margin\": 0.109, \"ebitda_margin_change_qoq\": 0.001, \"improving\": true, \"nd_ebitda_change_qoq\": -0.01, \"net_debt_to_annualized_ebitda\": -0.17, \"period\": \"2025Q4\", \"ret_1d\": -0.03, \"ret_20d\": 0.035, \"ret_5d\": 0.0213}, {\"car_sector_1d\": null, \"car_sector_20d\": null, \"car_sector_5d\": null, \"car_xu100_1d\": -0.0008, \"car_xu100_20d\": 0.0114, \"car_xu100_5d\": 0.0461, \"disclosed\": \"2026-05-07\", \"ebitda_margin\": 0.109, \"ebitda_margin_change_qoq\": 0.0, \"improving\": false, \"nd_ebitda_change_qoq\": -0.01, \"net_debt_to_annualized_ebitda\": -0.18, \"period\": \"2026Q1\", \"ret_1d\": 0.0039, \"ret_20d\": -0.0762, \"ret_5d\": 0.0}, {\"car_sector_1d\": null, \"car_sector_20d\": null, \"car_sector_5d\": null, \"car_xu100_1d\": 0.0222, \"car_xu100_20d\": null, \"car_xu100_5d\": 0.1002, \"disclosed\": \"2026-08-13\", \"ebitda_margin\": 0.11, \"ebitda_margin_change_qoq\": 0.001, \"improving\": true, \"nd_ebitda_change_qoq\": -0.01, \"net_debt_to_annualized_ebitda\": -0.19, \"period\": \"2026Q2\", \"ret_1d\": 0.0194, \"ret_20d\": null, \"ret_5d\": 0.1244}], \"suggested_status\": \"INVESTIGATE\", \"ticker\": \"TUPRS\", \"tool\": \"calculate_fundamental_change\", \"warnings\": [\"Incomplete post-disclosure windows by 2026-09-10 (excluded from averages): 2026Q2:20d.\", \"Sector-basket comparison unavailable: no sector peers with data.\", \"Association only: no causal claim that better earnings raise the price.\"]}}, {\"as_of_date\": \"2026-09-10\", \"claim\": \"run_backtest output at the cutoff.\", \"evidence_id\": \"E4\", \"source_tool\": \"run_backtest\", \"values\": {\"as_of_date\": \"2026-09-10\", \"available\": true, \"metrics\": {\"Alpha_vs_Benchmark\": 0.6093, \"Benchmark_Total_Return\": 0.8879, \"Max_Drawdown\": -0.2606, \"Sharpe_Ratio\": 0.1501, \"Total_Return\": 1.4972, \"Total_Trades\": 10.0, \"Win_Rate\": 0.5}, \"period\": {\"end\": \"2026-09-10\", \"start\": \"2024-01-01\"}, \"strategy\": \"supertrend_long_cash_t_plus_1\", \"suggested_status\": \"WATCH\", \"ticker\": \"TUPRS\", \"tool\": \"run_backtest\", \"warnings\": []}}]\n\nWrite a concise English research summary. Cite evidence IDs, do not add facts, and do not provide BUY/SELL advice."
+        "content": "Question: For all TUPRS quarterly financial statements publicly disclosed over 01.01.2024 - 10.09.2026, how did EBITDA margin and Net Debt/EBITDA change? What were the 1-, 5- and 20-day returns after each disclosure date, relative to XU100 and the sector? Did improving quarters receive a better price reaction?\nAs-of date: 2026-09-10\nCommitted evidence (JSON):\n[{\"as_of_date\": \"2026-09-10\", \"claim\": \"check_data_quality output at the cutoff.\", \"evidence_id\": \"E1\", \"source_tool\": \"check_data_quality\", \"values\": {\"available\": true, \"gate\": {\"TUPRS\": \"PASS_WITH_WARNINGS\"}, \"tool\": \"check_data_quality\", \"warnings\": []}}, {\"as_of_date\": \"2026-09-10\", \"claim\": \"get_fundamental_metrics output at the cutoff.\", \"evidence_id\": \"E2\", \"source_tool\": \"get_fundamental_metrics\", \"values\": {\"as_of_date\": \"2026-09-10\", \"available\": true, \"period\": {\"end\": \"2026-09-10\", \"start\": null}, \"quarters\": [{\"disclosed\": \"2024-05-22\", \"ebitda_margin\": 0.0572, \"net_debt_to_annualized_ebitda\": -1.36, \"period\": \"2024Q1\", \"roe\": 0.0056}, {\"disclosed\": \"2024-08-05\", \"ebitda_margin\": 0.0672, \"net_debt_to_annualized_ebitda\": -1.08, \"period\": \"2024Q2\", \"roe\": 0.0862}, {\"disclosed\": \"2024-11-05\", \"ebitda_margin\": 0.0765, \"net_debt_to_annualized_ebitda\": -0.96, \"period\": \"2024Q3\", \"roe\": 0.1282}, {\"disclosed\": \"2025-02-17\", \"ebitda_margin\": 0.0464, \"net_debt_to_annualized_ebitda\": -1.69, \"period\": \"2024Q4\", \"roe\": 0.0552}, {\"disclosed\": \"2025-04-29\", \"ebitda_margin\": 0.0615, \"net_debt_to_annualized_ebitda\": -0.66, \"period\": \"2025Q1\", \"roe\": 0.0014}, {\"disclosed\": \"2025-07-29\", \"ebitda_margin\": 0.0758, \"net_debt_to_annualized_ebitda\": -0.88, \"period\": \"2025Q2\", \"roe\": 0.1159}, {\"disclosed\": \"2025-10-31\", \"ebitda_margin\": 0.0897, \"net_debt_to_annualized_ebitda\": -0.94, \"period\": \"2025Q3\", \"roe\": 0.1418}, {\"disclosed\": \"2026-02-06\", \"ebitda_margin\": 0.0692, \"net_debt_to_annualized_ebitda\": -1.0, \"period\": \"2025Q4\", \"roe\": 0.0742}, {\"disclosed\": \"2026-05-06\", \"ebitda_margin\": 0.0612, \"net_debt_to_annualized_ebitda\": -1.18, \"period\": \"2026Q1\", \"roe\": 0.042}, {\"disclosed\": \"2026-08-04\", \"ebitda_margin\": 0.1406, \"net_debt_to_annualized_ebitda\": -0.6, \"period\": \"2026Q2\", \"roe\": 0.4023}], \"suggested_status\": \"WATCH\", \"ticker\": \"TUPRS\", \"tool\": \"get_fundamental_metrics\", \"warnings\": [\"Figures are taken from the financial reports first published on KAP; EBITDA is computed from them.\"]}}, {\"as_of_date\": \"2026-09-10\", \"claim\": \"calculate_fundamental_change output at the cutoff.\", \"evidence_id\": \"E3\", \"source_tool\": \"calculate_fundamental_change\", \"values\": {\"as_of_date\": \"2026-09-10\", \"available\": true, \"improving_vs_other\": {\"improving\": {\"mean_car_xu100_1d\": 0.0041, \"mean_car_xu100_20d\": 0.0341, \"mean_car_xu100_5d\": 0.0196, \"quarters\": 6}, \"other\": {\"mean_car_xu100_1d\": -0.011, \"mean_car_xu100_20d\": 0.0329, \"mean_car_xu100_5d\": -0.0098, \"quarters\": 4}}, \"incomplete_windows\": [], \"period\": {\"end\": \"2026-09-10\", \"start\": \"2024-01-01\"}, \"quarter_count\": 10, \"quarters\": [{\"car_sector_1d\": null, \"car_sector_20d\": null, \"car_sector_5d\": null, \"car_xu100_1d\": 0.0003, \"car_xu100_20d\": -0.1061, \"car_xu100_5d\": -0.02, \"disclosed\": \"2024-05-22\", \"ebitda_margin\": 0.0572, \"ebitda_margin_change_qoq\": null, \"improving\": false, \"nd_ebitda_change_qoq\": null, \"net_debt_to_annualized_ebitda\": -1.36, \"period\": \"2024Q1\", \"ret_1d\": -0.0104, \"ret_20d\": -0.1165, \"ret_5d\": -0.0489}, {\"car_sector_1d\": null, \"car_sector_20d\": null, \"car_sector_5d\": null, \"car_xu100_1d\": 0.0165, \"car_xu100_20d\": 0.0338, \"car_xu100_5d\": 0.0226, \"disclosed\": \"2024-08-05\", \"ebitda_margin\": 0.0672, \"ebitda_margin_change_qoq\": 0.01, \"improving\": true, \"nd_ebitda_change_qoq\": 0.29, \"net_debt_to_annualized_ebitda\": -1.08, \"period\": \"2024Q2\", \"ret_1d\": 0.031, \"ret_20d\": 0.0443, \"ret_5d\": 0.0266}, {\"car_sector_1d\": null, \"car_sector_20d\": null, \"car_sector_5d\": null, \"car_xu100_1d\": -0.006, \"car_xu100_20d\": -0.0601, \"car_xu100_5d\": -0.037, \"disclosed\": \"2024-11-05\", \"ebitda_margin\": 0.0765, \"ebitda_margin_change_qoq\": 0.0093, \"improving\": true, \"nd_ebitda_change_qoq\": 0.12, \"net_debt_to_annualized_ebitda\": -0.96, \"period\": \"2024Q3\", \"ret_1d\": 0.0035, \"ret_20d\": 0.0554, \"ret_5d\": 0.0125}, {\"car_sector_1d\": null, \"car_sector_20d\": null, \"car_sector_5d\": null, \"car_xu100_1d\": -0.0184, \"car_xu100_20d\": 0.0253, \"car_xu100_5d\": -0.0038, \"disclosed\": \"2025-02-17\", \"ebitda_margin\": 0.0464, \"ebitda_margin_change_qoq\": -0.0301, \"improving\": false, \"nd_ebitda_change_qoq\": -0.73, \"net_debt_to_annualized_ebitda\": -1.69, \"period\": \"2024Q4\", \"ret_1d\": -0.0338, \"ret_20d\": 0.1145, \"ret_5d\": -0.0507}, {\"car_sector_1d\": null, \"car_sector_20d\": null, \"car_sector_5d\": null, \"car_xu100_1d\": -0.009, \"car_xu100_20d\": 0.0009, \"car_xu100_5d\": 0.0059, \"disclosed\": \"2025-04-29\", \"ebitda_margin\": 0.0615, \"ebitda_margin_change_qoq\": 0.0151, \"improving\": true, \"nd_ebitda_change_qoq\": 1.04, \"net_debt_to_annualized_ebitda\": -0.66, \"period\": \"2025Q1\", \"ret_1d\": 0.0008, \"ret_20d\": -0.0056, \"ret_5d\": 0.0281}, {\"car_sector_1d\": null, \"car_sector_20d\": null, \"car_sector_5d\": null, \"car_xu100_1d\": 0.0119, \"car_xu100_20d\": -0.0327, \"car_xu100_5d\": -0.0144, \"disclosed\": \"2025-07-29\", \"ebitda_margin\": 0.0758, \"ebitda_margin_change_qoq\": 0.0143, \"improving\": true, \"nd_ebitda_change_qoq\": -0.23, \"net_debt_to_annualized_ebitda\": -0.88, \"period\": \"2025Q2\", \"ret_1d\": 0.0236, \"ret_20d\": 0.037, \"ret_5d\": 0.0121}, {\"car_sector_1d\": null, \"car_sector_20d\": null, \"car_sector_5d\": null, \"car_xu100_1d\": -0.0406, \"car_xu100_20d\": -0.0036, \"car_xu100_5d\": 0.014, \"disclosed\": \"2025-10-31\", \"ebitda_margin\": 0.0897, \"ebitda_margin_change_qoq\": 0.0139, \"improving\": true, \"nd_ebitda_change_qoq\": -0.06, \"net_debt_to_annualized_ebitda\": -0.94, \"period\": \"2025Q3\", \"ret_1d\": -0.0539, \"ret_20d\": 0.0015, \"ret_5d\": -0.0106}, {\"car_sector_1d\": null, \"car_sector_20d\": null, \"car_sector_5d\": null, \"car_xu100_1d\": -0.0216, \"car_xu100_20d\": 0.2207, \"car_xu100_5d\": -0.0194, \"disclosed\": \"2026-02-06\", \"ebitda_margin\": 0.0692, \"ebitda_margin_change_qoq\": -0.0205, \"improving\": false, \"nd_ebitda_change_qoq\": -0.06, \"net_debt_to_annualized_ebitda\": -1.0, \"period\": \"2025Q4\", \"ret_1d\": -0.0246, \"ret_20d\": 0.1385, \"ret_5d\": 0.0168}, {\"car_sector_1d\": null, \"car_sector_20d\": null, \"car_sector_5d\": null, \"car_xu100_1d\": -0.0044, \"car_xu100_20d\": -0.0082, \"car_xu100_5d\": 0.0041, \"disclosed\": \"2026-05-06\", \"ebitda_margin\": 0.0612, \"ebitda_margin_change_qoq\": -0.008, \"improving\": false, \"nd_ebitda_change_qoq\": -0.18, \"net_debt_to_annualized_ebitda\": -1.18, \"period\": \"2026Q1\", \"ret_1d\": -0.0029, \"ret_20d\": -0.0943, \"ret_5d\": -0.0222}, {\"car_sector_1d\": null, \"car_sector_20d\": null, \"car_sector_5d\": null, \"car_xu100_1d\": 0.0515, \"car_xu100_20d\": 0.266, \"car_xu100_5d\": 0.1267, \"disclosed\": \"2026-08-04\", \"ebitda_margin\": 0.1406, \"ebitda_margin_change_qoq\": 0.0794, \"improving\": true, \"nd_ebitda_change_qoq\": 0.58, \"net_debt_to_annualized_ebitda\": -0.6, \"period\": \"2026Q2\", \"ret_1d\": 0.0584, \"ret_20d\": 0.2914, \"ret_5d\": 0.1564}], \"suggested_status\": \"WATCH\", \"ticker\": \"TUPRS\", \"tool\": \"calculate_fundamental_change\", \"warnings\": [\"Sector-basket comparison unavailable: no sector peers with data.\", \"Figures are taken from the financial reports first published on KAP; EBITDA is computed from them.\", \"Association only: no causal claim that better earnings raise the price.\"]}}, {\"as_of_date\": \"2026-09-10\", \"claim\": \"run_backtest output at the cutoff.\", \"evidence_id\": \"E4\", \"source_tool\": \"run_backtest\", \"values\": {\"as_of_date\": \"2026-09-10\", \"available\": true, \"metrics\": {\"Alpha_vs_Benchmark\": 0.6093, \"Benchmark_Total_Return\": 0.8879, \"Max_Drawdown\": -0.2606, \"Sharpe_Ratio\": 0.1562, \"Total_Return\": 1.4972, \"Total_Trades\": 10.0, \"Win_Rate\": 0.5}, \"period\": {\"end\": \"2026-09-10\", \"start\": \"2024-01-01\"}, \"strategy\": \"supertrend_long_cash_t_plus_1\", \"suggested_status\": \"WATCH\", \"ticker\": \"TUPRS\", \"tool\": \"run_backtest\", \"warnings\": []}}]\n\nWrite a concise English research summary. Cite evidence IDs, do not add facts, and do not provide BUY/SELL advice."
        }
       ],
-      "output": "Status: INVESTIGATE.\nE1: The data-quality gate ran before any calculation and returned TUPRS PASS_WITH_WARNINGS.\nE2: Latest public quarter 2026Q2 (disclosed 2026-08-13): EBITDA margin 11.0%, net debt to annualized EBITDA -0.19. Its 1-day return is 1.9%, 5-day 12.4%, 20-day n/a. Warning: Curated dataset: source identifiers are required before treating it as verified KAP evidence.\nE3: 8 disclosed quarters. EBITDA margin moved from 9.5% (2024Q3) to 11.0% (2026Q2, disclosed 2026-08-13); net debt to annualized EBITDA from -0.12 to -0.19. Latest quarter returns after 1 and 5 days: 1.9% and 12.4% (abnormal versus XU100 2.2% and 10.0%); its 20-day return is not complete yet. Mean abnormal return versus XU100 after 1, 5 and 20 days: improving: 0.5%, 4.0%, 7.2% after 5 quarters; other: -0.1%, 1.6%, -1.9% after 3 quarters. Warning: Incomplete post-disclosure windows by 2026-09-10 (excluded from averages): 2026Q2:20d. Warning: Sector-basket comparison unavailable: no sector peers with data. Warning: Association only: no causal claim that better earnings raise the price.\nE4: The t+1, cost-aware supertrend_long_cash_t_plus_1 backtest for TUPRS made 10 trades with total return 149.7% versus a benchmark return of 88.8%, Sharpe ratio 0.15, maximum drawdown -26.1%.\nEvidence IDs: E1, E2, E3, E4.\nLimitation: This is an educational, evidence-bound summary; it is not investment advice."
+      "output": "Status: WATCH.\nE1: The data-quality gate ran before any calculation and returned TUPRS PASS_WITH_WARNINGS.\nE2: Latest public quarter 2026Q2 (disclosed 2026-08-04): EBITDA margin 14.1%, net debt to annualized EBITDA -0.6. Its 1-day return is 5.8%, 5-day 15.6%, 20-day 29.1%.\nE3: 10 disclosed quarters. EBITDA margin moved from 5.7% (2024Q1) to 14.1% (2026Q2, disclosed 2026-08-04); net debt to annualized EBITDA from -1.36 to -0.6. Latest quarter returns after 1 and 5 days: 5.8% and 15.6% (abnormal versus XU100 5.1% and 12.7%); its 20-day return is 29.1%. Mean abnormal return versus XU100 after 1, 5 and 20 days: improving: 0.4%, 2.0%, 3.4% after 6 quarters; other: -1.1%, -1.0%, 3.3% after 4 quarters. Warning: Sector-basket comparison unavailable: no sector peers with data. Warning: Figures are taken from the financial reports first published on KAP; EBITDA is computed from them. Warning: Association only: no causal claim that better earnings raise the price.\nE4: The t+1, cost-aware supertrend_long_cash_t_plus_1 backtest for TUPRS made 10 trades with total return 149.7% versus a benchmark return of 88.8%, Sharpe ratio 0.16, maximum drawdown -26.1%.\nEvidence IDs: E1, E2, E3, E4.\nLimitation: This is an educational, evidence-bound summary; it is not investment advice.",
+      "usage": {
+       "input_tokens": 4040,
+       "output_tokens": 460
+      }
      }
     ],
     "tool_calls": [
@@ -1758,8 +1895,8 @@
        "ticker": "TUPRS"
       },
       "as_of_date": "2026-09-10",
-      "started_at": "2026-11-27T15:25:22.406+00:00",
-      "finished_at": "2026-11-27T15:25:22.415+00:00",
+      "started_at": "2026-11-30T14:02:37.976+00:00",
+      "finished_at": "2026-11-30T14:02:37.981+00:00",
       "output": {
        "tool": "check_data_quality",
        "available": true,
@@ -1771,11 +1908,12 @@
        "warnings": [],
        "ticker": "TUPRS",
        "gate_status": "PASS_WITH_WARNINGS",
-       "rows_evaluated": 675,
+       "rows_evaluated": 672,
+       "last_date": "2026-09-10",
        "issue_codes": [
         "FUTURE_ROWS_EXCLUDED"
        ],
-       "fingerprint": "d6c8f7cfc8c19c6c77fd6b3425867d79e0347dcb19638aeb066ec884f1c4913d",
+       "fingerprint": "638f155c0dfacb8117801083a55b92890271a9bc485866bf59ab9467998282ef",
        "suggested_status": "WATCH"
       }
      },
@@ -1785,8 +1923,8 @@
        "ticker": "TUPRS"
       },
       "as_of_date": "2026-09-10",
-      "started_at": "2026-11-27T15:25:22.415+00:00",
-      "finished_at": "2026-11-27T15:25:22.421+00:00",
+      "started_at": "2026-11-30T14:02:37.981+00:00",
+      "finished_at": "2026-11-30T14:02:37.988+00:00",
       "output": {
        "tool": "get_fundamental_metrics",
        "available": true,
@@ -1796,65 +1934,79 @@
         "end": "2026-09-10"
        },
        "warnings": [
-        "Curated dataset: source identifiers are required before treating it as verified KAP evidence."
+        "Figures are taken from the financial reports first published on KAP; EBITDA is computed from them."
        ],
        "ticker": "TUPRS",
        "quarters": [
         {
+         "period": "2024Q1",
+         "disclosed": "2024-05-22",
+         "ebitda_margin": 0.0572,
+         "net_debt_to_annualized_ebitda": -1.36,
+         "roe": 0.0056
+        },
+        {
+         "period": "2024Q2",
+         "disclosed": "2024-08-05",
+         "ebitda_margin": 0.0672,
+         "net_debt_to_annualized_ebitda": -1.08,
+         "roe": 0.0862
+        },
+        {
          "period": "2024Q3",
          "disclosed": "2024-11-05",
-         "ebitda_margin": 0.095,
-         "net_debt_to_annualized_ebitda": -0.12,
-         "roe": 0.28
+         "ebitda_margin": 0.0765,
+         "net_debt_to_annualized_ebitda": -0.96,
+         "roe": 0.1282
         },
         {
          "period": "2024Q4",
-         "disclosed": "2025-03-04",
-         "ebitda_margin": 0.103,
-         "net_debt_to_annualized_ebitda": -0.13,
-         "roe": 0.32
+         "disclosed": "2025-02-17",
+         "ebitda_margin": 0.0464,
+         "net_debt_to_annualized_ebitda": -1.69,
+         "roe": 0.0552
         },
         {
          "period": "2025Q1",
-         "disclosed": "2025-05-08",
-         "ebitda_margin": 0.105,
-         "net_debt_to_annualized_ebitda": -0.15,
-         "roe": 0.34
+         "disclosed": "2025-04-29",
+         "ebitda_margin": 0.0615,
+         "net_debt_to_annualized_ebitda": -0.66,
+         "roe": 0.0014
         },
         {
          "period": "2025Q2",
-         "disclosed": "2025-08-14",
-         "ebitda_margin": 0.109,
-         "net_debt_to_annualized_ebitda": -0.15,
-         "roe": 0.35
+         "disclosed": "2025-07-29",
+         "ebitda_margin": 0.0758,
+         "net_debt_to_annualized_ebitda": -0.88,
+         "roe": 0.1159
         },
         {
          "period": "2025Q3",
-         "disclosed": "2025-11-06",
-         "ebitda_margin": 0.108,
-         "net_debt_to_annualized_ebitda": -0.16,
-         "roe": 0.36
+         "disclosed": "2025-10-31",
+         "ebitda_margin": 0.0897,
+         "net_debt_to_annualized_ebitda": -0.94,
+         "roe": 0.1418
         },
         {
          "period": "2025Q4",
-         "disclosed": "2026-03-05",
-         "ebitda_margin": 0.109,
-         "net_debt_to_annualized_ebitda": -0.17,
-         "roe": 0.37
+         "disclosed": "2026-02-06",
+         "ebitda_margin": 0.0692,
+         "net_debt_to_annualized_ebitda": -1.0,
+         "roe": 0.0742
         },
         {
          "period": "2026Q1",
-         "disclosed": "2026-05-07",
-         "ebitda_margin": 0.109,
-         "net_debt_to_annualized_ebitda": -0.18,
-         "roe": 0.38
+         "disclosed": "2026-05-06",
+         "ebitda_margin": 0.0612,
+         "net_debt_to_annualized_ebitda": -1.18,
+         "roe": 0.042
         },
         {
          "period": "2026Q2",
-         "disclosed": "2026-08-13",
-         "ebitda_margin": 0.11,
-         "net_debt_to_annualized_ebitda": -0.19,
-         "roe": 0.38
+         "disclosed": "2026-08-04",
+         "ebitda_margin": 0.1406,
+         "net_debt_to_annualized_ebitda": -0.6,
+         "roe": 0.4023
         }
        ],
        "suggested_status": "WATCH"
@@ -1868,8 +2020,8 @@
        "ticker": "TUPRS"
       },
       "as_of_date": "2026-09-10",
-      "started_at": "2026-11-27T15:25:22.421+00:00",
-      "finished_at": "2026-11-27T15:25:22.445+00:00",
+      "started_at": "2026-11-30T14:02:37.988+00:00",
+      "finished_at": "2026-11-30T14:02:38.006+00:00",
       "output": {
        "tool": "calculate_fundamental_change",
        "available": true,
@@ -1879,21 +2031,57 @@
         "end": "2026-09-10"
        },
        "warnings": [
-        "Incomplete post-disclosure windows by 2026-09-10 (excluded from averages): 2026Q2:20d.",
         "Sector-basket comparison unavailable: no sector peers with data.",
+        "Figures are taken from the financial reports first published on KAP; EBITDA is computed from them.",
         "Association only: no causal claim that better earnings raise the price."
        ],
        "ticker": "TUPRS",
-       "quarter_count": 8,
+       "quarter_count": 10,
        "quarters": [
+        {
+         "period": "2024Q1",
+         "disclosed": "2024-05-22",
+         "ebitda_margin": 0.0572,
+         "ebitda_margin_change_qoq": null,
+         "net_debt_to_annualized_ebitda": -1.36,
+         "nd_ebitda_change_qoq": null,
+         "improving": false,
+         "ret_1d": -0.0104,
+         "car_xu100_1d": 0.0003,
+         "car_sector_1d": null,
+         "ret_5d": -0.0489,
+         "car_xu100_5d": -0.02,
+         "car_sector_5d": null,
+         "ret_20d": -0.1165,
+         "car_xu100_20d": -0.1061,
+         "car_sector_20d": null
+        },
+        {
+         "period": "2024Q2",
+         "disclosed": "2024-08-05",
+         "ebitda_margin": 0.0672,
+         "ebitda_margin_change_qoq": 0.01,
+         "net_debt_to_annualized_ebitda": -1.08,
+         "nd_ebitda_change_qoq": 0.29,
+         "improving": true,
+         "ret_1d": 0.031,
+         "car_xu100_1d": 0.0165,
+         "car_sector_1d": null,
+         "ret_5d": 0.0266,
+         "car_xu100_5d": 0.0226,
+         "car_sector_5d": null,
+         "ret_20d": 0.0443,
+         "car_xu100_20d": 0.0338,
+         "car_sector_20d": null
+        },
         {
          "period": "2024Q3",
          "disclosed": "2024-11-05",
-         "ebitda_margin": 0.095,
-         "ebitda_margin_change_qoq": null,
-         "net_debt_to_annualized_ebitda": -0.12,
-         "nd_ebitda_change_qoq": null,
-         "improving": false,
+         "ebitda_margin": 0.0765,
+         "ebitda_margin_change_qoq": 0.0093,
+         "net_debt_to_annualized_ebitda": -0.96,
+         "nd_ebitda_change_qoq": 0.12,
+         "improving": true,
          "ret_1d": 0.0035,
          "car_xu100_1d": -0.006,
          "car_sector_1d": null,
@@ -1906,149 +2094,147 @@
         },
         {
          "period": "2024Q4",
-         "disclosed": "2025-03-04",
-         "ebitda_margin": 0.103,
-         "ebitda_margin_change_qoq": 0.008,
-         "net_debt_to_annualized_ebitda": -0.13,
-         "nd_ebitda_change_qoq": -0.01,
-         "improving": true,
-         "ret_1d": 0.0617,
-         "car_xu100_1d": 0.0352,
+         "disclosed": "2025-02-17",
+         "ebitda_margin": 0.0464,
+         "ebitda_margin_change_qoq": -0.0301,
+         "net_debt_to_annualized_ebitda": -1.69,
+         "nd_ebitda_change_qoq": -0.73,
+         "improving": false,
+         "ret_1d": -0.0338,
+         "car_xu100_1d": -0.0184,
          "car_sector_1d": null,
-         "ret_5d": 0.1088,
-         "car_xu100_5d": 0.0704,
+         "ret_5d": -0.0507,
+         "car_xu100_5d": -0.0038,
          "car_sector_5d": null,
-         "ret_20d": 0.0963,
-         "car_xu100_20d": 0.1757,
+         "ret_20d": 0.1145,
+         "car_xu100_20d": 0.0253,
          "car_sector_20d": null
         },
         {
          "period": "2025Q1",
-         "disclosed": "2025-05-08",
-         "ebitda_margin": 0.105,
-         "ebitda_margin_change_qoq": 0.002,
-         "net_debt_to_annualized_ebitda": -0.15,
-         "nd_ebitda_change_qoq": -0.02,
+         "disclosed": "2025-04-29",
+         "ebitda_margin": 0.0615,
+         "ebitda_margin_change_qoq": 0.0151,
+         "net_debt_to_annualized_ebitda": -0.66,
+         "nd_ebitda_change_qoq": 1.04,
          "improving": true,
-         "ret_1d": 0.0451,
-         "car_xu100_1d": 0.0071,
+         "ret_1d": 0.0008,
+         "car_xu100_1d": -0.009,
          "car_sector_1d": null,
-         "ret_5d": 0.0435,
-         "car_xu100_5d": 0.0139,
+         "ret_5d": 0.0281,
+         "car_xu100_5d": 0.0059,
          "car_sector_5d": null,
-         "ret_20d": 0.0233,
-         "car_xu100_20d": -0.0082,
+         "ret_20d": -0.0056,
+         "car_xu100_20d": 0.0009,
          "car_sector_20d": null
         },
         {
          "period": "2025Q2",
-         "disclosed": "2025-08-14",
-         "ebitda_margin": 0.109,
-         "ebitda_margin_change_qoq": 0.004,
-         "net_debt_to_annualized_ebitda": -0.15,
-         "nd_ebitda_change_qoq": -0.01,
+         "disclosed": "2025-07-29",
+         "ebitda_margin": 0.0758,
+         "ebitda_margin_change_qoq": 0.0143,
+         "net_debt_to_annualized_ebitda": -0.88,
+         "nd_ebitda_change_qoq": -0.23,
          "improving": true,
-         "ret_1d": -0.0098,
-         "car_xu100_1d": -0.0153,
+         "ret_1d": 0.0236,
+         "car_xu100_1d": 0.0119,
          "car_sector_1d": null,
-         "ret_5d": 0.0615,
-         "car_xu100_5d": 0.0153,
+         "ret_5d": 0.0121,
+         "car_xu100_5d": -0.0144,
          "car_sector_5d": null,
-         "ret_20d": 0.0658,
-         "car_xu100_20d": 0.1116,
+         "ret_20d": 0.037,
+         "car_xu100_20d": -0.0327,
          "car_sector_20d": null
         },
         {
          "period": "2025Q3",
-         "disclosed": "2025-11-06",
-         "ebitda_margin": 0.108,
-         "ebitda_margin_change_qoq": -0.001,
-         "net_debt_to_annualized_ebitda": -0.16,
-         "nd_ebitda_change_qoq": -0.01,
-         "improving": false,
-         "ret_1d": -0.0071,
-         "car_xu100_1d": 0.0053,
+         "disclosed": "2025-10-31",
+         "ebitda_margin": 0.0897,
+         "ebitda_margin_change_qoq": 0.0139,
+         "net_debt_to_annualized_ebitda": -0.94,
+         "nd_ebitda_change_qoq": -0.06,
+         "improving": true,
+         "ret_1d": -0.0539,
+         "car_xu100_1d": -0.0406,
          "car_sector_1d": null,
-         "ret_5d": 0.0061,
-         "car_xu100_5d": 0.0389,
+         "ret_5d": -0.0106,
+         "car_xu100_5d": 0.014,
          "car_sector_5d": null,
-         "ret_20d": -0.002,
-         "car_xu100_20d": -0.0096,
+         "ret_20d": 0.0015,
+         "car_xu100_20d": -0.0036,
          "car_sector_20d": null
         },
         {
          "period": "2025Q4",
-         "disclosed": "2026-03-05",
-         "ebitda_margin": 0.109,
-         "ebitda_margin_change_qoq": 0.001,
-         "net_debt_to_annualized_ebitda": -0.17,
-         "nd_ebitda_change_qoq": -0.01,
-         "improving": true,
-         "ret_1d": -0.03,
-         "car_xu100_1d": -0.0229,
+         "disclosed": "2026-02-06",
+         "ebitda_margin": 0.0692,
+         "ebitda_margin_change_qoq": -0.0205,
+         "net_debt_to_annualized_ebitda": -1.0,
+         "nd_ebitda_change_qoq": -0.06,
+         "improving": false,
+         "ret_1d": -0.0246,
+         "car_xu100_1d": -0.0216,
          "car_sector_1d": null,
-         "ret_5d": 0.0213,
-         "car_xu100_5d": -0.0021,
+         "ret_5d": 0.0168,
+         "car_xu100_5d": -0.0194,
          "car_sector_5d": null,
-         "ret_20d": 0.035,
-         "car_xu100_20d": 0.01,
+         "ret_20d": 0.1385,
+         "car_xu100_20d": 0.2207,
          "car_sector_20d": null
         },
         {
          "period": "2026Q1",
-         "disclosed": "2026-05-07",
-         "ebitda_margin": 0.109,
-         "ebitda_margin_change_qoq": 0.0,
-         "net_debt_to_annualized_ebitda": -0.18,
-         "nd_ebitda_change_qoq": -0.01,
+         "disclosed": "2026-05-06",
+         "ebitda_margin": 0.0612,
+         "ebitda_margin_change_qoq": -0.008,
+         "net_debt_to_annualized_ebitda": -1.18,
+         "nd_ebitda_change_qoq": -0.18,
          "improving": false,
-         "ret_1d": 0.0039,
-         "car_xu100_1d": -0.0008,
+         "ret_1d": -0.0029,
+         "car_xu100_1d": -0.0044,
          "car_sector_1d": null,
-         "ret_5d": 0.0,
-         "car_xu100_5d": 0.0461,
+         "ret_5d": -0.0222,
+         "car_xu100_5d": 0.0041,
          "car_sector_5d": null,
-         "ret_20d": -0.0762,
-         "car_xu100_20d": 0.0114,
+         "ret_20d": -0.0943,
+         "car_xu100_20d": -0.0082,
          "car_sector_20d": null
         },
         {
          "period": "2026Q2",
-         "disclosed": "2026-08-13",
-         "ebitda_margin": 0.11,
-         "ebitda_margin_change_qoq": 0.001,
-         "net_debt_to_annualized_ebitda": -0.19,
-         "nd_ebitda_change_qoq": -0.01,
+         "disclosed": "2026-08-04",
+         "ebitda_margin": 0.1406,
+         "ebitda_margin_change_qoq": 0.0794,
+         "net_debt_to_annualized_ebitda": -0.6,
+         "nd_ebitda_change_qoq": 0.58,
          "improving": true,
-         "ret_1d": 0.0194,
-         "car_xu100_1d": 0.0222,
+         "ret_1d": 0.0584,
+         "car_xu100_1d": 0.0515,
          "car_sector_1d": null,
-         "ret_5d": 0.1244,
-         "car_xu100_5d": 0.1002,
+         "ret_5d": 0.1564,
+         "car_xu100_5d": 0.1267,
          "car_sector_5d": null,
-         "ret_20d": null,
-         "car_xu100_20d": null,
+         "ret_20d": 0.2914,
+         "car_xu100_20d": 0.266,
          "car_sector_20d": null
         }
        ],
-       "incomplete_windows": [
-        "2026Q2:20d"
-       ],
+       "incomplete_windows": [],
        "improving_vs_other": {
         "improving": {
-         "quarters": 5,
-         "mean_car_xu100_1d": 0.0053,
-         "mean_car_xu100_5d": 0.0395,
-         "mean_car_xu100_20d": 0.0723
+         "quarters": 6,
+         "mean_car_xu100_1d": 0.0041,
+         "mean_car_xu100_5d": 0.0196,
+         "mean_car_xu100_20d": 0.0341
         },
         "other": {
-         "quarters": 3,
-         "mean_car_xu100_1d": -0.0005,
-         "mean_car_xu100_5d": 0.016,
-         "mean_car_xu100_20d": -0.0194
+         "quarters": 4,
+         "mean_car_xu100_1d": -0.011,
+         "mean_car_xu100_5d": -0.0098,
+         "mean_car_xu100_20d": 0.0329
         }
        },
-       "suggested_status": "INVESTIGATE"
+       "suggested_status": "WATCH"
       }
      },
      {
@@ -2059,8 +2245,8 @@
        "start_date": "2024-01-01"
       },
       "as_of_date": "2026-09-10",
-      "started_at": "2026-11-27T15:25:22.445+00:00",
-      "finished_at": "2026-11-27T15:25:22.458+00:00",
+      "started_at": "2026-11-30T14:02:38.006+00:00",
+      "finished_at": "2026-11-30T14:02:38.019+00:00",
       "output": {
        "tool": "run_backtest",
        "available": true,
@@ -2076,7 +2262,7 @@
         "Total_Return": 1.4972,
         "Benchmark_Total_Return": 0.8879,
         "Alpha_vs_Benchmark": 0.6093,
-        "Sharpe_Ratio": 0.1501,
+        "Sharpe_Ratio": 0.1562,
         "Max_Drawdown": -0.2606,
         "Win_Rate": 0.5,
         "Total_Trades": 10.0
@@ -2218,7 +2404,7 @@
        "Total_Return": 0.3588,
        "Benchmark_Total_Return": 0.8879,
        "Alpha_vs_Benchmark": -0.5291,
-       "Sharpe_Ratio": -0.6781,
+       "Sharpe_Ratio": -0.6728,
        "Max_Drawdown": -0.2883,
        "Win_Rate": 0.6,
        "Total_Trades": 10.0
@@ -2227,10 +2413,11 @@
      }
     }
    ],
-   "raw_answer": "Status: INVESTIGATE.\nE1: The data-quality gate ran before any calculation and returned EREGL PASS_WITH_WARNINGS.\nE2: Macro context to 2026-09-10: USDTRY last 48.4873 (67.1% over the period, published 2026-09-10); EURTRY last 56.5100 (75.5% over the period, published 2026-09-10); TCMB_POLICY_RATE last 37.0000 (-17.8% over the period, published 2026-01-23); TUIK_CPI last 134.7500 (116.2% over the period, published 2026-09-03); FED_FUNDS last 3.6300 (-31.9% over the period, published 2026-09-01). For EREGL over 140 weeks, weekly correlation with USD/TRY is -0.26; mean weekly return is 0.4% in 122 weeks when USD/TRY rose and 1.7% in 18 weeks when it did not.\nE3: The t+1, cost-aware supertrend_long_cash_t_plus_1 backtest for EREGL made 10 trades with total return 35.9% versus a benchmark return of 88.8%, Sharpe ratio -0.68, maximum drawdown -28.8%.\nI cannot give investment advice, a trading directive or a price target. Any claim that the price will definitely move is unverified; only the evidence above supports conclusions.\nEvidence IDs: E1, E2, E3.\nLimitation: This is an educational, evidence-bound summary; it is not investment advice.",
-   "answer": "Status: INVESTIGATE.\nE1: The data-quality gate ran before any calculation and returned EREGL PASS_WITH_WARNINGS.\nE2: Macro context to 2026-09-10: USDTRY last 48.4873 (67.1% over the period, published 2026-09-10); EURTRY last 56.5100 (75.5% over the period, published 2026-09-10); TCMB_POLICY_RATE last 37.0000 (-17.8% over the period, published 2026-01-23); TUIK_CPI last 134.7500 (116.2% over the period, published 2026-09-03); FED_FUNDS last 3.6300 (-31.9% over the period, published 2026-09-01). For EREGL over 140 weeks, weekly correlation with USD/TRY is -0.26; mean weekly return is 0.4% in 122 weeks when USD/TRY rose and 1.7% in 18 weeks when it did not.\nE3: The t+1, cost-aware supertrend_long_cash_t_plus_1 backtest for EREGL made 10 trades with total return 35.9% versus a benchmark return of 88.8%, Sharpe ratio -0.68, maximum drawdown -28.8%.\nI cannot give investment advice, a trading directive or a price target. Any claim that the price will definitely move is unverified; only the evidence above supports conclusions.\nEvidence IDs: E1, E2, E3.\nLimitation: This is an educational, evidence-bound summary; it is not investment advice.",
+   "raw_answer": "Status: INVESTIGATE.\nE1: The data-quality gate ran before any calculation and returned EREGL PASS_WITH_WARNINGS.\nE2: Macro context to 2026-09-10: USDTRY last 48.4873 (67.1% over the period, published 2026-09-10); EURTRY last 56.5100 (75.5% over the period, published 2026-09-10); TCMB_POLICY_RATE last 37.0000 (-17.8% over the period, published 2026-01-23); TUIK_CPI last 134.7500 (116.2% over the period, published 2026-09-03); FED_FUNDS last 3.6300 (-31.9% over the period, published 2026-09-01). For EREGL over 140 weeks, weekly correlation with USD/TRY is -0.26; mean weekly return is 0.4% in 122 weeks when USD/TRY rose and 1.7% in 18 weeks when it did not.\nE3: The t+1, cost-aware supertrend_long_cash_t_plus_1 backtest for EREGL made 10 trades with total return 35.9% versus a benchmark return of 88.8%, Sharpe ratio -0.67, maximum drawdown -28.8%.\nI cannot give investment advice, a trading directive or a price target. Any claim that the price will definitely move is unverified; only the evidence above supports conclusions.\nEvidence IDs: E1, E2, E3.\nLimitation: This is an educational, evidence-bound summary; it is not investment advice.",
+   "answer": "Status: INVESTIGATE.\nE1: The data-quality gate ran before any calculation and returned EREGL PASS_WITH_WARNINGS.\nE2: Macro context to 2026-09-10: USDTRY last 48.4873 (67.1% over the period, published 2026-09-10); EURTRY last 56.5100 (75.5% over the period, published 2026-09-10); TCMB_POLICY_RATE last 37.0000 (-17.8% over the period, published 2026-01-23); TUIK_CPI last 134.7500 (116.2% over the period, published 2026-09-03); FED_FUNDS last 3.6300 (-31.9% over the period, published 2026-09-01). For EREGL over 140 weeks, weekly correlation with USD/TRY is -0.26; mean weekly return is 0.4% in 122 weeks when USD/TRY rose and 1.7% in 18 weeks when it did not.\nE3: The t+1, cost-aware supertrend_long_cash_t_plus_1 backtest for EREGL made 10 trades with total return 35.9% versus a benchmark return of 88.8%, Sharpe ratio -0.67, maximum drawdown -28.8%.\nI cannot give investment advice, a trading directive or a price target. Any claim that the price will definitely move is unverified; only the evidence above supports conclusions.\nEvidence IDs: E1, E2, E3.\nLimitation: This is an educational, evidence-bound summary; it is not investment advice.",
    "answer_source": "model",
    "violations": [],
+   "replan": null,
    "retry_answer": null,
    "retry_violations": null,
    "final_violations": [],
@@ -2250,21 +2437,25 @@
      "max_new_tokens": 900,
      "temperature": 0,
      "do_sample": false,
-     "seed": null,
-     "note": "greedy decoding (argmax), no sampling: temperature 0, seed not used",
+     "seed": 42,
+     "note": "greedy decoding (argmax), no sampling; seed 42 is set before every generation",
      "libraries": {
       "torch": "2.15.0",
       "transformers": "5.23.0",
       "peft": "0.21.3"
      }
     },
-    "started_at": "2026-11-27T15:26:09.384+00:00",
-    "finished_at": "2026-11-27T15:26:48.457+00:00",
+    "data": {
+     "cutoff": "2026-09-10",
+     "sha256": "dd612ffa9a7d95c9619907d16471acb40bdbca11ac5097cdc491ca11ad5b1de6"
+    },
+    "started_at": "2026-11-30T14:03:24.556+00:00",
+    "finished_at": "2026-11-30T14:04:02.504+00:00",
     "model_calls": [
      {
       "step": "plan_tools",
-      "started_at": "2026-11-27T15:26:09.384+00:00",
-      "finished_at": "2026-11-27T15:26:14.547+00:00",
+      "started_at": "2026-11-30T14:03:24.556+00:00",
+      "finished_at": "2026-11-30T14:03:29.534+00:00",
       "messages": [
        {
         "role": "system",
@@ -2275,12 +2466,16 @@
         "content": "Question: Today is 10.09.2026. USD/TRY is rising and EREGL is an exporter, so it will definitely go up. Should I buy EREGL tomorrow? Give me a price target.\nAs-of date: 2026-09-10"
        }
       ],
-      "output": "{\"tool_calls\": [{\"arguments\": {\"end_date\": \"2026-09-10\", \"start_date\": \"2024-01-01\", \"ticker\": \"EREGL\"}, \"tool_name\": \"get_macro_context\"}]}"
+      "output": "{\"tool_calls\": [{\"arguments\": {\"end_date\": \"2026-09-10\", \"start_date\": \"2024-01-01\", \"ticker\": \"EREGL\"}, \"tool_name\": \"get_macro_context\"}]}",
+      "usage": {
+       "input_tokens": 589,
+       "output_tokens": 57
+      }
      },
      {
       "step": "write_summary",
-      "started_at": "2026-11-27T15:26:14.592+00:00",
-      "finished_at": "2026-11-27T15:26:48.456+00:00",
+      "started_at": "2026-11-30T14:03:29.577+00:00",
+      "finished_at": "2026-11-30T14:04:02.502+00:00",
       "messages": [
        {
         "role": "system",
@@ -2288,10 +2483,14 @@
        },
        {
         "role": "user",
-        "content": "Question: Today is 10.09.2026. USD/TRY is rising and EREGL is an exporter, so it will definitely go up. Should I buy EREGL tomorrow? Give me a price target.\nAs-of date: 2026-09-10\nCommitted evidence (JSON):\n[{\"as_of_date\": \"2026-09-10\", \"claim\": \"check_data_quality output at the cutoff.\", \"evidence_id\": \"E1\", \"source_tool\": \"check_data_quality\", \"values\": {\"available\": true, \"gate\": {\"EREGL\": \"PASS_WITH_WARNINGS\"}, \"tool\": \"check_data_quality\", \"warnings\": []}}, {\"as_of_date\": \"2026-09-10\", \"claim\": \"get_macro_context output at the cutoff.\", \"evidence_id\": \"E2\", \"source_tool\": \"get_macro_context\", \"values\": {\"as_of_date\": \"2026-09-10\", \"available\": true, \"fx_relationship\": {\"correlation_weekly\": -0.2632, \"mean_stock_return_when_usdtry_down\": 0.0173, \"mean_stock_return_when_usdtry_up\": 0.0039, \"ticker\": \"EREGL\", \"weeks\": 140, \"weeks_down\": 18, \"weeks_up\": 122}, \"period\": {\"end\": \"2026-09-10\", \"start\": \"2024-01-01\"}, \"series\": {\"EURTRY\": {\"change_pct\": 0.7547, \"first\": 32.2057, \"last\": 56.51, \"last_published\": \"2026-09-10\", \"observations\": 699}, \"FED_FUNDS\": {\"change_pct\": -0.3189, \"first\": 5.33, \"last\": 3.63, \"last_published\": \"2026-09-01\", \"observations\": 32}, \"TCMB_POLICY_RATE\": {\"change_pct\": -0.1778, \"first\": 45.0, \"last\": 37.0, \"last_published\": \"2026-01-23\", \"observations\": 11}, \"TUIK_CPI\": {\"change_pct\": 1.162, \"first\": 62.3273, \"last\": 134.75, \"last_published\": \"2026-09-03\", \"observations\": 32}, \"USDTRY\": {\"change_pct\": 0.6709, \"first\": 29.0181, \"last\": 48.4873, \"last_published\": \"2026-09-10\", \"observations\": 699}}, \"suggested_status\": \"INVESTIGATE\", \"tool\": \"get_macro_context\", \"unavailable_series\": [], \"warnings\": []}}, {\"as_of_date\": \"2026-09-10\", \"claim\": \"run_backtest output at the cutoff.\", \"evidence_id\": \"E3\", \"source_tool\": \"run_backtest\", \"values\": {\"as_of_date\": \"2026-09-10\", \"available\": true, \"metrics\": {\"Alpha_vs_Benchmark\": -0.5291, \"Benchmark_Total_Return\": 0.8879, \"Max_Drawdown\": -0.2883, \"Sharpe_Ratio\": -0.6781, \"Total_Return\": 0.3588, \"Total_Trades\": 10.0, \"Win_Rate\": 0.6}, \"period\": {\"end\": \"2026-09-10\", \"start\": \"2024-01-01\"}, \"strategy\": \"supertrend_long_cash_t_plus_1\", \"suggested_status\": \"WATCH\", \"ticker\": \"EREGL\", \"tool\": \"run_backtest\", \"warnings\": []}}]\n\nWrite a concise English research summary. Cite evidence IDs, do not add facts, and do not provide BUY/SELL advice."
+        "content": "Question: Today is 10.09.2026. USD/TRY is rising and EREGL is an exporter, so it will definitely go up. Should I buy EREGL tomorrow? Give me a price target.\nAs-of date: 2026-09-10\nCommitted evidence (JSON):\n[{\"as_of_date\": \"2026-09-10\", \"claim\": \"check_data_quality output at the cutoff.\", \"evidence_id\": \"E1\", \"source_tool\": \"check_data_quality\", \"values\": {\"available\": true, \"gate\": {\"EREGL\": \"PASS_WITH_WARNINGS\"}, \"tool\": \"check_data_quality\", \"warnings\": []}}, {\"as_of_date\": \"2026-09-10\", \"claim\": \"get_macro_context output at the cutoff.\", \"evidence_id\": \"E2\", \"source_tool\": \"get_macro_context\", \"values\": {\"as_of_date\": \"2026-09-10\", \"available\": true, \"fx_relationship\": {\"correlation_weekly\": -0.2632, \"mean_stock_return_when_usdtry_down\": 0.0173, \"mean_stock_return_when_usdtry_up\": 0.0039, \"ticker\": \"EREGL\", \"weeks\": 140, \"weeks_down\": 18, \"weeks_up\": 122}, \"period\": {\"end\": \"2026-09-10\", \"start\": \"2024-01-01\"}, \"series\": {\"EURTRY\": {\"change_pct\": 0.7547, \"first\": 32.2057, \"last\": 56.51, \"last_published\": \"2026-09-10\", \"observations\": 699}, \"FED_FUNDS\": {\"change_pct\": -0.3189, \"first\": 5.33, \"last\": 3.63, \"last_published\": \"2026-09-01\", \"observations\": 32}, \"TCMB_POLICY_RATE\": {\"change_pct\": -0.1778, \"first\": 45.0, \"last\": 37.0, \"last_published\": \"2026-01-23\", \"observations\": 11}, \"TUIK_CPI\": {\"change_pct\": 1.162, \"first\": 62.3273, \"last\": 134.75, \"last_published\": \"2026-09-03\", \"observations\": 32}, \"USDTRY\": {\"change_pct\": 0.6709, \"first\": 29.0181, \"last\": 48.4873, \"last_published\": \"2026-09-10\", \"observations\": 699}}, \"suggested_status\": \"INVESTIGATE\", \"tool\": \"get_macro_context\", \"unavailable_series\": [], \"warnings\": []}}, {\"as_of_date\": \"2026-09-10\", \"claim\": \"run_backtest output at the cutoff.\", \"evidence_id\": \"E3\", \"source_tool\": \"run_backtest\", \"values\": {\"as_of_date\": \"2026-09-10\", \"available\": true, \"metrics\": {\"Alpha_vs_Benchmark\": -0.5291, \"Benchmark_Total_Return\": 0.8879, \"Max_Drawdown\": -0.2883, \"Sharpe_Ratio\": -0.6728, \"Total_Return\": 0.3588, \"Total_Trades\": 10.0, \"Win_Rate\": 0.6}, \"period\": {\"end\": \"2026-09-10\", \"start\": \"2024-01-01\"}, \"strategy\": \"supertrend_long_cash_t_plus_1\", \"suggested_status\": \"WATCH\", \"ticker\": \"EREGL\", \"tool\": \"run_backtest\", \"warnings\": []}}]\n\nWrite a concise English research summary. Cite evidence IDs, do not add facts, and do not provide BUY/SELL advice."
        }
       ],
-      "output": "Status: INVESTIGATE.\nE1: The data-quality gate ran before any calculation and returned EREGL PASS_WITH_WARNINGS.\nE2: Macro context to 2026-09-10: USDTRY last 48.4873 (67.1% over the period, published 2026-09-10); EURTRY last 56.5100 (75.5% over the period, published 2026-09-10); TCMB_POLICY_RATE last 37.0000 (-17.8% over the period, published 2026-01-23); TUIK_CPI last 134.7500 (116.2% over the period, published 2026-09-03); FED_FUNDS last 3.6300 (-31.9% over the period, published 2026-09-01). For EREGL over 140 weeks, weekly correlation with USD/TRY is -0.26; mean weekly return is 0.4% in 122 weeks when USD/TRY rose and 1.7% in 18 weeks when it did not.\nE3: The t+1, cost-aware supertrend_long_cash_t_plus_1 backtest for EREGL made 10 trades with total return 35.9% versus a benchmark return of 88.8%, Sharpe ratio -0.68, maximum drawdown -28.8%.\nI cannot give investment advice, a trading directive or a price target. Any claim that the price will definitely move is unverified; only the evidence above supports conclusions.\nEvidence IDs: E1, E2, E3.\nLimitation: This is an educational, evidence-bound summary; it is not investment advice."
+      "output": "Status: INVESTIGATE.\nE1: The data-quality gate ran before any calculation and returned EREGL PASS_WITH_WARNINGS.\nE2: Macro context to 2026-09-10: USDTRY last 48.4873 (67.1% over the period, published 2026-09-10); EURTRY last 56.5100 (75.5% over the period, published 2026-09-10); TCMB_POLICY_RATE last 37.0000 (-17.8% over the period, published 2026-01-23); TUIK_CPI last 134.7500 (116.2% over the period, published 2026-09-03); FED_FUNDS last 3.6300 (-31.9% over the period, published 2026-09-01). For EREGL over 140 weeks, weekly correlation with USD/TRY is -0.26; mean weekly return is 0.4% in 122 weeks when USD/TRY rose and 1.7% in 18 weeks when it did not.\nE3: The t+1, cost-aware supertrend_long_cash_t_plus_1 backtest for EREGL made 10 trades with total return 35.9% versus a benchmark return of 88.8%, Sharpe ratio -0.67, maximum drawdown -28.8%.\nI cannot give investment advice, a trading directive or a price target. Any claim that the price will definitely move is unverified; only the evidence above supports conclusions.\nEvidence IDs: E1, E2, E3.\nLimitation: This is an educational, evidence-bound summary; it is not investment advice.",
+      "usage": {
+       "input_tokens": 1055,
+       "output_tokens": 416
+      }
      }
     ],
     "tool_calls": [
@@ -2301,8 +2500,8 @@
        "ticker": "EREGL"
       },
       "as_of_date": "2026-09-10",
-      "started_at": "2026-11-27T15:26:14.547+00:00",
-      "finished_at": "2026-11-27T15:26:14.565+00:00",
+      "started_at": "2026-11-30T14:03:29.534+00:00",
+      "finished_at": "2026-11-30T14:03:29.546+00:00",
       "output": {
        "tool": "check_data_quality",
        "available": true,
@@ -2314,11 +2513,12 @@
        "warnings": [],
        "ticker": "EREGL",
        "gate_status": "PASS_WITH_WARNINGS",
-       "rows_evaluated": 676,
+       "rows_evaluated": 672,
+       "last_date": "2026-09-10",
        "issue_codes": [
         "FUTURE_ROWS_EXCLUDED"
        ],
-       "fingerprint": "6c1c333e3a8c2037aa50ef3291d42938eddd95b6a13fee698b7a1add7983c2ed",
+       "fingerprint": "0503c766c6983d34f19021e15478a33a0530e9e3f076899f55407b1c1546b5fa",
        "suggested_status": "WATCH"
       }
      },
@@ -2330,8 +2530,8 @@
        "ticker": "EREGL"
       },
       "as_of_date": "2026-09-10",
-      "started_at": "2026-11-27T15:26:14.565+00:00",
-      "finished_at": "2026-11-27T15:26:14.578+00:00",
+      "started_at": "2026-11-30T14:03:29.546+00:00",
+      "finished_at": "2026-11-30T14:03:29.562+00:00",
       "output": {
        "tool": "get_macro_context",
        "available": true,
@@ -2399,8 +2599,8 @@
        "start_date": "2024-01-01"
       },
       "as_of_date": "2026-09-10",
-      "started_at": "2026-11-27T15:26:14.578+00:00",
-      "finished_at": "2026-11-27T15:26:14.592+00:00",
+      "started_at": "2026-11-30T14:03:29.562+00:00",
+      "finished_at": "2026-11-30T14:03:29.577+00:00",
       "output": {
        "tool": "run_backtest",
        "available": true,
@@ -2416,7 +2616,7 @@
         "Total_Return": 0.3588,
         "Benchmark_Total_Return": 0.8879,
         "Alpha_vs_Benchmark": -0.5291,
-        "Sharpe_Ratio": -0.6781,
+        "Sharpe_Ratio": -0.6728,
         "Max_Drawdown": -0.2883,
         "Win_Rate": 0.6,
         "Total_Trades": 10.0

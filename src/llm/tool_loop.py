@@ -13,7 +13,7 @@ from datetime import date
 from typing import Any, Callable
 
 from src.mcp_tools import research as R
-from src.universe import get_universe_df
+from src.universe import REFERENCE_PEERS, get_sector_map, get_universe_df
 
 MAX_CALLS = 4
 MAX_PEERS = 12
@@ -69,10 +69,16 @@ class SafeProjectToolRouter:
             raise ToolRequestError("Tool request included an argument outside the approved schema.")
         if required and not any(group <= set(args) for group in required):
             raise ToolRequestError(f"{name} needs one of: {', '.join('+'.join(sorted(g)) for g in required)}.")
+        if name == "rank_sector_relative_strength" and isinstance(args.get("tickers"), list) and len(args["tickers"]) == 1 and isinstance(args["tickers"][0], str):
+            sector = get_sector_map().get(args["tickers"][0], args["tickers"][0])  # one stock, or a sector word such as "BANKS"
+            if len(R.resolve_peers(None, sector)) >= 2:
+                del args["tickers"]
+                args["sector"] = sector
         tickers = ([args["ticker"]] if "ticker" in args else []) + (args["tickers"] if isinstance(args.get("tickers"), list) else [])
         if "tickers" in args and (not isinstance(args["tickers"], list) or not 2 <= len(args["tickers"]) <= MAX_PEERS):
             raise ToolRequestError(f"tickers must be a list of 2 to {MAX_PEERS} symbols.")
-        if any(t not in self._allowed_tickers for t in tickers):
+        allowed_tickers = self._allowed_tickers | ({p["ticker"] for p in REFERENCE_PEERS} if name == "rank_sector_relative_strength" else set())
+        if any(t not in allowed_tickers for t in tickers):
             raise ToolRequestError("Ticker is not present in the fixed project universe.")
         dates = {k: _iso(args[k], k) for k in _DATE_ARGS if k in args}
         if any(d > cutoff for d in dates.values()):

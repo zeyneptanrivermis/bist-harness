@@ -1,12 +1,12 @@
 """The written deliverables must not drift from the code and data they describe."""
 
-import re
 import unittest
 from pathlib import Path
 
 import pandas as pd
 
 from src.config import DATA_DIR
+from src.fundamentals import CURATED_FUNDAMENTAL_RECORDS
 from src.context.news import NEWS_COLUMNS
 from src.universe import get_universe_df
 
@@ -43,17 +43,6 @@ class DataDictionaryTest(unittest.TestCase):
 
 
 class SubmissionCleanupTest(unittest.TestCase):
-    draft = (ROOT / "roadmap" / "TASK_5_RAPOR_TASLAGI.md").read_text(encoding="utf-8")
-
-    def test_task5_draft_has_no_placeholders_and_one_dataset_name(self) -> None:
-        self.assertNotIn("[ ]", self.draft)
-        self.assertNotIn("[yapıldı", self.draft)
-        self.assertNotIn("v4 üretimi", self.draft)
-
-    def test_task5_limitations_are_lettered_once_each(self) -> None:
-        letters = re.findall(r"\(([a-z])\) ", self.draft.split("6. **Bilinen")[1])
-        self.assertEqual(letters, sorted(set(letters)))
-
     def test_ollama_route_is_described_in_one_place(self) -> None:
         notebooks = (ROOT / "notebooks" / "README.md").read_text(encoding="utf-8")
         self.assertIn("Route A", notebooks)
@@ -64,6 +53,19 @@ class SubmissionCleanupTest(unittest.TestCase):
         text = (ROOT / "reports" / "test_sonuclari.md").read_text(encoding="utf-8")
         self.assertIn("r=32", text)
         self.assertNotIn("0,583 | 0,000", text)  # the old adapter's guard rate
+
+
+class FundamentalRecordsTest(unittest.TestCase):
+    def test_every_record_has_a_kap_source_and_consistent_numbers(self) -> None:
+        for r in CURATED_FUNDAMENTAL_RECORDS:
+            self.assertGreater(r["kap_index"], 1_000_000)
+            self.assertEqual(r["kap_published_at"][:10], r["kap_disclosure_date"])
+            self.assertAlmostEqual(r["ebitda"] / r["revenue"], r["ebitda_margin"], places=3)
+            self.assertTrue(-1 < r["ebitda_margin"] < 1 and 1_000 < r["revenue"] < 2_000_000, r)  # a wrong unit would show here
+        keys = [(r["ticker"], r["period"]) for r in CURATED_FUNDAMENTAL_RECORDS]
+        self.assertEqual(len(keys), len(set(keys)))
+        known = {(r["ticker"], r["period"]): r["revenue"] for r in CURATED_FUNDAMENTAL_RECORDS}
+        self.assertEqual(known[("TUPRS", "2025Q3")], 220665.8)  # three-month column of KAP filing 1510162
 
 
 class RagFileTest(unittest.TestCase):
@@ -81,8 +83,8 @@ class RagFileTest(unittest.TestCase):
         self.assertEqual(rag["procedural_memory"]["tool_definitions"], project_tool_definitions())
         docs = {d["id"]: d for d in rag["documents"]}
         self.assertTrue(all({"memory_type", "path", "source"} <= d.keys() for d in docs.values()))
-        self.assertEqual(docs["quarterly_fundamentals"]["tickers"], ["ASELS", "BIMAS", "FROTO", "THYAO", "TUPRS"])
-        self.assertIsNone(docs["quarterly_fundamentals"]["source"]["kap_reference"])
+        self.assertEqual(docs["quarterly_fundamentals"]["tickers"], sorted({r["ticker"] for r in CURATED_FUNDAMENTAL_RECORDS}))
+        self.assertTrue(all(isinstance(i, int) for i in docs["quarterly_fundamentals"]["source"]["kap_reference"]))
         self.assertEqual(docs["news_events"]["rows"], 0)
 
 

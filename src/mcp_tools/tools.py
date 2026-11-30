@@ -89,7 +89,7 @@ def get_fundamental_metrics_tool(ticker: str, as_of_date: Optional[str] = None) 
         as_of_date=as_of_date,
         source="curated_local_dataset",
         status="warning",
-        message="Curated records require source identifiers before being treated as externally verified KAP evidence.",
+        message="Figures are taken from the financial reports first published on KAP; EBITDA is computed from them.",
         data=frame_payload(frame),
     )
 

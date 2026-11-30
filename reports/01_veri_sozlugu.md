@@ -84,12 +84,12 @@ Resmi üç dosyanın sütunları: `date` (değerin ait olduğu dönem), `value`,
 
 **Kaynak adresleri (resmi siteler):** TCMB/EVDS <https://evds2.tcmb.gov.tr/> · TÜİK <https://www.tuik.gov.tr/> (enflasyon verisi: <https://data.tuik.gov.tr/>) · Fed faizi, FRED `FEDFUNDS` <https://fred.stlouisfed.org/series/FEDFUNDS> (FOMC kararları: <https://www.federalreserve.gov/monetarypolicy/openmarket.htm>). Sorgu ve indirme tarihi kayıtlı değildir.
 
-**Doğrulanmamış noktalar:** `TUIK_CPI.csv` değerleri 62,33'ten 132,31'e düzgün artıyor; bu yıllık enflasyon yüzdesi değil, bir **endeks düzeyi** gibi görünüyor ve taban yılı dosyada belirtilmemiş. Dosyalar repoya "Macro Finance Data" commit'iyle eklenmiş, kaynak sorgusu/indirme tarihi kayıtlı değil.
+**Doğrulama (30.11.2026):** `TUIK_CPI.csv` TÜİK TÜFE endeks düzeyidir (2025=100); TCMB'nin yayımladığı aylık ve yıllık değişimlerle uyumludur ve KAP raporlarındaki TMS 29 düzeltmesini birebir üretir. Eylül ve Ekim 2026 düzeyleri resmî aylık değişimden (%1,84 ve %2,58) hesaplandı, yayın günleri takvime göre yazıldı. TCMB politika faizi resmî tabloyla aynıdır (23.10.2026: %36). Fed serisi Ağustos 2026'da biter.
 
 ## 5. Çeyreklik temel veriler (`data/fundamentals/bist_quarterly_fundamentals.csv`)
 
-- **Kaynak:** `src/fundamentals.py` içindeki elle girilmiş (curated) kayıtlar. Kod yorumu KAP açıklama zamanlarını anıyor ama **KAP bildirim numarası/kaynak kimliği yoktur**, bu yüzden doğrulanamaz. Tüm sayılar **örnek/gösterim amaçlı** kabul edilmelidir.
-- **Kapsam:** yalnızca 5 hisse (ASELS, BIMAS, FROTO, THYAO, TUPRS), 40 satır.
+- **Kaynak:** KAP'ta ilk yayımlanan finansal raporlar; `scripts/fetch_fundamentals.py` okur, `src/fundamental_records.json` saklar. Her satırda KAP bildirim numarası (`kap_index`) ve yayın zamanı vardır.
+- **Kapsam:** 6 hisse (ASELS, BIMAS, FROTO, MAVI, THYAO, TUPRS), 65 satır, 2024Q1 – 2026Q3. Diğer sanayi hisseleri KAP'ın indirme sınırı nedeniyle eklenmedi; bankalar, sigorta ve aracı kurumda FAVÖK anlamlı değildir.
 - **Yayın tarihi kuralı:** bir çeyrek, yalnızca `kap_disclosure_date` tarihinden sonra kullanılabilir (point-in-time).
 
 | Sütun | Anlam |
@@ -97,10 +97,11 @@ Resmi üç dosyanın sütunları: `date` (değerin ait olduğu dönem), `value`,
 | `ticker` | Hisse kodu |
 | `period` | Çeyrek (ör. `2025Q3`) |
 | `kap_disclosure_date` | Çeyreğin kamuya açıklandığı gün |
-| `revenue` | Hasılat (para birimi/ölçek dosyada belirtilmemiş) |
-| `ebitda` | FAVÖK |
+| `kap_index`, `kap_published_at` | KAP bildirim numarası ve yayın zamanı |
+| `revenue` | Hasılat, milyon TL (TMS 29 uygulayan şirketlerde dönem sonu satın alma gücü) |
+| `ebitda` | FAVÖK = brüt kâr − pazarlama − genel yönetim − Ar-Ge + amortisman |
 | `net_income` | Net kâr |
-| `net_debt` | Net borç (negatif = net nakit) |
+| `net_debt` | Finansal borçlanmalar − nakit − kısa vadeli finansal yatırımlar (negatif = net nakit) |
 | `roe` | Özkaynak kârlılığı |
 | `ebitda_margin` | FAVÖK / hasılat |
 

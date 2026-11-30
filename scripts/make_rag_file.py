@@ -73,7 +73,7 @@ def macro_entry(name: str) -> dict:
 
 
 def build() -> dict:
-    fundamentals = ROOT / "src" / "fundamentals.py"
+    fundamentals = ROOT / "src" / "fundamental_records.json"
     news = DATA_DIR / "news" / "news_events.csv"
     speech = DATA_DIR / "speech" / "speech_segments.csv"
     news_rows = len(pd.read_csv(news)) if news.exists() else 0
@@ -87,16 +87,17 @@ def build() -> dict:
         "analysis_as_of_date": ANALYSIS_AS_OF_DATE,
         "documents": [
             {"id": "study_universe", "memory_type": "temporal", "path": rel(universe), "description": "Fixed 30-stock BIST 100 study universe and sector map.",
-             "source": {"name": "Team-curated list", "url": None}, "rows": len(get_universe_df()), "sha256": sha256(universe), "in_repository": True},
+             "source": {"name": "Course specification section 5; GARAN, ISCTR and YKBNK are reference peers for bank ranking only", "url": None}, "rows": len(get_universe_df()), "sha256": sha256(universe), "in_repository": True},
             price_entry(),
             *(macro_entry(name) for name in MACRO),
-            {"id": "quarterly_fundamentals", "memory_type": "temporal", "path": rel(fundamentals) + " (CURATED_FUNDAMENTAL_RECORDS)",
+            {"id": "quarterly_fundamentals", "memory_type": "temporal", "path": rel(fundamentals),
              "description": "Quarterly revenue, EBITDA, net income, net debt, ROE, EBITDA margin with disclosure dates.",
-             "source": {"name": "Entered by hand by the team", "url": None, "kap_reference": None},
+             "source": {"name": "KAP financial reports as first published (scripts/fetch_fundamentals.py)", "url": "https://www.kap.org.tr/tr/Bildirim/<kap_index>",
+                        "kap_reference": sorted({r["kap_index"] for r in CURATED_FUNDAMENTAL_RECORDS})},
              "publication_rule": "A quarter is usable only after kap_disclosure_date.",
              "rows": len(CURATED_FUNDAMENTAL_RECORDS), "tickers": sorted({r["ticker"] for r in CURATED_FUNDAMENTAL_RECORDS}),
              "sha256": sha256(fundamentals), "in_repository": True,
-             "note": "Sample data: no KAP notification id or source document, so the numbers cannot be verified."},
+             "note": "EBITDA = gross profit - marketing - administration - R&D + depreciation. The fourth quarter is the year minus nine months, restated with TUIK CPI for TMS 29 companies."},
             {"id": "news_events", "memory_type": "temporal", "path": rel(news), "description": "Timestamped news metadata (headline, source, URL; no article body).",
              "source": {"name": "Team-collected, legally accessible sources", "url": None},
              "publication_rule": "Published at or after 18:00 (BIST close) -> usable the next day.",

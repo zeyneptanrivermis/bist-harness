@@ -46,8 +46,8 @@
  "inference_decoding": {
   "temperature": 0,
   "do_sample": false,
-  "seed": null,
-  "note": "greedy decoding (argmax), no sampling: temperature 0, seed not used"
+  "seed": 42,
+  "note": "greedy decoding (argmax), no sampling; seed 42 is set before every generation"
  },
  "dataset": {
   "path": "data/llm/dataset_v3/records.jsonl",

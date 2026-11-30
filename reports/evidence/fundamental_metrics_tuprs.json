@@ -15,65 +15,79 @@
    "end": "2026-09-10"
   },
   "warnings": [
-   "Curated dataset: source identifiers are required before treating it as verified KAP evidence."
+   "Figures are taken from the financial reports first published on KAP; EBITDA is computed from them."
   ],
   "ticker": "TUPRS",
   "quarters": [
    {
+    "period": "2024Q1",
+    "disclosed": "2024-05-22",
+    "ebitda_margin": 0.0572,
+    "net_debt_to_annualized_ebitda": -1.36,
+    "roe": 0.0056
+   },
+   {
+    "period": "2024Q2",
+    "disclosed": "2024-08-05",
+    "ebitda_margin": 0.0672,
+    "net_debt_to_annualized_ebitda": -1.08,
+    "roe": 0.0862
+   },
+   {
     "period": "2024Q3",
     "disclosed": "2024-11-05",
-    "ebitda_margin": 0.095,
-    "net_debt_to_annualized_ebitda": -0.12,
-    "roe": 0.28
+    "ebitda_margin": 0.0765,
+    "net_debt_to_annualized_ebitda": -0.96,
+    "roe": 0.1282
    },
    {
     "period": "2024Q4",
-    "disclosed": "2025-03-04",
-    "ebitda_margin": 0.103,
-    "net_debt_to_annualized_ebitda": -0.13,
-    "roe": 0.32
+    "disclosed": "2025-02-17",
+    "ebitda_margin": 0.0464,
+    "net_debt_to_annualized_ebitda": -1.69,
+    "roe": 0.0552
    },
    {
     "period": "2025Q1",
-    "disclosed": "2025-05-08",
-    "ebitda_margin": 0.105,
-    "net_debt_to_annualized_ebitda": -0.15,
-    "roe": 0.34
+    "disclosed": "2025-04-29",
+    "ebitda_margin": 0.0615,
+    "net_debt_to_annualized_ebitda": -0.66,
+    "roe": 0.0014
    },
    {
     "period": "2025Q2",
-    "disclosed": "2025-08-14",
-    "ebitda_margin": 0.109,
-    "net_debt_to_annualized_ebitda": -0.15,
-    "roe": 0.35
+    "disclosed": "2025-07-29",
+    "ebitda_margin": 0.0758,
+    "net_debt_to_annualized_ebitda": -0.88,
+    "roe": 0.1159
    },
    {
     "period": "2025Q3",
-    "disclosed": "2025-11-06",
-    "ebitda_margin": 0.108,
-    "net_debt_to_annualized_ebitda": -0.16,
-    "roe": 0.36
+    "disclosed": "2025-10-31",
+    "ebitda_margin": 0.0897,
+    "net_debt_to_annualized_ebitda": -0.94,
+    "roe": 0.1418
    },
    {
     "period": "2025Q4",
-    "disclosed": "2026-03-05",
-    "ebitda_margin": 0.109,
-    "net_debt_to_annualized_ebitda": -0.17,
-    "roe": 0.37
+    "disclosed": "2026-02-06",
+    "ebitda_margin": 0.0692,
+    "net_debt_to_annualized_ebitda": -1.0,
+    "roe": 0.0742
    },
    {
     "period": "2026Q1",
-    "disclosed": "2026-05-07",
-    "ebitda_margin": 0.109,
-    "net_debt_to_annualized_ebitda": -0.18,
-    "roe": 0.38
+    "disclosed": "2026-05-06",
+    "ebitda_margin": 0.0612,
+    "net_debt_to_annualized_ebitda": -1.18,
+    "roe": 0.042
    },
    {
     "period": "2026Q2",
-    "disclosed": "2026-08-13",
-    "ebitda_margin": 0.11,
-    "net_debt_to_annualized_ebitda": -0.19,
-    "roe": 0.38
+    "disclosed": "2026-08-04",
+    "ebitda_margin": 0.1406,
+    "net_debt_to_annualized_ebitda": -0.6,
+    "roe": 0.4023
    }
   ],
   "suggested_status": "WATCH"
