@@ -9,7 +9,7 @@ from typing import Any, Dict, List, Optional
 import numpy as np
 import pandas as pd
 
-from src.config import MAX_ALLOWED_MISSING_RATIO, MIN_REQUIRED_HISTORY_DAYS
+from src.config import MAX_ALLOWED_MISSING_RATIO, MAX_STALE_DAYS, MIN_REQUIRED_HISTORY_DAYS
 
 
 @dataclass(frozen=True)
@@ -99,6 +99,8 @@ def check_data_quality(
         issues.append(QualityIssue("MISSING_COLUMNS", "HARD_BLOCK", "Required OHLCV columns are missing.", {"columns": missing_columns}))
     if cutoff.empty:
         issues.append(QualityIssue("NO_DATA_AT_AS_OF", "HARD_BLOCK", "No price observations exist on or before as_of_date."))
+    if as_of_date is not None and not cutoff.empty and (gap := (pd.Timestamp(as_of_date) - cutoff.index.max()).days) > MAX_STALE_DAYS:
+        issues.append(QualityIssue("STALE_DATA", "ANALYSIS_UNSAFE", "Price data ends too long before as_of_date.", {"last_date": str(cutoff.index.max().date()), "gap_days": gap}))
     if not cutoff.index.is_monotonic_increasing:
         issues.append(QualityIssue("UNSORTED_DATES", "INVESTIGATE", "Dates are not sorted ascending; data must be normalized before analysis."))
     if cutoff.index.has_duplicates:
@@ -121,6 +123,10 @@ def check_data_quality(
         invalid_ohlc = (numeric["High"] < numeric[["Open", "Close", "Low"]].max(axis=1)) | (numeric["Low"] > numeric[["Open", "Close", "High"]].min(axis=1))
         if invalid_ohlc.fillna(False).any():
             issues.append(QualityIssue("INVALID_OHLC_RANGE", "HARD_BLOCK", "High/low values are inconsistent with open or close."))
+
+        zero_volume = float((numeric["Volume"] == 0).mean())
+        if zero_volume > 0.05:
+            issues.append(QualityIssue("ZERO_VOLUME_DAYS", "WARNING", "Many sessions have no volume; volume conditions are unreliable.", {"share": zero_volume}))
 
         returns = numeric["Adj Close"].pct_change().abs()
         if (returns > 0.50).fillna(False).any():

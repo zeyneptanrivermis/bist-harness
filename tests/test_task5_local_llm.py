@@ -105,8 +105,8 @@ class CorpusBuilderTests(unittest.TestCase):
         }
         with tempfile.TemporaryDirectory() as temp_dir, patch("src.llm.build_corpus._run_case", return_value=(record, None)):
             result = build_corpus(
-                price_data={"ASELS": self._frame(), "MAVI": self._frame(), "XU100": self._frame()},
-                tickers=["ASELS", "MAVI"],
+                price_data={"ASELS": self._frame(), "KRDMD": self._frame(), "XU100": self._frame()},
+                tickers=["ASELS", "KRDMD"],
                 scenarios=["technical_reversal", "fundamental_reaction"],
                 as_of_dates=["2025-09-30"],
                 output_dir=temp_dir,

@@ -12,8 +12,12 @@ from typing import Any
 
 BASE_MODEL = os.getenv("BIST_LLM_MODEL", "Qwen/Qwen3-4B")
 ADAPTER_DIR = os.getenv("BIST_LLM_ADAPTER", "")
-# Greedy decoding: no sampling, so temperature and seed do not apply. Recorded in every trace (src/llm/agent.py).
-DECODING = {"temperature": 0, "do_sample": False, "seed": None, "note": "greedy decoding (argmax), no sampling: temperature 0, seed not used"}
+# Greedy decoding: the seed is set before every generation but cannot change an argmax. Recorded in every trace (src/llm/agent.py).
+DECODING = {"temperature": 0, "do_sample": False, "seed": 42, "note": "greedy decoding (argmax), no sampling; seed 42 is set before every generation"}
+
+
+class RunCancelled(Exception):
+    """The user stopped the run; a half-written answer is never used."""
 
 
 def base_revision(name: str = BASE_MODEL) -> str | None:
@@ -48,13 +52,21 @@ def load(adapter_dir: str = ADAPTER_DIR, model_name: str = BASE_MODEL):
     return model.eval(), AutoTokenizer.from_pretrained(model_name, local_files_only=offline)
 
 
-def chat(model, tokenizer, messages: list[dict[str, str]], max_new_tokens: int = 900) -> str:
+def chat(model, tokenizer, messages: list[dict[str, str]], max_new_tokens: int = 900, usage: dict[str, int] | None = None, cancel: Any = None) -> str:
     import torch
+    from transformers import set_seed
 
+    set_seed(DECODING["seed"])
     kwargs = {"enable_thinking": False}  # Qwen3 template flag; ignored by other templates
     ids = tokenizer.apply_chat_template(messages, add_generation_prompt=True, return_tensors="pt", return_dict=True, **kwargs).to(model.device)
     with torch.no_grad():
-        out = model.generate(**ids, max_new_tokens=max_new_tokens, do_sample=DECODING["do_sample"])
+        out = model.generate(**ids, max_new_tokens=max_new_tokens, do_sample=DECODING["do_sample"],
+                             stopping_criteria=[lambda ids, scores, **kw: torch.full((ids.shape[0],), cancel.is_set(), dtype=torch.bool, device=ids.device)] if cancel else None)
+    if cancel and cancel.is_set():
+        raise RunCancelled("The run was stopped.")
+    if usage is not None:
+        prompt = ids["input_ids"].shape[1]
+        usage.update(input_tokens=prompt, output_tokens=out.shape[1] - prompt)
     return tokenizer.decode(out[0][ids["input_ids"].shape[1]:], skip_special_tokens=True).strip()
 
 

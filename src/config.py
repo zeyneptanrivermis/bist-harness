@@ -65,4 +65,5 @@ GATE_STATUSES = [
 
 # Data Quality Thresholds
 MAX_ALLOWED_MISSING_RATIO = 0.05  # 5% max missing points
+MAX_STALE_DAYS = 11  # longest allowed gap to the last price; a holiday week plus weekends fits
 MIN_REQUIRED_HISTORY_DAYS = 60    # Minimum trading days required for indicator calculation

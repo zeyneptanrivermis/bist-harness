@@ -15,7 +15,7 @@ Hisselerde tekrarlayan gün ve çok günlü diziler var mı, maliyet sonrası ve
 |---|---|
 | Hisse | THYAO (Ulaştırma / Havayolu), günlük düzeltilmiş kapanış |
 | Örnek içi | 2024-01-01 – 2025-12-31 (87 hafta) |
-| Örnek dışı | 2026-01-01 – 2026-09-10 (30 hafta) |
+| Örnek dışı | 2026-01-01 – 2026-09-10 (29 hafta) |
 | Maliyet | %0,10 komisyon + %0,05 kayma, gidiş-dönüş %0,3 |
 | Zamanlama | Sinyal t'de bilinir, işlem t+1 (kalıp Çarşamba kapanışında bilinir, alım Çarşamba kapanışı, satış Cuma kapanışı) |
 | Önem testi | Kalıp haftaları ile diğer haftaların Perşembe+Cuma getirisi karşılaştırması |
@@ -27,13 +27,13 @@ Hisselerde tekrarlayan gün ve çok günlü diziler var mı, maliyet sonrası ve
 
 | Ölçü | Örnek içi | Örnek dışı |
 |---|---|---|
-| Hafta | 87 | 30 |
+| Hafta | 87 | 29 |
 | Pzt-Sal-Çar düşen hafta | 19 | 3 |
 | Perşembe ve Cuma birlikte yükselen | 6 / 19 (%31,6) | 0 / 3 |
 | Perşembe ortalama / medyan | %1,21 / %0,97 | %0,68 / %0,58 |
 | Cuma ortalama / medyan | %0,16 / %0,00 | −%0,54 / −%1,28 |
 | Koşulsuz Perşembe ortalama | %0,20 | %0,09 |
-| Koşulsuz Cuma ortalama | %0,33 | %0,56 |
+| Koşulsuz Cuma ortalama | %0,33 | %0,58 |
 | Çarşamba kapanışı → Cuma kapanışı, maliyet öncesi ortalama | %1,36 | %0,13 |
 | **Aynı, maliyet sonrası ortalama** | **%1,06** | **−%0,17** |
 | p (diğer haftalara karşı) | 0,2585 | hesaplanamaz (3 hafta) |
@@ -46,9 +46,9 @@ Hisselerde tekrarlayan gün ve çok günlü diziler var mı, maliyet sonrası ve
 |---|---|---|---|---|---|---|---|
 | Pzt | 99 | −%0,05 | 0,83 | −%0,35 | 36 | −%0,12 | 0,74 |
 | Sal | 98 | −%0,10 | 0,60 | −%0,40 | 35 | %0,22 | 0,51 |
-| Çar | 99 | −%0,30 | 0,11 | −%0,60 | 35 | −%0,16 | 0,69 |
-| Per | 102 | %0,40 | 0,016 | %0,10 | 35 | −%0,13 | 0,70 |
-| Cum | 101 | %0,28 | 0,15 | −%0,02 | 34 | %0,62 | 0,056 |
+| Çar | 99 | −%0,30 | 0,11 | −%0,60 | 34 | −%0,16 | 0,69 |
+| Per | 102 | %0,40 | 0,016 | %0,10 | 34 | −%0,13 | 0,70 |
+| Cum | 101 | %0,28 | 0,15 | −%0,02 | 33 | %0,64 | 0,06 |
 
 Koşulsuz günlük ortalama: örnek içi %0,05, örnek dışı %0,07. Perşembe örnek içinde p = 0,016 ile tek başına anlamlı görünür, ama beş günlük tabloda Bonferroni eşiği 0,01'dir; geçmez ve örnek dışında işareti ters döner (−%0,13). Cuma örnek dışında pozitiftir ama örnek içinde değildi (p = 0,15). Bu iki bulgu aynı kalıbı doğrulamaz.
 

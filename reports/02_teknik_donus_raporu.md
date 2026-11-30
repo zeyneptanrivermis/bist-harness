@@ -25,22 +25,22 @@ ASELS fiyatı alt Bollinger bandına kaç kez dokundu, kaç olayda fiyat 5 gün 
 
 | Ufuk | n | Ortalama | Medyan | İsabet oranı |
 |---|---|---|---|---|
-| 1 gün | 34 | %0,55 | %0,77 | %55,9 |
-| 3 gün | 34 | %1,45 | %1,13 | %55,9 |
-| 5 gün | 34 | %2,04 | %1,78 | %67,6 |
-| 10 gün | 34 | %1,87 | %0,72 | %55,9 |
+| 1 gün | 34 | %0,74 | %0,90 | %58,8 |
+| 3 gün | 34 | %1,48 | %1,38 | %55,9 |
+| 5 gün | 34 | %1,76 | %1,78 | %64,7 |
+| 10 gün | 34 | %2,00 | %0,72 | %55,9 |
 
 **Tek koşul ve birleşik koşullar (5 gün):**
 
 | Koşul | n | 5g isabet | 5g ortalama |
 |---|---|---|---|
-| 1. Tek olay (baz) | 34 | %67,6 | %2,04 |
+| 1. Tek olay (baz) | 34 | %64,7 | %1,76 |
 | 2. Olay + RSI ≤ 35 | 7 | %57,1 | %0,10 |
-| 3. Olay + hacim sıçraması (> 1,2×) | 11 | %54,5 | %0,09 |
-| 4. Olay + KAMA düşmüyor | 10 | %60,0 | %1,90 |
-| 5. Olay + RSI ≤ 35 + hacim + KAMA sakin | **0** | – | – |
+| 3. Olay + hacim sıçraması (> 1,2×) | 10 | %50,0 | %−0,66 |
+| 4. Olay + KAMA düşmüyor | 9 | %55,6 | %1,25 |
+| 5. Olay + RSI ≤ 35 + hacim + KAMA sakin | 0 | – | – |
 | 6. Olay ama Supertrend düşüşte ve fiyat bulutun altında | 18 | %66,7 | %3,15 |
-| 7. Olay + RSI ≤ 35 + hacim sıçraması | **3** | %33,3 | %−0,79 |
+| 7. Olay + RSI ≤ 35 + hacim sıçraması | 3 | %33,3 | %−0,79 |
 
 ## 4. Sorunun cevabı ve tuzak
 
@@ -56,14 +56,14 @@ Bu bir **tuzaktır**, sonuç olarak okunmamalıdır:
 
 | Ölçüt | Değer |
 |---|---|
-| Baz grup, 5g isabet (23/34), eşit olasılığa karşı çift yönlü kesin binom p | 0,058 |
+| Baz grup, 5g isabet (22/34), eşit olasılığa karşı çift yönlü kesin binom p | 0,121 |
 | Grup 6 (12/18) için aynı test | 0,238 |
 | Grup 7 (1/3) için aynı test | 1,0 |
-| ASELS tüm günler (olay şartsız), aynı kuralla (giriş t+1, çıkış 5 gün sonra, çıkış ≤ 2026-09-10; 669 gün) pozitif getiri oranı | %59,2, ortalama %1,77 |
+| ASELS tüm günler (olay şartsız), aynı kuralla (giriş t+1, çıkış 5 gün sonra, çıkış ≤ 2026-09-10; 666 gün) pozitif getiri oranı | %59,2, ortalama %1,78 |
 
-Yorum: baz grubun %67,6'sı, hissenin genel eğilimi olan %59,2'nin üzerinde ama fark küçük ve örneklem 34. Alt bant teması bu hissede **kanıtlanmış bir dönüş sinyali değildir**. Birleşik koşulların hiçbiri bazdan güvenilir biçimde ayrışmıyor. ASELS 2024-2026'da güçlü yükselmiş bir hisse olduğu için her tür "al" kuralı yüksek isabet gösterebilir (hayatta kalma ve trend yanlılığı).
+Yorum: baz grubun %64,7'si, hissenin genel eğilimi olan %59,2'nin üzerinde ama fark küçük ve örneklem 34. Alt bant teması bu hissede **kanıtlanmış bir dönüş sinyali değildir**. Birleşik koşulların hiçbiri bazdan güvenilir biçimde ayrışmıyor. ASELS 2024-2026'da güçlü yükselmiş bir hisse olduğu için her tür "al" kuralı yüksek isabet gösterebilir (hayatta kalma ve trend yanlılığı).
 
-Sistemin verdiği durum `TECHNICAL_REVERSAL_CANDIDATE`; ancak birleşik grupların çoğu 10 olaydan az olduğu için araç küçük örneklem uyarısı veriyor: *"Small sample: fewer than 10 events in … (n=7) … (n=0) … (n=3). Their hit rates are anecdotal."*
+Sistemin verdiği durum `TECHNICAL_REVERSAL_CANDIDATE`; ancak birleşik grupların çoğu 10 olaydan az olduğu için araç küçük örneklem uyarısı veriyor: *"Small sample: fewer than 10 events in … (n=7) … (n=9) … (n=0) … (n=3). Their hit rates are anecdotal."*
 
 ## 6. Sonradan eklenen olay aileleri ve rejimler
 

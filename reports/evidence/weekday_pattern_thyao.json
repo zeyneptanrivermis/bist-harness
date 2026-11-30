@@ -54,7 +54,7 @@
     "end": "2026-09-10"
    },
    "occurrences": 3,
-   "weeks": 30,
+   "weeks": 29,
    "thu_fri_both_up": 0,
    "thu": {
     "n": 3,
@@ -67,7 +67,7 @@
     "median": -0.0128
    },
    "unconditional_thu_mean": 0.0009,
-   "unconditional_fri_mean": 0.0056,
+   "unconditional_fri_mean": 0.0058,
    "wed_fri_mean": 0.0013,
    "wed_fri_net_mean": -0.0017,
    "roundtrip_cost": 0.003,

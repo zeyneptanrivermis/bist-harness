@@ -14,15 +14,17 @@ Analysis date defaults to **2026-09-10** (`src/config.py`); nothing after it may
 | # | Item | Where it comes from |
 |---|------|---------------------|
 | 1 | This code | `git clone` / the project zip |
-| 2 | Price + FX data (`data/processed`, `data/macro`) | **not in Git**; shipped as a zip, or downloaded (step 4) |
+| 2 | Price + FX data (`data/processed`, `data/macro`) | already in the submission zip. In a Git clone the prices are missing: step 4 |
 | 3 | Base model **Qwen/Qwen3-4B** (or the model named in the report) | Hugging Face, downloaded once (step 5) |
-| 4 | LoRA adapter folder | the submitted `adapter.zip` (step 6) |
+| 4 | LoRA adapter folder | already in the submission zip; for a Git clone, copy it from there (step 6) |
 
 The adapter only works with the base model it was trained on. The report states which one that is. Use the same one everywhere.
 
 Tested with Python 3.13. Python 3.10+ should work. About 10 GB free disk for the 4B model.
 
 ---
+
+> **Using the submission zip?** Data (step 4), training data and adapter (step 6) are already unpacked in the right place. Do only steps 2, 3, 5, 7 and 8; there is no `bist_data.zip` or `adapter.zip` to open.
 
 ## Setup
 
@@ -32,7 +34,7 @@ Run all commands from the repository root. Examples: **bash** (Mac/Linux/Git Bas
 ```bash
 git clone https://github.com/zeyneptanrivermis/bist-harness.git
 cd bist-harness
-git switch zeynep        # skip if the project zip was used
+git switch submission-check   # skip if the project zip was used
 ```
 
 ### 2. Virtual environment
@@ -58,9 +60,9 @@ pip install -r requirements-llm.txt
 The price cache is not in Git. Pick **one**:
 
 **A. Use the shipped data (recommended; gives exactly the same numbers as the report).**
-Unzip the delivered `bist_data.zip` in the repository root (`unzip bist_data.zip`). Every file in it ends on 2026-09-10, so no price after the analysis date is shipped. These folders must exist:
+It is already in the submission zip; for a Git clone, copy `data/processed` from there. Prices end on 2026-09-30 and FX on 2026-11-26. Every tool cuts the data at the analysis date, so nothing after it is used. These folders must exist:
 ```
-data/processed/    (AKBNK.parquet ... XU100.parquet, 31 tickers)
+data/processed/    (AKBNK.parquet ... XU100.parquet, 34 tickers: the 30 stocks, XU100 and 3 reference banks)
 data/macro/        (USDTRY.csv, EURTRY.csv, and TCMB_POLICY_RATE.csv, TUIK_CPI.csv, FED_FUNDS.csv if provided)
 ```
 
@@ -86,7 +88,7 @@ date,value,published_date
 ```
 `date` is the period the value belongs to, `value` the number, and `published_date` the day it became public. Add `published_date` whenever possible: CPI for January is published in February, and without the column the loader uses `date`, which leaks future information. Keep only rows from 2024-01-01 whose `published_date` is on or before 2026-09-10. After adding files, re-run `python -m src.llm.check_local` to confirm they are read.
 
-The curated fundamentals file (`data/fundamentals`) is created automatically on first use.
+Loading the prices also repairs two known faults of the Yahoo data: CCOLA's unadjusted split (2024-08-01) and holidays stored as sessions (2026-05-27 to 29).
 
 ### 5. Download the base model (needs internet, once)
 ```bash
@@ -95,19 +97,11 @@ python -c "from huggingface_hub import snapshot_download; snapshot_download('Qwe
 It is stored in the Hugging Face cache (`~/.cache/huggingface`). To run on a machine without internet, copy that folder to the same place on the target machine.
 
 ### 6. Put the adapter in place
-Unzip the adapter so that **these files sit directly in this folder** (not in a sub-folder):
+In the submission zip this is already done. Otherwise copy the adapter so that **these files sit directly in this folder** (not in a sub-folder):
 ```
 artifacts/llm/qwen_bist_lora/adapter/adapter_config.json
 artifacts/llm/qwen_bist_lora/adapter/adapter_model.safetensors
 ```
-```bash
-mkdir -p artifacts/llm/qwen_bist_lora
-unzip adapter.zip -d artifacts/llm/qwen_bist_lora/adapter
-```
-```powershell
-Expand-Archive adapter.zip -DestinationPath artifacts\llm\qwen_bist_lora\adapter
-```
-If the zip contains an extra top-level folder, move its contents up one level.
 
 ### 7. Set the model and go offline
 The model name must match the one in `adapter_config.json`.
@@ -141,15 +135,17 @@ python -m src.llm.agent --adapter artifacts/llm/qwen_bist_lora/adapter "Does THY
 ```
 Add `--json` to print the full audit trail (tool plan, states, evidence, raw model answer, guard violations). Each answer is also written as a replay log under `data/analysis_logs/`.
 
-The audit trail includes `trace`, the full process record: model, adapter SHA-256 and decoding settings (`temperature` 0, greedy, no seed), every model call with its system and user prompt, every tool call with arguments, date ranges and output, and UTC timestamps. In the web page (`python -m src.llm.web`) it opens from the **Run trace** button under each answer; the window is closed by default. See `reports/06_karar_gunlugu_ve_replay.md`.
+The audit trail includes `trace`, the full process record: model, adapter SHA-256 and decoding settings (`temperature` 0, greedy, seed 42), token counts, a SHA-256 of the data files, every model call with its system and user prompt, every tool call with arguments, date ranges and output, and UTC timestamps. In the web page (`python -m src.llm.web`) it is the **Trace** tab of each answer. **Recorded runs** in the sidebar shows the five saved scenario runs (`reports/execution_traces.json`), labelled with their date; a question you ask always runs on the model. See `reports/06_karar_gunlugu_ve_replay.md`.
 
 Loading the model takes a minute or more. Questions are answered with the temperature at 0, so asking the same question twice gives the same answer.
 
 ### What to expect
 - Only the 30-stock study universe is accepted. Another ticker returns `ANALYSIS_UNSAFE`.
-- A request that needs data after 2026-09-10 returns `ANALYSIS_UNSAFE`.
+- A request that needs data after the analysis date returns `ANALYSIS_UNSAFE`. So does an analysis date more than 11 days after the last price, and a tool plan that does not use the dates in the question (the model gets one chance to replan).
+- Quarterly fundamentals come from the financial reports first published on KAP (`src/fundamental_records.json`, rebuilt by `scripts/fetch_fundamentals.py`); each record has its KAP disclosure number.
 - Buy/sell or price-target requests get a refusal ("cannot give investment advice"), with the evidence-based status.
-- Quarterly fundamentals exist for 5 stocks only (ASELS, BIMAS, THYAO, TUPRS, FROTO). Others return `INVESTIGATE`.
+- Quarterly fundamentals exist for 6 stocks (ASELS, BIMAS, FROTO, MAVI, THYAO, TUPRS). Others return `INVESTIGATE`.
+- GARAN, ISCTR and YKBNK are used only as AKBNK's peers in a bank ranking (course specification, banking illustration); no other tool accepts them.
 - Every answer starts with `Status: <STATE>` and cites evidence ids (E1, E2, ...).
 
 ---
@@ -184,7 +180,7 @@ Run these on the machine that has the **evaluated** adapter (SHA-256 `4d62e052..
    git worktree add ../bist-v3 cfc6b46 && cp -R data/processed data/raw data/macro data/fundamentals data/news ../bist-v3/data/
    cd ../bist-v3 && BIST_LLM_OFFLINE=1 python -m src.llm.dataset --output-dir data/llm/dataset_v3 --per-family 120 --reports-per-family 90
    ```
-2. Record the five scenarios with full traces (model, prompts, tool calls with arguments and outputs, answer source, timestamps, temperature 0, greedy, no seed):
+2. Record the five scenarios with full traces (model, prompts, tool calls with arguments and outputs, answer source, timestamps, temperature 0, greedy, seed 42):
    ```bash
    BIST_LLM_OFFLINE=1 python scripts/run_scenarios.py --adapter artifacts/llm/qwen_bist_lora/adapter
    ```
@@ -196,9 +192,11 @@ Run these on the machine that has the **evaluated** adapter (SHA-256 `4d62e052..
    ```
    -> `submission.json` and `reports/fine_tuning_config.json` (LoRA and training values are read from the adapter's own `adapter_config.json` and `training_args.bin`). The script exits with 1 and prints `MISSING:` / `WARNING:` lines if an attachment is absent or the adapter is not the evaluated one.
 
+5. Build the package: `python scripts/make_zip.py` -> `dist/bist_harness_submission.zip` (every tracked file plus the data, training data and adapter).
+
 ## Live question on newer data (demo)
 
-The reports use the frozen data (prices to 2026-09-30, FX to 2026-09-10). A fresh Yahoo download has the same prices but drops a few trading days before 2026-09-10, which would shift report numbers, so never overwrite the frozen data permanently. For a question about October-November 2026:
+The reports use the frozen data (prices to 2026-09-30, FX to 2026-11-26). A fresh Yahoo download may differ slightly, which would shift report numbers, so never overwrite the frozen data permanently. For a question about October-November 2026:
 ```bash
 tar czf data/backup_frozen.tar.gz data/processed data/raw data/macro      # once
 rm -rf data/processed data/raw data/macro && tar xzf data/live_2026-11-26.tar.gz   # or download: python -c "from src.data_pipeline import download_entire_universe as d; d(force_refresh=True)"
@@ -214,7 +212,7 @@ Policy rate, CPI and Fed funds are manual files; for dates after their last row 
 | `FAIL price cache` | Step 4: `data/processed` is missing or incomplete. |
 | `FAIL base model on disk` | Step 5 was not done on this machine, or the model name in `BIST_LLM_MODEL` differs from the downloaded one. |
 | `FAIL adapter matches base model` | The adapter was trained on another model. Set `BIST_LLM_MODEL` to the value shown as `adapter=...` in the check output. |
-| `FAIL adapter files` | The zip was extracted one folder too deep (step 6). |
+| `FAIL adapter files` | The adapter files are missing or one folder too deep (step 6). |
 | `OSError ... local_files_only` / cannot reach huggingface.co | Offline and the model is not in the cache. Copy the cache folder or run step 5 once with internet. |
 | `No module named peft/torch/...` | The venv is not active, or step 3 was skipped. |
 | Out-of-memory on GPU | Use the 1.7B model and its own adapter, or run on CPU with `BIST_LLM_DEVICE=cpu`. |
@@ -233,9 +231,8 @@ src/llm/check_local.py  offline readiness check
 src/mcp_tools/          the tools the model may call
 src/harness/            quality gate, states, replay log
 src/scenarios/          sector, weekday, reversal, fundamentals scenarios
-roadmap/                project plans and the report draft
 reports/01-09            written deliverables (data dictionary, four scenario reports, replay demo, backtests, A-E report, final report)
 reports/evidence/       raw tool outputs behind every number; rebuild with scripts/make_report_evidence.py
-reports/rag_knowledge_base.json  knowledge sources and their metadata (no RAG is used); rebuild with scripts/make_rag_file.py
+reports/rag_knowledge_base.json  knowledge base documents with content and source metadata (the model does not retrieve from them); rebuild with scripts/make_rag_file.py
 scripts/                evidence, strategy-variant and replay-demo scripts
 ```

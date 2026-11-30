@@ -4,7 +4,7 @@
     -> reports/execution_traces.json
 
 Each record is the complete run_agent result: model name, version and decoding settings (temperature 0, greedy,
-no seed), the system and user prompts of every model call, every tool call with its arguments, date ranges and
+seed 42), the system and user prompts of every model call, every tool call with its arguments, date ranges and
 output, the guard result, who wrote the final answer (answer_source) and UTC timestamps. The questions are the
 same five as the web page's examples (src/llm/web.py SAMPLES = reports/sample_questions.txt).
 """

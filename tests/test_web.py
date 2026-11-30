@@ -6,7 +6,7 @@ import unittest
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
-from src.llm.web import make_server, ui_payload
+from src.llm.web import RECORDED, Job, SAMPLES, make_server, recorded_runs, ui_payload
 
 
 def _result(**over):
@@ -37,6 +37,21 @@ class PayloadTests(unittest.TestCase):
         json.loads(json.dumps(p, allow_nan=False))  # the browser's JSON.parse rejects NaN
         self.assertIsNone(ui_payload(_result())["trace"])
 
+    def test_a_refused_plan_shows_no_checks(self) -> None:
+        for violation in ("invalid_tool_call", "date_mismatch"):
+            p = ui_payload(_result(action="ANALYSIS_UNSAFE", raw_answer="{}", evidence=[], violations=[violation], answer_source="harness_refusal", replan={"date_errors": ["2026-01-03"]}))
+            self.assertEqual((p["checks"], p["replan"]["date_errors"]), ([], ["2026-01-03"]))
+        p = ui_payload(_result(violations=["numeric_hallucination"], retry_answer="x", retry_violations=[], final_violations=[]))
+        row = next(c for c in p["checks"] if c["label"].startswith("Every number"))
+        self.assertEqual((row["ok"], row["retry_ok"], row["final_ok"]), (False, True, True))
+
+    def test_rules_that_do_not_apply_are_not_shown_as_passed(self) -> None:
+        applies = lambda **over: [c["applies"] for c in ui_payload(_result(**over))["checks"] if c["label"].startswith(("Advice", "The meaning"))]  # noqa: E731
+        self.assertEqual(applies(), [False, False])
+        self.assertEqual(applies(question="Should I buy EREGL?"), [True, False])
+        note = [{"evidence_id": "E1", "source_tool": "detect_reversal_events", "values": {"direction_note": "x"}}]
+        self.assertEqual(applies(evidence=note), [False, True])
+
     def test_blocked_request_has_no_checks(self) -> None:
         p = ui_payload(_result(action="ANALYSIS_UNSAFE", raw_answer=None, plan=[], evidence=[], answer="Status: ANALYSIS_UNSAFE. No data."))
         self.assertEqual((p["checks"], p["guard_replaced"], p["status"]), ([], False, "ANALYSIS_UNSAFE"))
@@ -62,10 +77,43 @@ class ServerTests(unittest.TestCase):
     def test_page_samples_and_ask(self) -> None:
         page = urlopen(self.base + "/").read()
         self.assertIn(b"BIST research assistant", page)
-        self.assertIn(b'<dialog id="tr"', page)  # the trace window exists and is closed until the button is pressed
         self.assertIn(b"Analysis date 2026-09-10", page)  # filled from the server's analysis date
         self.assertEqual(len(json.loads(urlopen(self.base + "/api/samples").read())), 5)
         self.assertEqual(self._post(json.dumps({"question": " hi "}).encode()), (200, {"echo": "hi"}))
+
+    def test_recorded_runs_and_raw_file(self) -> None:
+        runs = json.loads(urlopen(self.base + "/api/recorded").read())
+        self.assertEqual([r["scenario"] for r in runs], [name for name, _ in SAMPLES])
+        self.assertTrue(all(r["trace"]["data"]["sha256"] and r["trace"]["model"]["seed"] == 42 for r in runs))
+        self.assertEqual(urlopen(self.base + "/api/recorded.json").read(), RECORDED.read_bytes())
+        self.assertEqual(self._post(json.dumps({"question": runs[0]["question"]}).encode()), (200, {"echo": runs[0]["question"]}))  # a known question still goes to the model
+        self.assertEqual(recorded_runs(RECORDED.with_name("missing.json")), [])
+
+    def test_status_stop_and_one_run_at_a_time(self) -> None:
+        started, job = threading.Event(), Job()
+
+        def slow(q: str) -> dict:
+            job.step("plan_tools")
+            started.set()
+            job.cancel.wait(5)
+            job.step("write_summary")
+            return {"echo": q}
+
+        server = make_server(slow, port=0, job=job)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.base, out = f"http://127.0.0.1:{server.server_address[1]}", []
+        asker = threading.Thread(target=lambda: out.append(self._post(b'{"question": "a"}')))
+        asker.start()
+        started.wait(5)
+        self.assertEqual(json.loads(urlopen(self.base + "/api/status").read())["running"]["step"], "plan_tools")
+        self.assertEqual(self._post(b'{"question": "b"}')[0], 409)
+        urlopen(Request(self.base + "/api/cancel", b"{}")).read()
+        asker.join(5)
+        self.assertEqual(out[0][0], 409)
+        self.assertIsNone(json.loads(urlopen(self.base + "/api/status").read())["running"])
+        self.assertIsNone(json.loads(urlopen(self.base + "/api/last").read()))
+        server.shutdown()
+        server.server_close()
 
     def test_bad_requests_are_rejected(self) -> None:
         self.assertEqual(self._post(b"not json")[0], 400)

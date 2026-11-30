@@ -4,7 +4,7 @@ CSE-481 Engineering Economics Project
 
 Goal:
 Connect point-in-time quarterly fundamental changes (Revenue, EBITDA, Net Income, Margins, Leverage)
-with official KAP disclosure timestamps. Measure post-disclosure price reaction and Cumulative
+with the official KAP publication dates. Measure post-disclosure price reaction and Cumulative
 Abnormal Return (CAR) relative to the BIST 100 benchmark (XU100) across 1-day, 5-day, and 20-day horizons.
 """
 

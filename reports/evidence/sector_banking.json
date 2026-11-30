@@ -11,14 +11,82 @@
  "as_of_date": "2026-09-10",
  "result": {
   "tool": "rank_sector_relative_strength",
-  "available": false,
+  "available": true,
   "as_of_date": "2026-09-10",
+  "period": {
+   "start": "2024-01-01",
+   "end": "2026-09-10"
+  },
   "warnings": [
-   "Need at least 2 peers in the universe; got ['AKBNK']."
+   "GARAN, ISCTR, YKBNK are reference peers outside the study universe, used for this ranking only.",
+   "No fundamental records for YKBNK: a structural lag cannot be separated from a temporary one.",
+   "Macro evidence is not part of this tool; the get_macro_context evidence shows whether FX or rates may explain the lag.",
+   "YKBNK cannot be labeled POTENTIAL_CATCH_UP_CANDIDATE on this evidence."
   ],
-  "suggested_status": "INVESTIGATE",
   "peers": [
-   "AKBNK"
-  ]
+   "AKBNK",
+   "GARAN",
+   "ISCTR",
+   "YKBNK"
+  ],
+  "horizon_days": 20,
+  "window_end": "2026-09-10",
+  "peer_median_return": 0.0367,
+  "ranking": [
+   {
+    "ticker": "YKBNK",
+    "return": 0.0186,
+    "lag_gap": -0.0182,
+    "rank": 1
+   },
+   {
+    "ticker": "GARAN",
+    "return": 0.0293,
+    "lag_gap": -0.0074,
+    "rank": 2
+   },
+   {
+    "ticker": "AKBNK",
+    "return": 0.0442,
+    "lag_gap": 0.0074,
+    "rank": 3
+   },
+   {
+    "ticker": "ISCTR",
+    "return": 0.0983,
+    "lag_gap": 0.0616,
+    "rank": 4
+   }
+  ],
+  "most_lagging": "YKBNK",
+  "lag_threshold": 0.0091,
+  "historical_catch_up": {
+   "5d": {
+    "events": 928,
+    "excluded_incomplete": 8,
+    "independent_episodes": 84,
+    "hit_rate": 0.5496,
+    "false_positive_rate": 0.4504,
+    "median_outperformance": 0.0035
+   },
+   "10d": {
+    "events": 919,
+    "excluded_incomplete": 17,
+    "independent_episodes": 84,
+    "hit_rate": 0.5408,
+    "false_positive_rate": 0.4592,
+    "median_outperformance": 0.0038
+   },
+   "20d": {
+    "events": 904,
+    "excluded_incomplete": 32,
+    "independent_episodes": 82,
+    "hit_rate": 0.5752,
+    "false_positive_rate": 0.4248,
+    "median_outperformance": 0.0085
+   }
+  },
+  "most_lagging_has_fundamental_records": false,
+  "suggested_status": "INVESTIGATE"
  }
 }

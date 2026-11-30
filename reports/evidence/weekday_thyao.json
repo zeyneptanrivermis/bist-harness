@@ -95,27 +95,27 @@
     },
     {
      "day": "Wednesday",
-     "n": 35,
+     "n": 34,
      "mean": -0.0016,
-     "median": -0.004,
-     "p_value": 0.6895,
+     "median": -0.0041,
+     "p_value": 0.6897,
      "net_mean": -0.0046
     },
     {
      "day": "Thursday",
-     "n": 35,
+     "n": 34,
      "mean": -0.0013,
      "median": 0.0,
-     "p_value": 0.6998,
+     "p_value": 0.7,
      "net_mean": -0.0043
     },
     {
      "day": "Friday",
-     "n": 34,
-     "mean": 0.0062,
-     "median": 0.002,
+     "n": 33,
+     "mean": 0.0064,
+     "median": 0.0023,
      "p_value": 0.0563,
-     "net_mean": 0.0032
+     "net_mean": 0.0034
     }
    ],
    "unconditional_mean": 0.0007,

@@ -55,9 +55,8 @@ checkpoints/
 # Matplotlib font cache
 .matplotlib/
 
-# Course material and third-party papers: kept locally, not ours to redistribute
-roadmap/*.pdf
-roadmap/questions.txt
+# Course material, papers and working notes: kept locally, not part of the repo
+roadmap/
 
 # Data backups and local Claude settings
 *.tar.gz

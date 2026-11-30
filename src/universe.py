@@ -41,6 +41,16 @@ BIST_30_UNIVERSE: List[Dict[str, str]] = [
     {"ticker": "KRDMD", "yahoo_symbol": "KRDMD.IS", "sector": "Basic Metals / Steel"},
 ]
 
+# The universe has one bank. The course specification's banking illustration (section on sector laggards) uses these three
+# as AKBNK's peers; they are price references for sector ranking only and no other tool accepts them.
+REFERENCE_PEERS: List[Dict[str, str]] = [
+    {"ticker": "GARAN", "yahoo_symbol": "GARAN.IS", "sector": "Banking"},
+    {"ticker": "ISCTR", "yahoo_symbol": "ISCTR.IS", "sector": "Banking"},
+    {"ticker": "YKBNK", "yahoo_symbol": "YKBNK.IS", "sector": "Banking"},
+]
+# Words a question may use for a sector that no label contains.
+SECTOR_ALIASES = {"energy": ("Electric Utilities", "Petroleum / Refining")}
+
 BENCHMARK_SYMBOL = "XU100.IS"
 BENCHMARK_NAME = "BIST 100 Index"
 
