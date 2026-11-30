@@ -106,6 +106,13 @@ class ExistingEngineRegressionTests(unittest.TestCase):
         enriched = calculate_all_indicators(price)
         self.assertIn("RSI_14", enriched.columns)
         self.assertIn("Supertrend_Direction", enriched.columns)
+        self.assertTrue(enriched["Volume_Z_20"].isna().all())  # constant volume: no spread, no score
+        varied = price.assign(Volume=1_000_000 + 1_000 * (np.arange(len(price)) % 7))
+        z = calculate_all_indicators(varied)["Volume_Z_20"]
+        last = varied["Volume"].astype(float).iloc[-20:]
+        self.assertAlmostEqual(z.iloc[-1], (last.iloc[-1] - last.mean()) / last.std())
+        cut = calculate_all_indicators(varied.iloc[:-5])  # no look-ahead: later rows must not change earlier scores
+        pd.testing.assert_series_equal(cut["Volume_Z_20"], z.iloc[:-5])
 
         self.assertFalse(weekday_pattern(price).empty)
         events = detect_reversal_events(enriched, market_df=benchmark)

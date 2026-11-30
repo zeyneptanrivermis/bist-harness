@@ -434,6 +434,10 @@ def calculate_all_indicators(df: pd.DataFrame) -> pd.DataFrame:
 
     # Volatility
     result["ATR_14"] = calculate_atr(result, 14)
+
+    # Activity: trailing window ending today, so no future volume enters the score
+    vol = result["Volume"].astype(float)
+    result["Volume_Z_20"] = (vol - vol.rolling(20).mean()) / vol.rolling(20).std().replace(0, np.nan)
     bb_df = calculate_bollinger_bands(close, window=20, num_std=2.0)
     result = pd.concat([result, bb_df], axis=1)
 

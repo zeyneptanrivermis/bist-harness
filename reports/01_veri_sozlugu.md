@@ -62,6 +62,7 @@ Fiyat sütunlarından deterministik hesaplanır, saklanmaz. Her gösterge yalnı
 | `RSI_14` | 14 günlük RSI |
 | `MACD`, `MACD_Signal`, `MACD_Hist` | MACD, sinyal çizgisi, histogram |
 | `ATR_14` | 14 günlük ortalama gerçek aralık |
+| `Volume_Z_20` | Hacim z-skoru: (bugünkü hacim − son 20 günün ortalaması) / son 20 günün standart sapması |
 | `BB_Middle`, `BB_Upper`, `BB_Lower` | Bollinger orta, üst, alt bant |
 | `BB_Bandwidth`, `BB_PctB` | Bant genişliği, %B |
 | `BB_Lower_Touch`, `BB_Upper_Touch`, `BB_Middle_Test` | Bant teması bayrakları |
